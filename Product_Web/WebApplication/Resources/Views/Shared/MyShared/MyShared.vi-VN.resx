@@ -1,0 +1,330 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Add" xml:space="preserve">
+    <value>Thêm mới</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Quay về</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="Comparison" xml:space="preserve">
+    <value>So sánh</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Xoá</value>
+  </data>
+  <data name="DownloadTemplate" xml:space="preserve">
+    <value>Tải file mẫu</value>
+  </data>
+  <data name="dt.lang.info" xml:space="preserve">
+    <value>Hiển thị trang _PAGE_ trong tổng số _PAGES_ trang</value>
+  </data>
+  <data name="dt.lang.infoEmpty" xml:space="preserve">
+    <value>Không có bản ghi nào.</value>
+  </data>
+  <data name="dt.lang.infoFiltered" xml:space="preserve">
+    <value>(lọc từ _MAX_ tổng số bản ghi)</value>
+  </data>
+  <data name="dt.lang.lengthMenu" xml:space="preserve">
+    <value>Hiển thị _MENU_ bản ghi trên một trang</value>
+  </data>
+  <data name="dt.lang.paginate.next" xml:space="preserve">
+    <value>Tiếp</value>
+  </data>
+  <data name="dt.lang.paginate.previous" xml:space="preserve">
+    <value>Trước</value>
+  </data>
+  <data name="dt.lang.search" xml:space="preserve">
+    <value>Tìm kiếm :</value>
+  </data>
+  <data name="dt.lang.zeroRecords" xml:space="preserve">
+    <value>Không tìm thấy dữ liệu phù hợp.</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Chỉnh sửa</value>
+  </data>
+  <data name="EndWith" xml:space="preserve">
+    <value>**C Kết thúc bằng</value>
+  </data>
+  <data name="Equal" xml:space="preserve">
+    <value>= Bằng</value>
+  </data>
+  <data name="ExportData" xml:space="preserve">
+    <value>Xuất dữ liệu</value>
+  </data>
+  <data name="FileUpload" xml:space="preserve">
+    <value>File dữ liệu</value>
+  </data>
+  <data name="Greater" xml:space="preserve">
+    <value>&gt; Lớn hơn</value>
+  </data>
+  <data name="GreaterOrEqual" xml:space="preserve">
+    <value>≥ Lớn hơn hoặc bằng</value>
+  </data>
+  <data name="Item" xml:space="preserve">
+    <value>Mục</value>
+  </data>
+  <data name="Less" xml:space="preserve">
+    <value>&lt; Nhỏ hơn</value>
+  </data>
+  <data name="LessOrEqual" xml:space="preserve">
+    <value>≤ Nhỏ hơn hoặc bằng</value>
+  </data>
+  <data name="Like" xml:space="preserve">
+    <value>*B* Tìm kiếm một phần</value>
+  </data>
+  <data name="Negation" xml:space="preserve">
+    <value>Sự phủ định</value>
+  </data>
+  <data name="Print" xml:space="preserve">
+    <value>In</value>
+  </data>
+  <data name="QuickSearch" xml:space="preserve">
+    <value>Tìm kiếm nhanh</value>
+  </data>
+  <data name="Required" xml:space="preserve">
+    <value>Giá trị này là bắt buộc.</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Lưu</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Tìm kiếm</value>
+  </data>
+  <data name="SearchPlaceholder" xml:space="preserve">
+    <value>Nhập giá trị để tìm kiếm</value>
+  </data>
+  <data name="SelectDate" xml:space="preserve">
+    <value>Chọn ngày</value>
+  </data>
+  <data name="SelectFile" xml:space="preserve">
+    <value>Chọn file</value>
+  </data>
+  <data name="StartWith" xml:space="preserve">
+    <value>A** Bắt đầu bằng</value>
+  </data>
+  <data name="swal.exception.text" xml:space="preserve">
+    <value>Đã xảy ra lỗi không xác định. Vui lòng báo cho quản lý.</value>
+  </data>
+  <data name="swal.exception.title" xml:space="preserve">
+    <value>Lỗi</value>
+  </data>
+  <data name="swal.exception.type" xml:space="preserve">
+    <value>error</value>
+  </data>
+  <data name="swal.msg.add.failure.text" xml:space="preserve">
+    <value>Thêm mới dữ liệu thất bại. Vui lòng thử lại.</value>
+  </data>
+  <data name="swal.msg.add.success.text" xml:space="preserve">
+    <value>Thêm mới dữ liệu thành công.</value>
+  </data>
+  <data name="swal.msg.comfirm.success.text" xml:space="preserve">
+    <value>Xác nhận thành công</value>
+  </data>
+  <data name="swal.msg.confirm.cancelButtonText" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="swal.msg.confirm.confirmButtonText" xml:space="preserve">
+    <value>Xác nhận</value>
+  </data>
+  <data name="swal.msg.confirm.text" xml:space="preserve">
+    <value />
+  </data>
+  <data name="swal.msg.confirm.title" xml:space="preserve">
+    <value>Xác nhận</value>
+  </data>
+  <data name="swal.msg.date.text" xml:space="preserve">
+    <value>Ngày kết thúc nhỏ hơn ngày bắt đầu</value>
+  </data>
+  <data name="swal.msg.delete.confirm.cancelButtonText" xml:space="preserve">
+    <value>Hủy bỏ</value>
+  </data>
+  <data name="swal.msg.delete.confirm.confirmButtonText" xml:space="preserve">
+    <value>Có, xóa nó!</value>
+  </data>
+  <data name="swal.msg.delete.confirm.text" xml:space="preserve">
+    <value>Bạn sẽ không thể hoàn tác điều này!</value>
+  </data>
+  <data name="swal.msg.delete.confirm.title" xml:space="preserve">
+    <value>Bạn có chắc không?</value>
+  </data>
+  <data name="swal.msg.delete.failure.text" xml:space="preserve">
+    <value>Xóa dữ liệu thất bại. Vui lòng thử lại.</value>
+  </data>
+  <data name="swal.msg.delete.success.text" xml:space="preserve">
+    <value>Dữ liệu của bạn đã được xóa thành công.</value>
+  </data>
+  <data name="swal.msg.delete.success.title" xml:space="preserve">
+    <value>Đã xóa</value>
+  </data>
+  <data name="swal.msg.deleteall.failure.text" xml:space="preserve">
+    <value>Vui lòng chọn bản ghi cần xóa!</value>
+  </data>
+  <data name="swal.msg.edit.failure.text" xml:space="preserve">
+    <value>Chỉnh sửa dữ liệu thất bại. Vui lòng thử lại.</value>
+  </data>
+  <data name="swal.msg.edit.success.text" xml:space="preserve">
+    <value>Chỉnh sửa dữ liệu thành công.</value>
+  </data>
+  <data name="swal.msg.failure.title" xml:space="preserve">
+    <value>Thất bại</value>
+  </data>
+  <data name="swal.msg.resultcomfirm.success.text" xml:space="preserve">
+    <value>Xác nhận kết quả thành công</value>
+  </data>
+  <data name="swal.msg.resultconfirm.title" xml:space="preserve">
+    <value>Xác nhận kết quả</value>
+  </data>
+  <data name="swal.msg.success.title" xml:space="preserve">
+    <value>Thành công</value>
+  </data>
+  <data name="swal.msg.success.type" xml:space="preserve">
+    <value>success</value>
+  </data>
+  <data name="swal.msg.upload.failure.text" xml:space="preserve">
+    <value>Upload dữ liệu thất bại. Vui lòng thử lại.</value>
+  </data>
+  <data name="swal.msg.upload.success.text" xml:space="preserve">
+    <value>Dữ liệu của bạn đã được upload thành công.</value>
+  </data>
+  <data name="swal.msg.warning.type" xml:space="preserve">
+    <value>warning</value>
+  </data>
+  <data name="UploadData" xml:space="preserve">
+    <value>Upload dữ liệu</value>
+  </data>
+  <data name="UploadDataUpdate" xml:space="preserve">
+    <value>Upload dữ liệu chỉnh sửa</value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>Giá trị</value>
+  </data>
+  <data name="ViewDetail" xml:space="preserve">
+    <value>Danh sách nhập thực tế</value>
+  </data>
+  <data name="ViewDetailQA" xml:space="preserve">
+    <value>Danh sách nhập trước QA</value>
+  </data>
+  <data name="WhereCondition" xml:space="preserve">
+    <value>Điều kiện WHERE</value>
+  </data>
+</root>

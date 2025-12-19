@@ -1,0 +1,195 @@
+﻿@using System.Globalization
+@using HD_WebComponents.Models;
+@using Microsoft.Extensions.Localization
+@using WebApplication.Helpers
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer localizer
+@{
+    ViewData["Title"] = "Produce Transfer Detail";
+    var langHelper = LanguageHelper.GetLanguageComponents();
+
+    //Columns init
+    List<ColumnModel> columns = new List<ColumnModel>
+    {
+        new ColumnModel (name:"ID", header:"#", searchVisible:false),
+        new ColumnModel (name:"WO", header:localizer.GetString("WO")),
+        new ColumnModel (name:"SO", header:localizer.GetString("SO")),
+        new ColumnModel (name:"BranchCode", header:localizer.GetString("BranchCode")),
+        new ColumnModel (name:"ProductParent", header:localizer.GetString("ProductParent")),
+        new ColumnModel (name:"Product", header:localizer.GetString("Product")),
+        new ColumnModel (name:"NumOfPlan", header:localizer.GetString("NumOfPlan")),
+        new ColumnModel (name:"Quantity", header:localizer.GetString("Quantity")),
+        new ColumnModel (name:"TransferDate", header:localizer.GetString("TransferDate")),
+        new ColumnModel (name:"Warehouse", header: localizer.GetString("Warehouse")),
+        new ColumnModel (name:"Destination", header:localizer.GetString("Destination")),
+        new ColumnModel (name:"Remaining", header:localizer.GetString("Remaining")),
+        new ColumnModel (name:"NumberOutput", header:localizer.GetString("NumberOutput")),
+        new ColumnModel (name:"StockOutType", header: localizer.GetString("StockOutType")),
+        new ColumnModel (name:"Factory", header:localizer.GetString("Factory")),
+        new ColumnModel (name:"Department", header:localizer.GetString("Department")),
+    };
+
+    //SearchArea init
+    SearchAreaModel searchArea = new SearchAreaModel(columns:columns);
+    searchArea.AddButton(text: @langHelper.Back, onClick: "BackProduceTransfer()", iconClass: "fa fa-arrow-left");
+    searchArea.AddButton(text: @langHelper.Search, isModalTarget: true, iconClass: "fa fa-search");
+    searchArea.SetOnLoad(requestUrl: $"/ProduceTransferDetail/Search");
+
+    //Table init
+    TableModel tableComponent = new TableModel(columns: columns, searchArea: searchArea);
+
+    //Controls for Modal Edit
+    var controlWo = new ControlModel(name: "WO", header: localizer.GetString("WO"), isReadonly: true);
+    var controlSo = new ControlModel(name: "SO", header: localizer.GetString("SO"), isReadonly: true);
+    var controlBranchCode = new ControlModel(name: "BranchCode", header: localizer.GetString("BranchCode"), isReadonly: true);
+    var controlProduct = new ControlModel(name: "Product", header: localizer.GetString("Product"), isReadonly: true);
+    var controlNumOfPlan = new ControlModel(name: "NumOfPlan", header: localizer.GetString("NumOfPlan"), type: ControlType.Numeric, isReadonly: true);
+    var controlWarehouse = new ControlModel(name: "Warehouse", header: localizer.GetString("Warehouse"), isReadonly: true);
+    var controlProductParent = new ControlModel(name: "ProductParent", header: localizer.GetString("ProductParent"), isReadonly: true);
+    var controlTransferDate = new ControlModel(name: "TransferDate", header: localizer.GetString("TransferDate"), type: ControlType.Date, isRequired: true);
+    var controlQuantity = new ControlModel(name: "Quantity", header: localizer.GetString("Quantity"), type: ControlType.Numeric, isRequired: true);
+    var controlDestination = new ControlModel(name: "Destination", header: localizer.GetString("Destination"), isReadonly: true);
+
+    //Modal Edit: Init
+    ModalModel modalEdit = new ModalModel(modalName: "Edit", type: ModalType.Edit, header: @langHelper.Edit, controlPrefixId: "e");
+    modalEdit.AddHiddenControl(name: "Id");
+    modalEdit.AddRow(controlWo, controlSo);
+    modalEdit.AddRow(controlBranchCode, controlProductParent);
+    modalEdit.AddRow(controlProduct, controlTransferDate);
+    modalEdit.AddRow(controlNumOfPlan, controlQuantity);
+    modalEdit.AddRow(controlWarehouse, controlDestination);
+    modalEdit.SetOnSubmit(requestUrl: $"/ProduceTransferDetail/Upsert");
+}
+
+@await Component.InvokeAsync("SearchArea", searchArea)
+@await Component.InvokeAsync("Table", tableComponent)
+@await Component.InvokeAsync("Modal", modalEdit)
+
+@section Scripts
+{
+<script>
+    $(document).ready(function () {
+
+    });
+
+    function LoadData(dataApi) {
+        $('#@tableComponent.Id').DataTable({
+            destroy: true,
+            searching: false,
+            ordering: false,
+            scrollX: true,
+            language: {
+                lengthMenu: '@langHelper.dt_lang_lengthMenu',
+                zeroRecords: '@langHelper.dt_lang_zeroRecords',
+                info: '@langHelper.dt_lang_info',
+                infoEmpty: '@langHelper.dt_lang_infoEmpty',
+                infoFiltered: '@langHelper.dt_lang_infoFiltered',
+                search: '@langHelper.dt_lang_search',
+                paginate: {
+                    previous: '@langHelper.dt_lang_paginate_previous',
+                    next: '@langHelper.dt_lang_paginate_next',
+                }
+            },
+            data: dataApi,
+            columns: [
+                {
+                    data: 'id',
+                    render: function (data) {
+                        // return '<a href="javascript:void(0);" onclick = "ShowEditModal(' + data + ')" > <i class="fas fa-pencil-alt" > </i></a >'
+                        return AddButtonEdit('ShowEditModal(' + data + ')');
+                    }
+                },
+                { data: 'wo' },
+                { data: 'so' },
+                { data: 'branchCode' },
+                { data: 'productParent' },
+                { data: 'product' },
+                { data: 'numOfPlan' },
+                { data: 'quantity' },
+                { data: 'transferDate' },
+                { data: 'warehouse' },
+                { data: 'destination' },
+                { data: 'remaining' },
+                { data: 'numberOutput' },
+                { data: 'stockOutType' },
+                { data: 'factory' },
+                { data: 'department' },
+            ],
+            columnDefs: [
+                { className: "text-right", targets: [6, 7, 11, 12] },
+                { className: "text-center", targets: [0, 8] },
+            ]
+        });
+    }
+
+    // function QuickSearch() {
+    //     var searchData = $("#@searchArea.QuickSearchForm").serialize();
+    //     const dataRes = CallWebApi('POST', '/ProduceTransferDetail/Search', searchData, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+    //     const dataApi = dataRes.responseJSON.data;
+    //     LoadData(dataApi);
+    // };
+
+    // function AdvancedSearch() {
+    //     var searchData = $("#@searchArea.AdvancedSearchForm").serialize();
+    //     const dataRes = CallWebApi('POST', '/ProduceTransferDetail/Search', searchData, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+    //     const dataApi = dataRes.responseJSON.data;
+    //     LoadData(dataApi);
+    // };
+
+    function ShowEditModal(id) {
+        const dataRes = CallWebApi('GET', '/ProduceTransferDetail/GetModalData?Id=' + id, null, 'application/json;charset=UTF-8', 'json');
+        const data = dataRes.responseJSON.data;
+        if (data != null) {
+            $("#eId").val(data.id);
+            $("#eWO").val(data.wo);
+            $("#eSO").val(data.so);
+            $("#eBranchCode").val(data.branchCode);
+            $("#eProductParent").val(data.productParent);
+            $("#eProduct").val(data.product);
+            $("#eNumOfPlan").val(data.numOfPlan);
+            $("#eQuantity").val(data.quantity);
+            $("#eTransferDate").val(data.transferDate);
+            $("#eWarehouse").val(data.warehouse);
+            $("#eDestination").val(data.destination);
+
+            $("#@modalEdit.ModalName").modal('show');
+        }
+    };
+
+    // function Edit() {
+    //     var data = $("#editForm").serialize();
+    //     const dataRes = CallWebApi('POST', '/ProduceTransferDetail/Upsert', data, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+    //     const dataApi = dataRes.responseJSON;
+
+    //     if (dataApi.responseCode == 200) {
+    //         QuickSearch();
+
+    //         swal({
+    //             title: '@langHelper.swal_msg_success_title',
+    //             text: '@langHelper.swal_msg_edit_success_text',
+    //             timer: 2000,
+    //             type: '@langHelper.swal_msg_success_type',
+    //         }).then(
+    //             function () {
+    //             },
+    //             function (dismiss) {
+    //                 if (dismiss === 'timer') {
+    //                 }
+    //             }
+    //         );
+
+    //         $("#editModal").modal('hide');
+    //     } else {
+    //         swal({
+    //             title: '@langHelper.swal_msg_failure_title',
+    //             text: dataApi.message,
+    //             type: '@langHelper.swal_exception_type',
+    //         });
+    //     }
+    // };
+
+    function BackProduceTransfer() {
+        window.history.back();
+    };
+
+</script>
+}

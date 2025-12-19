@@ -1,0 +1,61 @@
+2025-11-07T16:05:38.7988370+07:00  [INF] User profile is available. Using '"/Users/haidang/.aspnet/DataProtection-Keys"' as key repository; keys will not be encrypted at rest. (a162847e)
+2025-11-07T16:05:38.9744120+07:00  [INF] Now listening on: "http://localhost:5001" (d826f4b8)
+2025-11-07T16:05:38.9744580+07:00  [INF] Now listening on: "http://localhost:5000" (d826f4b8)
+2025-11-07T16:05:38.9758040+07:00  [INF] Application started. Press Ctrl+C to shut down. (dcaefe54)
+2025-11-07T16:05:38.9758490+07:00  [INF] Hosting environment: "Development" (c3307c92)
+2025-11-07T16:05:38.9758610+07:00  [INF] Content root path: "/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/" (b5d60022)
+2025-11-07T16:05:39.5385770+07:00 0HNGTRJ95EPP6:00000002 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/index.html - - (ca22a1cb)
+2025-11-07T16:05:39.6017060+07:00 0HNGTRJ95EPP6:00000002 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/index.html - - - 200 - text/html;charset=utf-8 63.8279ms (791a596a)
+2025-11-07T16:05:39.7151060+07:00 0HNGTRJ95EPP8:00000002 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/swagger-ui-standalone-preset.js - - (ca22a1cb)
+2025-11-07T16:05:39.7161760+07:00 0HNGTRJ95EPP7:00000002 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/swagger-ui-bundle.js - - (ca22a1cb)
+2025-11-07T16:05:39.7180620+07:00 0HNGTRJ95EPP6:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/swagger-ui.css - - (ca22a1cb)
+2025-11-07T16:05:39.9826890+07:00 0HNGTRJ95EPP6:00000003 [INF] Sending file. Request path: '"/swagger-ui.css"'. Physical path: '"N/A"' (27b0a520)
+2025-11-07T16:05:39.9837220+07:00 0HNGTRJ95EPP8:00000002 [INF] Sending file. Request path: '"/swagger-ui-standalone-preset.js"'. Physical path: '"N/A"' (27b0a520)
+2025-11-07T16:05:40.0117290+07:00 0HNGTRJ95EPP6:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/swagger-ui.css - - - 200 144929 text/css 293.6059ms (791a596a)
+2025-11-07T16:05:40.0117550+07:00 0HNGTRJ95EPP7:00000002 [INF] Sending file. Request path: '"/swagger-ui-bundle.js"'. Physical path: '"N/A"' (27b0a520)
+2025-11-07T16:05:40.0118470+07:00 0HNGTRJ95EPP7:00000002 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/swagger-ui-bundle.js - - - 200 1061536 application/javascript 295.6282ms (791a596a)
+2025-11-07T16:05:40.0119790+07:00 0HNGTRJ95EPP8:00000002 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/swagger-ui-standalone-preset.js - - - 200 312163 application/javascript 296.9423ms (791a596a)
+2025-11-07T16:05:40.0777710+07:00 0HNGTRJ95EPP7:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - (ca22a1cb)
+2025-11-07T16:05:40.2640600+07:00 0HNGTRJ95EPP7:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - - 200 - application/json;charset=utf-8 186.2385ms (791a596a)
+2025-11-07T16:06:20.7106470+07:00 0HNGTRJ95EPP9:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/dashboard/search - - (ca22a1cb)
+2025-11-07T16:06:20.7225910+07:00 0HNGTRJ95EPP9:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-07T16:06:20.7252650+07:00 0HNGTRJ95EPP9:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/dashboard/search - - - 204 - - 15.0712ms (791a596a)
+2025-11-07T16:06:20.7267250+07:00 0HNGTRJ95EPP9:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/dashboard/search application/json 15 (ca22a1cb)
+2025-11-07T16:06:20.7268790+07:00 0HNGTRJ95EPP9:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-07T16:06:20.7414610+07:00 0HNGTRJ95EPP9:00000003 [WRN] Failed to determine the https port for redirect. (ca76cc21)
+2025-11-07T16:06:21.1744660+07:00 0HNGTRJ95EPP9:00000003 [INF] Executing endpoint '"WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)"' (500cc934)
+2025-11-07T16:06:21.1847150+07:00 0HNGTRJ95EPP9:00000003 [INF] Route matched with "{action = \"GetDashboardData\", controller = \"Dashboard\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetDashboardData(Libs.Models.Dashboard.DashboardSearchDto)" on controller "WebAPI.Controllers.DashboardController" ("WebAPI"). (122b2fdf)
+2025-11-07T16:06:22.6245350+07:00 0HNGTRJ95EPP9:00000003 [INF] Executing action method "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-07T16:06:22.7148450+07:00 0HNGTRJ95EPP9:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-11-07T16:06:22.7724790+07:00 0HNGTRJ95EPP9:00000003 [INF] Executed DbCommand ("18"ms) [Parameters=["@__effectiveStartYear_0='?' (DbType = Int32), @__8__locals1_currentYear_1='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT DATEPART(year, [s].[DeliveryDate]) AS [Year], COALESCE(SUM([s].[Price]), 0.0) AS [Revenue]
+FROM [SaleOut] AS [s]
+WHERE (DATEPART(year, [s].[DeliveryDate]) >= @__effectiveStartYear_0) AND (DATEPART(year, [s].[DeliveryDate]) <= @__8__locals1_currentYear_1)
+GROUP BY DATEPART(year, [s].[DeliveryDate])" (0723d8ff)
+2025-11-07T16:06:22.8898460+07:00 0HNGTRJ95EPP9:00000003 [INF] Executed DbCommand ("84"ms) [Parameters=["@__p_3='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT TOP(@__p_3) [s].[ProductCode], (
+    SELECT TOP(1) [s0].[ProductCode]
+    FROM [SaleOut] AS [s0]
+    WHERE (DATEPART(year, [s0].[DeliveryDate]) = COALESCE(NULL, DATEPART(year, GETDATE()))) AND ([s].[ProductCode] = [s0].[ProductCode])), COALESCE(SUM([s].[Price]), 0.0)
+FROM [SaleOut] AS [s]
+WHERE DATEPART(year, [s].[DeliveryDate]) = COALESCE(NULL, DATEPART(year, GETDATE()))
+GROUP BY [s].[ProductCode]
+HAVING COALESCE(SUM([s].[Price]), 0.0) > 0.0
+ORDER BY COALESCE(SUM([s].[Price]), 0.0) DESC" (0723d8ff)
+2025-11-07T16:06:22.9397710+07:00 0HNGTRJ95EPP9:00000003 [INF] Executed DbCommand ("29"ms) [Parameters=["@__year_0='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[CustomerCode], CASE
+    WHEN [m].[ID] IS NOT NULL THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END, [m].[ItemName], [s].[Price], [s].[DeliveryDate]
+FROM [SaleOut] AS [s]
+LEFT JOIN [MasterCustomerVendor] AS [m] ON [s].[CustomerCode] = [m].[ItemCode]
+WHERE DATEPART(year, [s].[DeliveryDate]) = @__year_0" (0723d8ff)
+2025-11-07T16:06:23.0204890+07:00 0HNGTRJ95EPP9:00000003 [INF] Executed DbCommand ("74"ms) [Parameters=["@__8__locals1_year_0='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [p].[ID], [p].[AddDateTime], [p].[BatchNoTotal], [p].[BranchCode], [p].[CartonPerPallet], [p].[Classification], [p].[CreateBy], [p].[DepartmentCode], [p].[ErrorDescription], [p].[ErrorList], [p].[FactoryCode], [p].[ListBatchNo], [p].[ListPalletNo], [p].[LocationCode], [p].[LotNo], [p].[MachineCode], [p].[ModDateTime], [p].[NumOfPlan], [p].[NumberInput], [p].[NumberProcess], [p].[PalletNo], [p].[Price], [p].[ProcessCode], [p].[ProductCode], [p].[Quantity], [p].[QuantityNG], [p].[QuantityPallet], [p].[QuantityPrinted], [p].[QuantityUnprinted], [p].[Remaining], [p].[ScanDate], [p].[So], [p].[Status], [p].[UnitPrice], [p].[UpdVesionNo], [p].[UpdateBy], [p].[UpdateDescription], [p].[WarehouseCode], [p].[WoDate], [p].[WoNo]
+FROM [ProduceIn] AS [p]
+WHERE DATEPART(year, [p].[WoDate]) = @__8__locals1_year_0" (0723d8ff)
+2025-11-07T16:06:23.0453420+07:00 0HNGTRJ95EPP9:00000003 [INF] Executed action method "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 418.6025ms. (50a9e262)
+2025-11-07T16:06:23.0487350+07:00 0HNGTRJ95EPP9:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-07T16:06:23.1032460+07:00 0HNGTRJ95EPP9:00000003 [INF] Executed action "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)" in 1916.0333ms (afa2e885)
+2025-11-07T16:06:23.1037440+07:00 0HNGTRJ95EPP9:00000003 [INF] Executed endpoint '"WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)"' (99874f2b)
+2025-11-07T16:06:23.1118710+07:00 0HNGTRJ95EPP9:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/dashboard/search application/json 15 - 200 - application/json;+charset=utf-8 2385.1416ms (791a596a)

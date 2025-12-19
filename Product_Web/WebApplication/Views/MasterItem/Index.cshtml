@@ -1,0 +1,388 @@
+﻿@using System.Globalization
+@using Libs.Constants
+@using Microsoft.Extensions.Localization
+@using WebApplication.Helpers
+@using HD_WebComponents.Models
+@using static Libs.Constants.SCREENS
+@using static Libs.Constants.ACTIONS
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer localizer
+@{
+    ViewData["Title"] = "Product Master";
+    var langHelper = LanguageHelper.GetLanguageComponents();
+    var screenName = MasterItem;
+
+    //Columns init
+    List<ColumnModel> columns = new List<ColumnModel>
+    {
+        new ColumnModel (name:"ID", header:"#", searchVisible:false),
+        new ColumnModel (name:"ProductCode", header:localizer.GetString("InternalCode")),
+        new ColumnModel (name:"CustomerProductCode", header:localizer.GetString("ProductCode")),
+        new ColumnModel (name:"ProductName", header:localizer.GetString("ProductName")),
+        new ColumnModel (name:"WorkCenter", header:localizer.GetString("WorkCenter")),
+        new ColumnModel (name:"Unit", header:localizer.GetString("Unit")),
+        new ColumnModel (name:"Classification", header:localizer.GetString("Classification")),
+        new ColumnModel (name:"Mold", header:localizer.GetString("MoldUse")),
+        new ColumnModel (name:"Specifications", header:localizer.GetString("Specification")),
+        new ColumnModel (name:"WarehouseName", header:localizer.GetString("Warehouse")),
+        new ColumnModel (name:"WithdrawalName", header:localizer.GetString("Withdrawal")),
+        new ColumnModel (name:"StockOutType", header:localizer.GetString("StockOutType")),
+        new ColumnModel (name:"Factory", header:localizer.GetString("Factory")),
+        new ColumnModel (name:"Department", header:localizer.GetString("Department")),
+    };
+
+    //SearchArea init
+    SearchAreaModel searchArea = new SearchAreaModel(columns: columns);
+    searchArea.AddButton(text: @langHelper.Search, isModalTarget: true, iconClass: "fa fa-search");
+    searchArea.AddButton(text: @langHelper.Add, onClick: "ShowAddModal()", iconClass: "fa fa-plus");
+    searchArea.AddButton(text: langHelper.DownloadTemplate, onClick: "DownloadTemplate()", iconClass: "fas fa-download", allowAction: SystemPermission.CheckAction(MasterItem, DownloadTemplate));
+    searchArea.AddButton(text: langHelper.UploadData, onClick: "ShowModalUpload()", iconClass: "fas fa-upload", allowAction: SystemPermission.CheckAction(MasterItem, UploadData));
+
+    searchArea.SetOnLoad(requestUrl: $"/MasterItem/Search");
+
+    //Table init
+    TableModel tableComponent = new TableModel(columns: columns, searchArea: searchArea);
+    tableComponent.SetOnDelete($"/MasterItem/Delete");
+
+    //Control for Modal Add, Edit
+    var controlProductCode = new ControlModel(name: "ProductCode", header: localizer.GetString("InternalCode"), isRequired: true);
+    var controlProductName = new ControlModel(name: "ProductName", header: localizer.GetString("ProductName"), isRequired: true);
+    var controlWorkCenter = new ControlModel(name: "WorkCenter", header: localizer.GetString("WorkCenter"), type: ControlType.Select, isRequired: true);
+    var controlMold = new ControlModel(name: "Mold", header: localizer.GetString("MoldUse"), type: ControlType.Select);
+    var controlWarehouseCode = new ControlModel(name: "WarehouseCode", header: localizer.GetString("Warehouse"), type: ControlType.Select, isRequired: true);
+    var controlStockOutType = new ControlModel(name: "StockOutType", header: localizer.GetString("StockOutType"), type: ControlType.Select);
+    var controlCustomerProductCode = new ControlModel(name: "CustomerProductCode", header: localizer.GetString("ProductCode"), isRequired: true, labelRequiredId: "StarCustomerProductCode");
+    var controlClassification = new ControlModel(name: "Classification", header: localizer.GetString("Classification"), type: ControlType.Select, isRequired: true);
+    var controlUnit = new ControlModel(name: "Unit", header: localizer.GetString("Unit"));
+    var controlSpecification = new ControlModel(name: "Specifications", header: localizer.GetString("Specification"));
+    var controlWithdrawalCode = new ControlModel(name: "WithdrawalCode", header: localizer.GetString("Withdrawal"), type: ControlType.Select, isRequired: true);
+    var controlEProductCode = new ControlModel(name: "ProductCode", header: localizer.GetString("InternalCode"), isReadonly: true);
+    var controlECustomerProductCode= new ControlModel(name: "CustomerProductCode", header: localizer.GetString("ProductCode"), isRequired: true, labelRequiredId: "eStarCustomerProductCode");
+
+    //Modal Add: Init
+    ModalModel modalAdd = new ModalModel(modalName: "Add", type: ModalType.Add, header: @langHelper.Add);
+    modalAdd.AddRow(controlProductCode, controlCustomerProductCode);
+    modalAdd.AddRow(controlProductName, controlClassification);
+    modalAdd.AddRow(controlWorkCenter, controlUnit);
+    modalAdd.AddRow(controlMold, controlSpecification);
+    modalAdd.AddRow(controlWarehouseCode, controlWithdrawalCode);
+    modalAdd.AddRow(controlStockOutType);
+    modalAdd.SetOnSubmit(requestUrl: $"/MasterItem/Upsert");
+
+    //Modal Edit: Init
+    ModalModel modalEdit = new ModalModel(modalName: "Edit", type: ModalType.Edit, header: @langHelper.Edit, controlPrefixId: "e");
+    modalEdit.AddHiddenControl(name: "Id");
+    modalEdit.AddRow(controlEProductCode, controlECustomerProductCode);
+    modalEdit.AddRow(controlProductName, controlClassification);
+    modalEdit.AddRow(controlWorkCenter, controlUnit);
+    modalEdit.AddRow(controlMold, controlSpecification);
+    modalEdit.AddRow(controlWarehouseCode, controlWithdrawalCode);
+    modalEdit.AddRow(controlStockOutType);
+    modalEdit.SetOnSubmit(requestUrl: $"/MasterItem/Upsert");
+
+    ModalModel modalUploadData = new ModalModel(modalName: "Upload", type: ModalType.UploadFile, header: @langHelper.UploadData);
+    var controlSelectFile_Upload = new ControlModel(id: "SelectFile_Upload", name: "File", header: @langHelper.FileUpload, type: ControlType.ChooseFile, fileAccept: ".xlsx", isRequired: true);
+    modalUploadData.AddRow(controlSelectFile_Upload);
+    modalUploadData.SetOnSubmit(requestUrl: "/MasterItem/UploadData");
+}
+@await Component.InvokeAsync("SearchArea", searchArea)
+@await Component.InvokeAsync("Table", tableComponent)
+@await Component.InvokeAsync("Modal", modalAdd)
+@await Component.InvokeAsync("Modal", modalEdit)
+@await Component.InvokeAsync("Modal", modalUploadData)
+
+@section Scripts
+    {
+    <script>
+
+        $(document).ready(function() {
+            $('#Classification').on('change', function(e) {
+                EnableMold(this.value);
+            });
+
+            $('#eClassification').on('change', function(e) {
+                EnableEMold(this.value);
+            });
+        });
+
+        function EnableMold(classification) {
+            if (classification == "M" || classification == "S") {
+                $("#ProductCode").removeAttr("required");
+                $("#StarCustomerProductCode").attr("hidden", "");
+
+                if (classification == "M") {
+                    $("#Mold").attr("disabled", "");
+                }
+                else {
+                    $("#Mold").removeAttr("disabled");
+                }
+            }
+            else {
+                $("#CustomerProductCode").attr("required", "");
+                $("#StarCustomerProductCode").removeAttr("hidden");
+                $("#Mold").removeAttr("disabled");
+            }
+        }
+
+        function EnableEMold(classification) {
+            if (classification == "M" || classification == "S") {
+                $("#eCustomerProductCode").removeAttr("required");
+                $("#eStarCustomerProductCode").attr("hidden", "");
+
+                if (classification == "M") {
+                    $("#eMold").attr("disabled", "");
+                }
+                else {
+                    $("#eMold").removeAttr("disabled");
+                }
+            }
+            else {
+                $("#eCustomerProductCode").attr("required", "");
+                $("#eStarCustomerProductCode").removeAttr("hidden");
+                $("#eMold").removeAttr("disabled");
+            }
+        }
+
+        function LoadData(dataApi) {
+            $('#@tableComponent.Id').DataTable({
+                destroy: true,
+                searching: false,
+                ordering: false,
+                scrollX: true,
+                language: {
+                    lengthMenu: '@langHelper.dt_lang_lengthMenu',
+                    zeroRecords: '@langHelper.dt_lang_zeroRecords',
+                    info: '@langHelper.dt_lang_info',
+                    infoEmpty: '@langHelper.dt_lang_infoEmpty',
+                    infoFiltered: '@langHelper.dt_lang_infoFiltered',
+                    search: '@langHelper.dt_lang_search',
+                    paginate: {
+                        previous: '@langHelper.dt_lang_paginate_previous',
+                        next: '@langHelper.dt_lang_paginate_next',
+                    }
+                },
+                data: dataApi,
+                columns: [
+                    {
+                        data: 'id',
+                        render: function (data) {
+                            // return '<a href="javascript:void(0);" onclick = "ShowEditModal(' + data + ')" > <i class="fas fa-pencil-alt" > </i></a >'
+                            //     + '<a href="javascript:void(0);" onclick = "Delete(' + data + ')" class="sa-warning" > <i class="fa fa-trash" > </i></a >'
+                            var actionDetail = "";
+                            actionDetail += AddButtonEdit('ShowEditModal(' + data + ')');
+                            actionDetail += AddButtonDelete('Delete(' + data + ')');
+                            return actionDetail
+                        }
+                    },
+                    { data: 'productCode' },
+                    { data: 'customerProductCode' },
+                    { data: 'productName' },
+                    { data: 'workCenter' },
+                    { data: 'unit' },
+                    { data: 'classification' },
+                    { data: 'moldUse' },
+                    { data: 'specifications' },
+                    { data: 'warehouseName' },
+                    { data: 'withdrawalName' },
+                    { data: 'stockOutType' },
+                    { data: 'factory' },
+                    { data: 'department' },
+                ],
+                columnDefs: [
+                    { className: "text-center", targets: [0] },
+                ]
+            });
+        }
+
+        // function QuickSearch() {
+        //     var searchData = $("#searchForm").serialize();
+        //     const dataRes = CallWebApi('POST', '/MasterItem/Search', searchData, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+        //     const dataApi = dataRes.responseJSON.data;            
+        // };
+
+        function ShowAddModal() {
+            const dataRes = CallWebApi('GET', '/MasterItem/Detail?Id=0', null, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+            const data = dataRes.responseJSON.data;
+            if (data != null) {
+                $("#WorkCenter").html(LoadOptions(data.workCenterLs));
+                $("#Mold").html(LoadOptions(data.molds));
+                $("#WarehouseCode").html(LoadOptions(data.warehouseLs));
+                $("#WithdrawalCode").html(LoadOptions(data.withdrawalLs));
+                $("#Classification").html(LoadOptions(data.classificationLs));
+                $("#Classification").trigger("change");
+                $("#StockOutType").html(LoadOptions(data.stockOutTypeLs));
+
+                var classification = $("#Classification").val();
+                EnableMold(classification);
+
+                $("#@modalAdd.ModalName").modal('show');
+            }
+        };
+
+        function ShowEditModal(id) {
+            const dataRes = CallWebApi('GET', '/MasterItem/Detail?Id=' + id, null, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+            const data = dataRes.responseJSON.data;
+            if (data != null) {
+                
+                $("#eWorkCenter").html(LoadOptions(data.workCenterLs));
+                $("#eMold").html(LoadOptions(data.molds));
+                $("#eWarehouseCode").html(LoadOptions(data.warehouseLs));
+                $("#eWithdrawalCode").html(LoadOptions(data.withdrawalLs));
+                $("#eClassification").html(LoadOptions(data.classificationLs));
+                $("#eClassification").trigger("change");
+                $("#eStockOutType").html(LoadOptions(data.stockOutTypeLs));
+
+
+                $("#eId").val(data.id);
+                $("#eProductCode").val(data.productCode);
+                $("#eCustomerProductCode").val(data.customerProductCode);
+                $("#eProductName").val(data.productName);
+                $("#eUnit").val(data.unit);
+                $("#eSpecifications").val(data.specifications);
+                $("#eStockOutType").val(data.stockOutType);
+                $("#eWorkCenter").val(data.workCenter);
+                $("#eMold").val(data.mold);
+                $("#eWarehouseCode").val(data.warehouse);
+                $("#eWithdrawalCode").val(data.withdrawal);
+                $("#eClassification").val(data.classification);
+                $("#eStockOutType").val(data.stockOutType);
+
+                var classification = $("#eClassification").val();
+                EnableEMold(classification);
+
+                $("#@modalEdit.ModalName").modal('show');
+            }
+        };
+        function ShowModalUpload() {
+            $("#@modalUploadData.ModalName").modal('show');
+        }
+
+        function DownloadTemplate() {
+            const dataRes = CallWebApi('GET', '/@screenName/DownloadTemplate', null, 'application/json;charset=UTF-8', 'json');
+            const dataApi = JSON.parse(dataRes.responseText);
+
+            if (dataApi.responseCode == 200) {
+                const excelBase64Data = dataApi.data;
+                const newFileName = "@FilePaths.MasterItem";
+                ExportExcel(newFileName, excelBase64Data);
+
+            } else {
+                swal({
+                    title: '@langHelper.swal_msg_failure_title',
+                    text: dataApi.message,
+                    type: '@langHelper.swal_exception_type',
+                });
+            }
+        }
+        // function AddNew() {
+        //     var data = $("#addForm").serialize();
+        //     const dataRes = CallWebApi('POST', '/MasterItem/Upsert', data, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+        //     const dataApi = dataRes.responseJSON;
+
+        //     if (dataApi.responseCode == 200) {
+        //         QuickSearch();
+
+        //         swal({
+        //             title: '@langHelper.swal_msg_success_title',
+        //             text: '@langHelper.swal_msg_add_success_text',
+        //             timer: 2000,
+        //             type: '@langHelper.swal_msg_success_type',
+        //         }).then(
+        //             function() {
+        //             },
+        //             // handling the promise rejection
+        //             function(dismiss) {
+        //                 if (dismiss === 'timer') {
+        //                 }
+        //             }
+        //         );
+
+        //         $("#addModal").modal('hide');
+        //     } else {
+        //         swal({
+        //             title: '@langHelper.swal_msg_failure_title',
+        //             //text: '@langHelper.swal_msg_add_failure_text',
+        //             text: dataApi.message,
+        //             type: '@langHelper.swal_exception_type',
+        //         })
+        //     }
+        // };
+
+        // function Edit() {
+        //     var data = $("#editForm").serialize();
+        //     const dataRes = CallWebApi('POST', '/MasterItem/Upsert', data, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+        //     const dataApi = dataRes.responseJSON;
+
+        //     if (dataApi.responseCode == 200) {
+        //         QuickSearch();
+
+        //         swal({
+        //             title: '@langHelper.swal_msg_success_title',
+        //             text: '@langHelper.swal_msg_edit_success_text',
+        //             timer: 2000,
+        //             type: '@langHelper.swal_msg_success_type',
+        //         }).then(
+        //             function() {
+        //             },
+        //             // handling the promise rejection
+        //             function(dismiss) {
+        //                 if (dismiss === 'timer') {
+        //                 }
+        //             }
+        //         );
+
+        //         $("#editModal").modal('hide');
+        //     } else {
+        //         swal({
+        //             title: '@langHelper.swal_msg_failure_title',
+        //             //text: '@langHelper.swal_msg_edit_failure_text',
+        //             text: dataApi.message,
+        //             type: '@langHelper.swal_exception_type',
+        //         });
+        //     }
+        // };
+
+        // function Delete(id) {
+        //     swal({
+        //         title: '@langHelper.swal_msg_delete_confirm_title',
+        //         text: '@langHelper.swal_msg_delete_confirm_text',
+        //         type: '@langHelper.swal_msg_warning_type',
+        //         showCancelButton: true,
+        //         confirmButtonClass: 'btn btn-success',
+        //         cancelButtonClass: 'btn btn-danger m-l-10',
+        //         cancelButtonText: '@langHelper.swal_msg_delete_confirm_cancelButtonText',
+        //         confirmButtonText: '@langHelper.swal_msg_delete_confirm_confirmButtonText',
+        //     }).then(function() {
+        //         const dataRes = CallWebApi('GET', '/MasterItem/Delete?Id=' + id, null, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+        //         const dataApi = dataRes.responseJSON;
+
+        //         if (dataApi.responseCode == 200) {
+        //             QuickSearch();
+
+        //             swal({
+        //                 title: '@langHelper.swal_msg_delete_success_title',
+        //                 text: '@langHelper.swal_msg_delete_success_text',
+        //                 timer: 2000,
+        //                 type: '@langHelper.swal_msg_success_type',
+        //             }).then(
+        //                 function() {
+        //                 },
+        //                 // handling the promise rejection
+        //                 function(dismiss) {
+        //                     if (dismiss === 'timer') {
+        //                     }
+        //                 }
+        //             );
+        //         } else {
+        //             swal({
+        //                 title: '@langHelper.swal_msg_failure_title',
+        //                 //text: '@langHelper.swal_msg_delete_failure_text',
+        //                 text: dataApi.message,
+        //                 type: '@langHelper.swal_exception_type',
+        //             })
+        //         }
+        //     }, function(dismiss) {
+        //     });
+        // };
+
+    </script>
+    }

@@ -1,0 +1,374 @@
+2025-10-09T17:13:17.5596690+07:00  [INF] User profile is available. Using '"/Users/haidang/.aspnet/DataProtection-Keys"' as key repository; keys will not be encrypted at rest. (a162847e)
+2025-10-09T17:13:17.7677720+07:00  [INF] Now listening on: "http://localhost:5001" (d826f4b8)
+2025-10-09T17:13:17.7678440+07:00  [INF] Now listening on: "http://localhost:5000" (d826f4b8)
+2025-10-09T17:13:17.7690310+07:00  [INF] Application started. Press Ctrl+C to shut down. (dcaefe54)
+2025-10-09T17:13:17.7690810+07:00  [INF] Hosting environment: "Development" (c3307c92)
+2025-10-09T17:13:17.7694010+07:00  [INF] Content root path: "/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/" (b5d60022)
+2025-10-09T17:13:18.0884280+07:00 0HNG73HRP0L4C:00000002 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/index.html - - (ca22a1cb)
+2025-10-09T17:13:18.1964640+07:00 0HNG73HRP0L4C:00000002 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/index.html - - - 200 - text/html;charset=utf-8 108.9736ms (791a596a)
+2025-10-09T17:13:18.2080820+07:00 0HNG73HRP0L4C:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/swagger-ui-bundle.js - - (ca22a1cb)
+2025-10-09T17:13:18.4349810+07:00 0HNG73HRP0L4C:00000003 [INF] Sending file. Request path: '"/swagger-ui-bundle.js"'. Physical path: '"N/A"' (27b0a520)
+2025-10-09T17:13:18.4361960+07:00 0HNG73HRP0L4C:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/swagger-ui-bundle.js - - - 200 1061536 application/javascript 228.0828ms (791a596a)
+2025-10-09T17:13:18.4970630+07:00 0HNG73HRP0L4C:00000004 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - (ca22a1cb)
+2025-10-09T17:13:18.6627610+07:00 0HNG73HRP0L4C:00000004 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - - 200 - application/json;charset=utf-8 165.6980ms (791a596a)
+2025-10-09T17:13:26.6810020+07:00 0HNG73HRP0L4D:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/dashboard/search?type=year - - (ca22a1cb)
+2025-10-09T17:13:26.6855990+07:00 0HNG73HRP0L4D:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-09T17:13:26.6873680+07:00 0HNG73HRP0L4D:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/dashboard/search?type=year - - - 204 - - 6.4834ms (791a596a)
+2025-10-09T17:13:26.6880820+07:00 0HNG73HRP0L4D:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/dashboard/search?type=year - - (ca22a1cb)
+2025-10-09T17:13:26.6884030+07:00 0HNG73HRP0L4D:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-09T17:13:26.6990890+07:00 0HNG73HRP0L4D:00000003 [WRN] Failed to determine the https port for redirect. (ca76cc21)
+2025-10-09T17:13:26.8944660+07:00 0HNG73HRP0L4D:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/dashboard/search?type=year - - - 404 0 - 206.3775ms (791a596a)
+2025-10-09T17:14:52.7412400+07:00  [INF] User profile is available. Using '"/Users/haidang/.aspnet/DataProtection-Keys"' as key repository; keys will not be encrypted at rest. (a162847e)
+2025-10-09T17:14:52.8960130+07:00  [INF] Now listening on: "http://localhost:5001" (d826f4b8)
+2025-10-09T17:14:52.8960770+07:00  [INF] Now listening on: "http://localhost:5000" (d826f4b8)
+2025-10-09T17:14:52.8973620+07:00  [INF] Application started. Press Ctrl+C to shut down. (dcaefe54)
+2025-10-09T17:14:52.8974090+07:00  [INF] Hosting environment: "Development" (c3307c92)
+2025-10-09T17:14:52.8974230+07:00  [INF] Content root path: "/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/" (b5d60022)
+2025-10-09T17:14:53.1929730+07:00 0HNG73IO4KSLI:00000002 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/index.html - - (ca22a1cb)
+2025-10-09T17:14:53.2320930+07:00 0HNG73IO4KSLI:00000002 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/index.html - - - 200 - text/html;charset=utf-8 39.6638ms (791a596a)
+2025-10-09T17:14:53.2980540+07:00 0HNG73IO4KSLI:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - (ca22a1cb)
+2025-10-09T17:14:53.3992000+07:00 0HNG73IO4KSLI:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - - 200 - application/json;charset=utf-8 101.1302ms (791a596a)
+2025-10-09T17:18:41.7329850+07:00 0HNG73IO4KSLJ:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/dashboard/search - - (ca22a1cb)
+2025-10-09T17:18:41.7381170+07:00 0HNG73IO4KSLJ:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-09T17:18:41.7393420+07:00 0HNG73IO4KSLJ:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/dashboard/search - - - 204 - - 6.8258ms (791a596a)
+2025-10-09T17:18:41.7402360+07:00 0HNG73IO4KSLJ:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/dashboard/search application/json 15 (ca22a1cb)
+2025-10-09T17:18:41.7402810+07:00 0HNG73IO4KSLJ:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-09T17:18:41.7472450+07:00 0HNG73IO4KSLJ:00000003 [WRN] Failed to determine the https port for redirect. (ca76cc21)
+2025-10-09T17:18:42.1670300+07:00 0HNG73IO4KSLJ:00000003 [INF] Executing endpoint '"WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)"' (500cc934)
+2025-10-09T17:18:42.1761750+07:00 0HNG73IO4KSLJ:00000003 [INF] Route matched with "{action = \"GetDashboardData\", controller = \"Dashboard\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetDashboardData(Libs.Models.Dashboard.DashboardSearchDto)" on controller "WebAPI.Controllers.DashboardController" ("WebAPI"). (122b2fdf)
+2025-10-09T17:18:43.8485340+07:00 0HNG73IO4KSLJ:00000003 [INF] Executing action method "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-09T17:18:44.0992460+07:00 0HNG73IO4KSLJ:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-09T17:18:44.2028260+07:00 0HNG73IO4KSLJ:00000003 [INF] Executed DbCommand ("16"ms) [Parameters=["@__effectiveStartYear_0='?' (DbType = Int32), @__8__locals1_currentYear_1='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT DATEPART(year, [s].[DeliveryDate]) AS [Year], COALESCE(SUM([s].[Price]), 0.0) AS [Revenue]
+FROM [SaleOut] AS [s]
+WHERE (DATEPART(year, [s].[DeliveryDate]) >= @__effectiveStartYear_0) AND (DATEPART(year, [s].[DeliveryDate]) <= @__8__locals1_currentYear_1)
+GROUP BY DATEPART(year, [s].[DeliveryDate])" (0723d8ff)
+2025-10-09T17:18:44.2681950+07:00 0HNG73IO4KSLJ:00000003 [INF] Executed DbCommand ("25"ms) [Parameters=["@__p_3='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT TOP(@__p_3) [s].[ProductCode], (
+    SELECT TOP(1) [s0].[ProductCode]
+    FROM [SaleOut] AS [s0]
+    WHERE (DATEPART(year, [s0].[DeliveryDate]) = COALESCE(NULL, DATEPART(year, GETDATE()))) AND ([s].[ProductCode] = [s0].[ProductCode])), COALESCE(SUM([s].[Price]), 0.0)
+FROM [SaleOut] AS [s]
+WHERE DATEPART(year, [s].[DeliveryDate]) = COALESCE(NULL, DATEPART(year, GETDATE()))
+GROUP BY [s].[ProductCode]
+HAVING COALESCE(SUM([s].[Price]), 0.0) > 0.0
+ORDER BY COALESCE(SUM([s].[Price]), 0.0) DESC" (0723d8ff)
+2025-10-09T17:18:44.3710880+07:00 0HNG73IO4KSLJ:00000003 [INF] Executed DbCommand ("4"ms) [Parameters=["@__year_0='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[CustomerCode], CASE
+    WHEN [m].[ID] IS NOT NULL THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END, [m].[ItemName], [s].[Price], [s].[DeliveryDate]
+FROM [SaleOut] AS [s]
+LEFT JOIN [MasterCustomerVendor] AS [m] ON [s].[CustomerCode] = [m].[ItemCode]
+WHERE DATEPART(year, [s].[DeliveryDate]) = @__year_0" (0723d8ff)
+2025-10-09T17:18:44.4496100+07:00 0HNG73IO4KSLJ:00000003 [INF] Executed DbCommand ("72"ms) [Parameters=["@__8__locals1_year_0='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [p].[ID], [p].[AddDateTime], [p].[BatchNoTotal], [p].[BranchCode], [p].[CartonPerPallet], [p].[Classification], [p].[CreateBy], [p].[DepartmentCode], [p].[ErrorDescription], [p].[ErrorList], [p].[FactoryCode], [p].[ListBatchNo], [p].[LocationCode], [p].[LotNo], [p].[MachineCode], [p].[ModDateTime], [p].[NumOfPlan], [p].[NumberInput], [p].[NumberProcess], [p].[PalletNo], [p].[Price], [p].[ProcessCode], [p].[ProductCode], [p].[Quantity], [p].[QuantityNG], [p].[QuantityPallet], [p].[QuantityPrinted], [p].[QuantityUnprinted], [p].[Remaining], [p].[ScanDate], [p].[So], [p].[Status], [p].[UnitPrice], [p].[UpdVesionNo], [p].[UpdateBy], [p].[UpdateDescription], [p].[WarehouseCode], [p].[WoDate], [p].[WoNo]
+FROM [ProduceIn] AS [p]
+WHERE DATEPART(year, [p].[WoDate]) = @__8__locals1_year_0" (0723d8ff)
+2025-10-09T17:18:44.4839640+07:00 0HNG73IO4KSLJ:00000003 [INF] Executed action method "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 632.7265ms. (50a9e262)
+2025-10-09T17:18:44.4897320+07:00 0HNG73IO4KSLJ:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-09T17:18:44.5475790+07:00 0HNG73IO4KSLJ:00000003 [INF] Executed action "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)" in 2368.559ms (afa2e885)
+2025-10-09T17:18:44.5481740+07:00 0HNG73IO4KSLJ:00000003 [INF] Executed endpoint '"WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)"' (99874f2b)
+2025-10-09T17:18:44.5581470+07:00 0HNG73IO4KSLJ:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/dashboard/search application/json 15 - 200 - application/json;+charset=utf-8 2817.8767ms (791a596a)
+2025-10-09T17:18:45.8454610+07:00 0HNG73IO4KSLJ:00000004 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/masterProcess/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-09T17:18:45.8457980+07:00 0HNG73IO4KSLJ:00000004 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-09T17:18:45.8459540+07:00 0HNG73IO4KSLJ:00000004 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/masterProcess/search?pageIndex=0&pageSize=10 - - - 204 - - 0.5312ms (791a596a)
+2025-10-09T17:18:45.8706410+07:00 0HNG73IO4KSLJ:00000005 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/masterProcess/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-09T17:18:45.8710660+07:00 0HNG73IO4KSLJ:00000005 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-09T17:18:45.8726090+07:00 0HNG73IO4KSLK:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=MasterProcess - - (ca22a1cb)
+2025-10-09T17:18:45.8732310+07:00 0HNG73IO4KSLK:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-09T17:18:45.8734550+07:00 0HNG73IO4KSLK:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=MasterProcess - - - 204 - - 0.9300ms (791a596a)
+2025-10-09T17:18:45.8747610+07:00 0HNG73IO4KSLK:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=MasterProcess - - (ca22a1cb)
+2025-10-09T17:18:45.8752240+07:00 0HNG73IO4KSLK:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-09T17:18:45.9073000+07:00 0HNG73IO4KSLK:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-09T17:18:45.9112870+07:00 0HNG73IO4KSLK:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-09T17:18:46.2062890+07:00 0HNG73IO4KSLJ:00000005 [INF] Executing endpoint '"WebAPI.Controllers.MasterProcessController.GetSearchData (WebAPI)"' (500cc934)
+2025-10-09T17:18:46.2093600+07:00 0HNG73IO4KSLJ:00000005 [INF] Route matched with "{action = \"GetSearchData\", controller = \"MasterProcess\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.MasterProcess.MasterProcessSearchDto]]]] GetSearchData(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.MasterProcessController" ("WebAPI"). (122b2fdf)
+2025-10-09T17:18:46.2275650+07:00 0HNG73IO4KSLK:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-09T17:18:46.2315200+07:00 0HNG73IO4KSLK:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-09T17:18:46.2838700+07:00 0HNG73IO4KSLK:00000003 [INF] Executed DbCommand ("51"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-09T17:18:46.3217500+07:00 0HNG73IO4KSLK:00000003 [INF] Executed DbCommand ("4"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-09T17:18:46.3491150+07:00 0HNG73IO4KSLK:00000003 [INF] Executed DbCommand ("20"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-09T17:18:46.4710290+07:00 0HNG73IO4KSLK:00000003 [INF] Executed DbCommand ("71"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-09T17:18:46.5133360+07:00 0HNG73IO4KSLK:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 285.698ms. (50a9e262)
+2025-10-09T17:18:46.5135830+07:00 0HNG73IO4KSLK:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-09T17:18:46.5296820+07:00 0HNG73IO4KSLK:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 618.2499ms (afa2e885)
+2025-10-09T17:18:46.5297610+07:00 0HNG73IO4KSLK:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-09T17:18:46.5300630+07:00 0HNG73IO4KSLK:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=MasterProcess - - - 200 - application/json;+charset=utf-8 655.2496ms (791a596a)
+2025-10-09T17:18:46.5688550+07:00 0HNG73IO4KSLJ:00000005 [INF] Executing action method "WebAPI.Controllers.MasterProcessController.GetSearchData (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-09T17:18:46.7734350+07:00 0HNG73IO4KSLJ:00000005 [INF] Executed action method "WebAPI.Controllers.MasterProcessController.GetSearchData (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 204.4664ms. (50a9e262)
+2025-10-09T17:18:46.7735800+07:00 0HNG73IO4KSLJ:00000005 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-09T17:18:46.7798300+07:00 0HNG73IO4KSLJ:00000005 [INF] Executed action "WebAPI.Controllers.MasterProcessController.GetSearchData (WebAPI)" in 570.4305ms (afa2e885)
+2025-10-09T17:18:46.7798490+07:00 0HNG73IO4KSLJ:00000005 [INF] Executed endpoint '"WebAPI.Controllers.MasterProcessController.GetSearchData (WebAPI)"' (99874f2b)
+2025-10-09T17:18:46.7802670+07:00 0HNG73IO4KSLJ:00000005 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/masterProcess/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 909.6233ms (791a596a)
+2025-10-09T17:18:49.9374690+07:00 0HNG73IO4KSLK:00000004 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=MasterProductProcess - - (ca22a1cb)
+2025-10-09T17:18:49.9374580+07:00 0HNG73IO4KSLJ:00000006 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/masterProductProcess/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-09T17:18:49.9375700+07:00 0HNG73IO4KSLK:00000004 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-09T17:18:49.9375820+07:00 0HNG73IO4KSLJ:00000006 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-09T17:18:49.9376660+07:00 0HNG73IO4KSLJ:00000006 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/masterProductProcess/search?pageIndex=0&pageSize=10 - - - 204 - - 0.3331ms (791a596a)
+2025-10-09T17:18:49.9376680+07:00 0HNG73IO4KSLK:00000004 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=MasterProductProcess - - - 204 - - 0.3331ms (791a596a)
+2025-10-09T17:18:49.9383270+07:00 0HNG73IO4KSLJ:00000007 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=MasterProductProcess - - (ca22a1cb)
+2025-10-09T17:18:49.9384160+07:00 0HNG73IO4KSLJ:00000007 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-09T17:18:49.9385430+07:00 0HNG73IO4KSLK:00000005 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/masterProductProcess/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-09T17:18:49.9385720+07:00 0HNG73IO4KSLK:00000005 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-09T17:18:49.9410370+07:00 0HNG73IO4KSLJ:00000007 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-09T17:18:49.9416040+07:00 0HNG73IO4KSLJ:00000007 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-09T17:18:50.2130090+07:00 0HNG73IO4KSLK:00000005 [INF] Executing endpoint '"WebAPI.Controllers.MasterProductProcessController.GetMapStageProductSearch (WebAPI)"' (500cc934)
+2025-10-09T17:18:50.2154100+07:00 0HNG73IO4KSLK:00000005 [INF] Route matched with "{action = \"GetMapStageProductSearch\", controller = \"MasterProductProcess\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.MasterProductProcess.MasterProductProcessSearchDto]]] GetMapStageProductSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.MasterProductProcessController" ("WebAPI"). (122b2fdf)
+2025-10-09T17:18:50.3447620+07:00 0HNG73IO4KSLJ:00000007 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-09T17:18:50.3546450+07:00 0HNG73IO4KSLJ:00000007 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-09T17:18:50.4496480+07:00 0HNG73IO4KSLJ:00000007 [INF] Executed DbCommand ("69"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-09T17:18:50.6196540+07:00 0HNG73IO4KSLJ:00000007 [INF] Executed DbCommand ("26"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-09T17:18:50.6513740+07:00 0HNG73IO4KSLJ:00000007 [INF] Executed DbCommand ("28"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-09T17:18:50.7034140+07:00 0HNG73IO4KSLJ:00000007 [INF] Executed DbCommand ("51"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-09T17:18:50.7044090+07:00 0HNG73IO4KSLJ:00000007 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 359.5917ms. (50a9e262)
+2025-10-09T17:18:50.7045510+07:00 0HNG73IO4KSLJ:00000007 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-09T17:18:50.7050390+07:00 0HNG73IO4KSLJ:00000007 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 763.3604ms (afa2e885)
+2025-10-09T17:18:50.7050570+07:00 0HNG73IO4KSLJ:00000007 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-09T17:18:50.7051250+07:00 0HNG73IO4KSLJ:00000007 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=MasterProductProcess - - - 200 - application/json;+charset=utf-8 766.8165ms (791a596a)
+2025-10-09T17:18:50.7180190+07:00 0HNG73IO4KSLK:00000005 [INF] Executing action method "WebAPI.Controllers.MasterProductProcessController.GetMapStageProductSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-09T17:18:51.0413180+07:00 0HNG73IO4KSLK:00000005 [INF] Executed action "WebAPI.Controllers.MasterProductProcessController.GetMapStageProductSearch (WebAPI)" in 825.8387ms (afa2e885)
+2025-10-09T17:18:51.0415680+07:00 0HNG73IO4KSLK:00000005 [INF] Executed endpoint '"WebAPI.Controllers.MasterProductProcessController.GetMapStageProductSearch (WebAPI)"' (99874f2b)
+2025-10-09T17:18:51.1303080+07:00 0HNG73IO4KSLK:00000005 [ERR] 10/09/2025 10:18:51 - Unhandled exception occurred. Path: "/api/masterProductProcess/search", Method: "POST", ClientIP: "::1", Exception: "SqlException", Message: "Invalid column name 'ProductName'.", Inner Message: null (487d7619)
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid column name 'ProductName'.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at Microsoft.Data.SqlClient.SqlDataReader.get_MetaData()
+   at Microsoft.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at Microsoft.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean isAsync, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at Microsoft.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry, String method)
+   at Microsoft.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at Microsoft.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior)
+   at Microsoft.Data.SqlClient.SqlCommand.ExecuteDbDataReader(CommandBehavior behavior)
+   at System.Data.Common.DbCommand.System.Data.IDbCommand.ExecuteReader(CommandBehavior behavior)
+   at Dapper.SqlMapper.ExecuteReaderWithFlagsFallback(IDbCommand cmd, Boolean wasClosed, CommandBehavior behavior) in /_/Dapper/SqlMapper.cs:line 1156
+   at Dapper.SqlMapper.QueryImpl[T](IDbConnection cnn, CommandDefinition command, Type effectiveType)+MoveNext() in /_/Dapper/SqlMapper.cs:line 1184
+   at System.Collections.Generic.List`1..ctor(IEnumerable`1 collection)
+   at System.Linq.Enumerable.ToList[TSource](IEnumerable`1 source)
+   at Dapper.SqlMapper.Query[T](IDbConnection cnn, String sql, Object param, IDbTransaction transaction, Boolean buffered, Nullable`1 commandTimeout, Nullable`1 commandType) in /_/Dapper/SqlMapper.cs:line 815
+   at Dapper.SqlMapper.Query(IDbConnection cnn, String sql, Object param, IDbTransaction transaction, Boolean buffered, Nullable`1 commandTimeout, Nullable`1 commandType) in /_/Dapper/SqlMapper.cs:line 737
+   at WebAPI.Helpers.HD_CoreHelper.GetDataSearchPagination(SqlConnection connection, String tableName, List`1 listSearch, String supplementaryConditions, String user, Int32 pageIndex, Int32 pageSize, String tableView) in /Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/Helpers/HD_CoreHelperSearch.cs:line 165
+   at WebAPI.Services.MasterProductProcessService.GetData(Dictionary`2 dictionaryData, Int32 pageSize, Int32 pageIndex) in /Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/Services/MasterProductProcessService.cs:line 46
+   at WebAPI.Services.MasterProductProcessService.GetData(Dictionary`2 dictionaryData, Int32 pageSize, Int32 pageIndex) in /Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/Services/MasterProductProcessService.cs:line 48
+   at WebAPI.Controllers.MasterProductProcessController.GetMapStageProductSearch(Int32 pageSize, Int32 pageIndex, Dictionary`2 model) in /Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/Controllers/MasterProductProcessController.cs:line 33
+   at lambda_method749(Closure , Object )
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Logged|12_1(ControllerActionInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|6_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.Policy.AuthorizationMiddlewareResultHandler.HandleAsync(RequestDelegate next, HttpContext context, AuthorizationPolicy policy, PolicyAuthorizationResult authorizeResult)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at WebAPI.Middlewares.GlobalExceptionMiddleware.InvokeAsync(HttpContext context, RequestDelegate next) in /Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/Middlewares/GlobalExceptionMiddleware.cs:line 25
+ClientConnectionId:700d367c-e4f9-4844-b998-4d5410057fec
+Error Number:207,State:1,Class:16
+2025-10-09T17:18:51.1342110+07:00 0HNG73IO4KSLK:00000005 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/masterProductProcess/search?pageIndex=0&pageSize=10 application/json 2 - 500 - application/json 1195.8887ms (791a596a)
+2025-10-09T17:19:13.1741320+07:00 0HNG73IO4KSLL:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/masterProductProcess/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-09T17:19:13.1741330+07:00 0HNG73IO4KSLM:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=MasterProductProcess - - (ca22a1cb)
+2025-10-09T17:19:13.1756250+07:00 0HNG73IO4KSLL:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-09T17:19:13.1756250+07:00 0HNG73IO4KSLM:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-09T17:19:13.1762030+07:00 0HNG73IO4KSLL:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/masterProductProcess/search?pageIndex=0&pageSize=10 - - - 204 - - 25.6251ms (791a596a)
+2025-10-09T17:19:13.1762030+07:00 0HNG73IO4KSLM:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=MasterProductProcess - - - 204 - - 2.1758ms (791a596a)
+2025-10-09T17:19:13.2531330+07:00 0HNG73IO4KSLL:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=MasterProductProcess - - (ca22a1cb)
+2025-10-09T17:19:13.2753450+07:00 0HNG73IO4KSLM:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/masterProductProcess/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-09T17:19:13.2755270+07:00 0HNG73IO4KSLM:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-09T17:19:13.3298970+07:00 0HNG73IO4KSLL:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-09T17:19:13.3354060+07:00 0HNG73IO4KSLL:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-09T17:19:13.3364270+07:00 0HNG73IO4KSLL:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-09T17:19:13.7342740+07:00 0HNG73IO4KSLM:00000003 [INF] Executing endpoint '"WebAPI.Controllers.MasterProductProcessController.GetMapStageProductSearch (WebAPI)"' (500cc934)
+2025-10-09T17:19:13.7343550+07:00 0HNG73IO4KSLM:00000003 [INF] Route matched with "{action = \"GetMapStageProductSearch\", controller = \"MasterProductProcess\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.MasterProductProcess.MasterProductProcessSearchDto]]] GetMapStageProductSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.MasterProductProcessController" ("WebAPI"). (122b2fdf)
+2025-10-09T17:19:13.8939940+07:00 0HNG73IO4KSLL:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-09T17:19:13.8945520+07:00 0HNG73IO4KSLL:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-09T17:19:13.9104930+07:00 0HNG73IO4KSLL:00000003 [INF] Executed DbCommand ("16"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-09T17:19:13.9251870+07:00 0HNG73IO4KSLL:00000003 [INF] Executed DbCommand ("14"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-09T17:19:13.9753390+07:00 0HNG73IO4KSLL:00000003 [INF] Executed DbCommand ("49"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-09T17:19:14.0491210+07:00 0HNG73IO4KSLL:00000003 [INF] Executed DbCommand ("73"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-09T17:19:14.0493000+07:00 0HNG73IO4KSLM:00000003 [INF] Executing action method "WebAPI.Controllers.MasterProductProcessController.GetMapStageProductSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-09T17:19:16.6969950+07:00 0HNG73IO4KSLL:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 2802.8948ms. (50a9e262)
+2025-10-09T17:19:16.6971530+07:00 0HNG73IO4KSLL:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-09T17:19:16.6977320+07:00 0HNG73IO4KSLL:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 3361.1495ms (afa2e885)
+2025-10-09T17:19:16.6977500+07:00 0HNG73IO4KSLL:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-09T17:19:16.6978090+07:00 0HNG73IO4KSLL:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=MasterProductProcess - - - 200 - application/json;+charset=utf-8 3444.7143ms (791a596a)
+2025-10-09T17:21:37.5920610+07:00 0HNG73IO4KSLN:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/masterProductProcess/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-09T17:21:37.5920610+07:00 0HNG73IO4KSLO:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=MasterProductProcess - - (ca22a1cb)
+2025-10-09T17:21:37.5928030+07:00 0HNG73IO4KSLO:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-09T17:21:37.5928080+07:00 0HNG73IO4KSLN:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-09T17:21:37.5929450+07:00 0HNG73IO4KSLM:00000003 [INF] Executed action "WebAPI.Controllers.MasterProductProcessController.GetMapStageProductSearch (WebAPI)" in 143855.8182ms (afa2e885)
+2025-10-09T17:21:37.5931070+07:00 0HNG73IO4KSLN:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/masterProductProcess/search?pageIndex=0&pageSize=10 - - - 204 - - 1.2721ms (791a596a)
+2025-10-09T17:21:37.5931150+07:00 0HNG73IO4KSLO:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=MasterProductProcess - - - 204 - - 1.2714ms (791a596a)
+2025-10-09T17:21:37.5933810+07:00 0HNG73IO4KSLM:00000003 [INF] Executed endpoint '"WebAPI.Controllers.MasterProductProcessController.GetMapStageProductSearch (WebAPI)"' (99874f2b)
+2025-10-09T17:21:37.6191000+07:00 0HNG73IO4KSLO:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/masterProductProcess/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-09T17:21:37.6191510+07:00 0HNG73IO4KSLN:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=MasterProductProcess - - (ca22a1cb)
+2025-10-09T17:21:37.6191790+07:00 0HNG73IO4KSLO:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-09T17:21:37.6445300+07:00 0HNG73IO4KSLN:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-09T17:21:37.7273140+07:00 0HNG73IO4KSLN:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-09T17:21:37.7274810+07:00 0HNG73IO4KSLN:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-09T17:21:37.7294190+07:00 0HNG73IO4KSLM:00000003 [ERR] 10/09/2025 10:21:37 - Unhandled exception occurred. Path: "/api/masterProductProcess/search", Method: "POST", ClientIP: "::1", Exception: "SqlException", Message: "Invalid column name 'ProductName'.", Inner Message: null (487d7619)
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid column name 'ProductName'.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at Microsoft.Data.SqlClient.SqlDataReader.get_MetaData()
+   at Microsoft.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at Microsoft.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean isAsync, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at Microsoft.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry, String method)
+   at Microsoft.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at Microsoft.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior)
+   at Microsoft.Data.SqlClient.SqlCommand.ExecuteDbDataReader(CommandBehavior behavior)
+   at System.Data.Common.DbCommand.System.Data.IDbCommand.ExecuteReader(CommandBehavior behavior)
+   at Dapper.SqlMapper.ExecuteReaderWithFlagsFallback(IDbCommand cmd, Boolean wasClosed, CommandBehavior behavior) in /_/Dapper/SqlMapper.cs:line 1156
+   at Dapper.SqlMapper.QueryImpl[T](IDbConnection cnn, CommandDefinition command, Type effectiveType)+MoveNext() in /_/Dapper/SqlMapper.cs:line 1184
+   at System.Collections.Generic.List`1..ctor(IEnumerable`1 collection)
+   at System.Linq.Enumerable.ToList[TSource](IEnumerable`1 source)
+   at Dapper.SqlMapper.Query[T](IDbConnection cnn, String sql, Object param, IDbTransaction transaction, Boolean buffered, Nullable`1 commandTimeout, Nullable`1 commandType) in /_/Dapper/SqlMapper.cs:line 815
+   at Dapper.SqlMapper.Query(IDbConnection cnn, String sql, Object param, IDbTransaction transaction, Boolean buffered, Nullable`1 commandTimeout, Nullable`1 commandType) in /_/Dapper/SqlMapper.cs:line 737
+   at WebAPI.Helpers.HD_CoreHelper.GetDataSearchPagination(SqlConnection connection, String tableName, List`1 listSearch, String supplementaryConditions, String user, Int32 pageIndex, Int32 pageSize, String tableView) in /Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/Helpers/HD_CoreHelperSearch.cs:line 165
+   at WebAPI.Services.MasterProductProcessService.GetData(Dictionary`2 dictionaryData, Int32 pageSize, Int32 pageIndex) in /Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/Services/MasterProductProcessService.cs:line 46
+   at WebAPI.Services.MasterProductProcessService.GetData(Dictionary`2 dictionaryData, Int32 pageSize, Int32 pageIndex) in /Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/Services/MasterProductProcessService.cs:line 48
+   at WebAPI.Controllers.MasterProductProcessController.GetMapStageProductSearch(Int32 pageSize, Int32 pageIndex, Dictionary`2 model) in /Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/Controllers/MasterProductProcessController.cs:line 33
+   at lambda_method749(Closure , Object )
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Logged|12_1(ControllerActionInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|6_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.Policy.AuthorizationMiddlewareResultHandler.HandleAsync(RequestDelegate next, HttpContext context, AuthorizationPolicy policy, PolicyAuthorizationResult authorizeResult)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at WebAPI.Middlewares.GlobalExceptionMiddleware.InvokeAsync(HttpContext context, RequestDelegate next) in /Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/Middlewares/GlobalExceptionMiddleware.cs:line 25
+ClientConnectionId:700d367c-e4f9-4844-b998-4d5410057fec
+Error Number:207,State:1,Class:16
+2025-10-09T17:21:37.7318060+07:00 0HNG73IO4KSLM:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/masterProductProcess/search?pageIndex=0&pageSize=10 application/json 2 - 500 - application/json 144475.9414ms (791a596a)
+2025-10-09T17:21:37.8829310+07:00 0HNG73IO4KSLO:00000003 [INF] Executing endpoint '"WebAPI.Controllers.MasterProductProcessController.GetMapStageProductSearch (WebAPI)"' (500cc934)
+2025-10-09T17:21:37.8829950+07:00 0HNG73IO4KSLO:00000003 [INF] Route matched with "{action = \"GetMapStageProductSearch\", controller = \"MasterProductProcess\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.MasterProductProcess.MasterProductProcessSearchDto]]] GetMapStageProductSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.MasterProductProcessController" ("WebAPI"). (122b2fdf)
+2025-10-09T17:21:38.0017660+07:00 0HNG73IO4KSLN:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-09T17:21:38.0022930+07:00 0HNG73IO4KSLN:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-09T17:21:38.0101550+07:00 0HNG73IO4KSLN:00000003 [INF] Executed DbCommand ("8"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-09T17:21:38.0585490+07:00 0HNG73IO4KSLN:00000003 [INF] Executed DbCommand ("47"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-09T17:21:38.0904250+07:00 0HNG73IO4KSLN:00000003 [INF] Executed DbCommand ("31"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-09T17:21:38.1347180+07:00 0HNG73IO4KSLN:00000003 [INF] Executed DbCommand ("44"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-09T17:21:38.1354520+07:00 0HNG73IO4KSLN:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 133.6405ms. (50a9e262)
+2025-10-09T17:21:38.1355840+07:00 0HNG73IO4KSLN:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-09T17:21:38.1360870+07:00 0HNG73IO4KSLN:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 408.5741ms (afa2e885)
+2025-10-09T17:21:38.1361040+07:00 0HNG73IO4KSLN:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-09T17:21:38.1361550+07:00 0HNG73IO4KSLN:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=MasterProductProcess - - - 200 - application/json;+charset=utf-8 516.9955ms (791a596a)
+2025-10-09T17:21:38.1583360+07:00 0HNG73IO4KSLO:00000003 [INF] Executing action method "WebAPI.Controllers.MasterProductProcessController.GetMapStageProductSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-09T17:21:38.9184690+07:00 0HNG73IO4KSLO:00000003 [INF] Executed action method "WebAPI.Controllers.MasterProductProcessController.GetMapStageProductSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 760.0881ms. (50a9e262)
+2025-10-09T17:21:38.9185700+07:00 0HNG73IO4KSLO:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-09T17:21:38.9187950+07:00 0HNG73IO4KSLO:00000003 [INF] Executed action "WebAPI.Controllers.MasterProductProcessController.GetMapStageProductSearch (WebAPI)" in 1035.7637ms (afa2e885)
+2025-10-09T17:21:38.9188110+07:00 0HNG73IO4KSLO:00000003 [INF] Executed endpoint '"WebAPI.Controllers.MasterProductProcessController.GetMapStageProductSearch (WebAPI)"' (99874f2b)
+2025-10-09T17:21:38.9188600+07:00 0HNG73IO4KSLO:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/masterProductProcess/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 1299.7673ms (791a596a)
+2025-10-09T17:32:04.8995890+07:00 0HNG73IO4KSLP:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/masterProductProcess/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-09T17:32:04.8995890+07:00 0HNG73IO4KSLQ:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=MasterProductProcess - - (ca22a1cb)
+2025-10-09T17:32:04.9015770+07:00 0HNG73IO4KSLQ:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-09T17:32:04.9015770+07:00 0HNG73IO4KSLP:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-09T17:32:04.9032800+07:00 0HNG73IO4KSLQ:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=MasterProductProcess - - - 204 - - 3.5388ms (791a596a)
+2025-10-09T17:32:04.9872700+07:00 0HNG73IO4KSLP:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/masterProductProcess/search?pageIndex=0&pageSize=10 - - - 204 - - 3.5606ms (791a596a)
+2025-10-09T17:32:05.0764310+07:00 0HNG73IO4KSLP:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=MasterProductProcess - - (ca22a1cb)
+2025-10-09T17:32:05.0765050+07:00 0HNG73IO4KSLQ:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/masterProductProcess/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-09T17:32:05.0766000+07:00 0HNG73IO4KSLQ:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-09T17:32:05.1094150+07:00 0HNG73IO4KSLP:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-09T17:32:05.1127400+07:00 0HNG73IO4KSLP:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-09T17:32:05.1133270+07:00 0HNG73IO4KSLP:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-09T17:32:05.9317400+07:00 0HNG73IO4KSLQ:00000003 [INF] Executing endpoint '"WebAPI.Controllers.MasterProductProcessController.GetMapStageProductSearch (WebAPI)"' (500cc934)
+2025-10-09T17:32:05.9318200+07:00 0HNG73IO4KSLQ:00000003 [INF] Route matched with "{action = \"GetMapStageProductSearch\", controller = \"MasterProductProcess\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.MasterProductProcess.MasterProductProcessSearchDto]]] GetMapStageProductSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.MasterProductProcessController" ("WebAPI"). (122b2fdf)
+2025-10-09T17:32:06.2258500+07:00 0HNG73IO4KSLP:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-09T17:32:06.2264610+07:00 0HNG73IO4KSLP:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-09T17:32:06.2328500+07:00 0HNG73IO4KSLP:00000003 [INF] Executed DbCommand ("6"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-09T17:32:06.2712370+07:00 0HNG73IO4KSLP:00000003 [INF] Executed DbCommand ("38"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-09T17:32:06.2757210+07:00 0HNG73IO4KSLP:00000003 [INF] Executed DbCommand ("4"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-09T17:32:06.3319110+07:00 0HNG73IO4KSLP:00000003 [INF] Executed DbCommand ("56"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-09T17:32:06.3325270+07:00 0HNG73IO4KSLP:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 106.664ms. (50a9e262)
+2025-10-09T17:32:06.3326650+07:00 0HNG73IO4KSLP:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-09T17:32:06.3332770+07:00 0HNG73IO4KSLP:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 1220.1278ms (afa2e885)
+2025-10-09T17:32:06.3332950+07:00 0HNG73IO4KSLP:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-09T17:32:06.3333580+07:00 0HNG73IO4KSLP:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=MasterProductProcess - - - 200 - application/json;+charset=utf-8 1257.2329ms (791a596a)
+2025-10-09T17:32:06.3376120+07:00 0HNG73IO4KSLQ:00000003 [INF] Executing action method "WebAPI.Controllers.MasterProductProcessController.GetMapStageProductSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-09T17:41:38.9167600+07:00 0HNG73IO4KSLQ:00000003 [INF] Executed action method "WebAPI.Controllers.MasterProductProcessController.GetMapStageProductSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 97422.3972ms. (50a9e262)
+2025-10-09T17:41:38.9171710+07:00 0HNG73IO4KSLQ:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-09T17:41:38.9178970+07:00 0HNG73IO4KSLQ:00000003 [INF] Executed action "WebAPI.Controllers.MasterProductProcessController.GetMapStageProductSearch (WebAPI)" in 97829.6437ms (afa2e885)
+2025-10-09T17:41:38.9179780+07:00 0HNG73IO4KSLQ:00000003 [INF] Executed endpoint '"WebAPI.Controllers.MasterProductProcessController.GetMapStageProductSearch (WebAPI)"' (99874f2b)
+2025-10-09T17:41:38.9181420+07:00 0HNG73IO4KSLQ:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/masterProductProcess/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 98685.4213ms (791a596a)

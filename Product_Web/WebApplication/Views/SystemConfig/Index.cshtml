@@ -1,0 +1,122 @@
+﻿@using System.Globalization
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer localizer
+@{
+    ViewData["Title"] = "System Config";
+}
+@using Libs.Constants;
+@using Microsoft.Extensions.Localization
+@using HD_WebComponents.Models;
+@using WebApplication.Helpers
+@using static Libs.Constants.SCREENS
+@using static Libs.Constants.ACTIONS
+@using static WebApplication.Helpers.SystemPermission
+
+@{
+    var LanguageComponents = LanguageHelper.GetLanguageComponents();
+
+    //Columns init
+    List<ColumnModel> columns = new List<ColumnModel>
+    {
+        new ColumnModel (name:"ID", header:"#", searchVisible:false),
+        new ColumnModel (name:"ConfigKey", header: localizer.GetString("ConfigKey")),
+        new ColumnModel (name:"ConfigValue", header: localizer.GetString("ConfigValue")),
+        new ColumnModel (name:"Description", header: localizer.GetString("Description")),
+        new ColumnModel (name:"Factory", header:localizer.GetString("Factory")),
+        new ColumnModel (name:"Department", header:localizer.GetString("Department")),
+    };
+
+    //SearchArea init
+    SearchAreaModel searchArea = new SearchAreaModel(columns: columns);
+    searchArea.AddButton(text: LanguageComponents.Search, isModalTarget: true, iconClass: "fa fa-search", allowAction: CheckAction(SystemConfig, View));
+    searchArea.SetOnLoad(requestUrl: "/SystemConfig/Search");
+
+    //Table init
+    TableModel tableComponent = new TableModel(columns: columns, searchArea: searchArea);
+    tableComponent.SetOnDelete("/SystemConfig/Delete");
+
+    //Controls init for ModalEdit
+    var controlConfigCode = new ControlModel(name: "ConfigKey", header: localizer.GetString("ConfigKey"), type: ControlType.Text, isReadonly: true);
+    var controlDescription = new ControlModel(name: "Description", header: localizer.GetString("Description"), type: ControlType.Text, isReadonly: true);
+    var controlConfigValue = new ControlModel(name: "ConfigValue", header: localizer.GetString("ConfigValue"), type: ControlType.Text);
+
+    //Modal Edit: Init
+    ModalModel modalEdit = new ModalModel(modalName: "Edit", type: ModalType.Edit, header: LanguageComponents.Edit, controlPrefixId: "e");
+    ///Modal Edit: Add hidden controls
+    modalEdit.AddHiddenControl(name: "Id");
+    //Modal Edit: Add rows
+    modalEdit.AddRow(controlConfigCode);
+    modalEdit.AddRow(controlDescription);
+    modalEdit.AddRow(controlConfigValue);
+    modalEdit.SetOnSubmit(requestUrl: "/SystemConfig/Upsert");
+}
+
+@await Component.InvokeAsync("SearchArea", searchArea)
+@await Component.InvokeAsync("Table", tableComponent)
+@await Component.InvokeAsync("Modal", modalEdit)
+@section Scripts
+    {
+    <script>
+        function LoadData(dataApi) {
+            var i = 1;
+            $('#@tableComponent.Id').DataTable({
+                destroy: true,
+                ordering: false,
+                searching: false,
+                scrollX: true,
+                language: {
+                    lengthMenu: '@LanguageComponents.dt_lang_lengthMenu',
+                    zeroRecords: '@LanguageComponents.dt_lang_zeroRecords',
+                    info: '@LanguageComponents.dt_lang_info',
+                    infoEmpty: '@LanguageComponents.dt_lang_infoEmpty',
+                    infoFiltered: '@LanguageComponents.dt_lang_infoFiltered',
+                    search: '@LanguageComponents.dt_lang_search',
+                    paginate: {
+                        previous: '@LanguageComponents.dt_lang_paginate_previous',
+                        next: '@LanguageComponents.dt_lang_paginate_next',
+                    }
+                },
+                data: dataApi,
+                columns: [
+                    {
+                        data: 'id',
+                        render: function (data) {
+                            var ButtonEdit = AddButtonEdit('ShowEditModal(' + data + ')');
+                            var edit = "@CheckAction(SystemConfig, Edit)";
+                            if (edit == "True") {
+
+                                return ButtonEdit
+                            }
+                            else {
+                                return i++;
+                            }
+                        }
+                    },
+                    { data: "configKey" },
+                    { data: "configValue" },
+                    { data: "description" },
+                    { data: 'factory' },
+                    { data: 'department' },
+                ],
+                columnDefs: [
+                    { className: "text-center", targets: [0] }
+                ]
+            });
+        }
+
+
+        function ShowEditModal(id) {
+            const dataRes = CallWebApi('GET', '/SystemConfig/ModalData' + '?id=' + id, null, 'application/json;charset=UTF-8', 'json');
+            const data = dataRes.responseJSON.data;
+            if (data != null) {
+                $("#eId").val(data.id);
+                $("#eConfigKey").val(data.configKey);
+                $("#eDescription").val(data.description);
+                $("#eConfigValue").val(data.configValue);
+
+                $("#@modalEdit.ModalName").modal('show');
+            }
+
+            $("#@modalEdit.ModalName").modal('show');
+        };
+    </script>
+}

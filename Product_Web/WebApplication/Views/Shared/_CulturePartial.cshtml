@@ -1,0 +1,21 @@
+﻿@using Microsoft.AspNetCore.Builder
+@using Microsoft.AspNetCore.Localization
+@using Microsoft.Extensions.Options
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer localizer
+@inject IOptions<RequestLocalizationOptions> LocOptions
+@{
+    var returnUrl = string.IsNullOrEmpty(Context.Request.Path) ? "~/" : $"~{Context.Request.Path.Value}{Context.Request.QueryString}";
+}
+
+<li class="dropdown notification-list">
+    <div class="dropdown notification-list nav-pro-img">
+        <a class="dropdown-toggle nav-link arrow-none waves-effect nav-user waves-light" data-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
+            <img src="~/images/translate-200.png" alt="translate" class="rounded-circle">
+        </a>
+        <div class="dropdown-menu dropdown-menu-right profile-dropdown ">
+            <a class="dropdown-item" href="@Url.Action("SetCulture", "Culture", new {culture = "en-US", returnUrl = returnUrl})"><img src="~/images/united-states.png" class="m-r-5" /> @localizer["en-US"] </a>
+            @* <a class="dropdown-item" href="@Url.Action("SetCulture", "Culture", new {culture = "ja-JP", returnUrl = returnUrl})"><img src="~/images/japan.png" class="m-r-5" />@localizer["ja-JP"]</a> *@
+            <a class="dropdown-item" href="@Url.Action("SetCulture", "Culture", new {culture = "vi-VN", returnUrl = returnUrl})"><img src="~/images/vietnam.png" class="m-r-5" />@localizer["vi-VN"]</a>
+        </div>
+    </div>
+</li>

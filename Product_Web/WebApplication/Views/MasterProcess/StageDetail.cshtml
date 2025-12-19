@@ -1,0 +1,413 @@
+﻿@using System.Globalization
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer localizer
+@{
+    ViewData["Title"] = "Stage Detail";
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card m-b-20">
+            <div class="card-body">
+                <a href="@Url.Action("Index", "Stage")"><i class="fa fa-arrow-left"></i>&nbsp;@localizer["BackToList"]</a>
+                <hr />
+                <div class="col-12">
+                    <div class="row">
+                        <div class="col-6">
+                            <h5 class="mt-0"><label id="sStageCode">@Model.ProcessCode </label></h5>
+                            <p class="text-muted mb-0"><label id="sStageName"> @Model.ProcessName</label></p>
+                        </div>
+                    </div>
+                </div>
+                 
+                <hr />
+                <button type="button" onclick="ShowAddModal()" class="btn btn-primary waves-effect waves-light">
+                    <i class="fa fa-plus"></i>&nbsp;@localizer["Add"]
+                </button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card m-b-20">
+            <div class="card-body">
+                <table id="datatable" class="table table-bordered display nowrap" style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                    <thead>
+                        <tr style="text-align: center;">
+                            <th>#</th>
+                            <th>@localizer["ProcessNo"]</th>
+                            <th>@localizer["ProductCode"]</th>
+                            <th>@localizer["ProductName"]</th>
+                            <th>@localizer["MachineCode"]</th>
+                            <th>@localizer["MaterialCode"]</th>
+                            <th>@localizer["WorkCenter"]</th>
+                            <th>@localizer["Note"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.ListItem)
+                        {
+                            <tr>
+                                <th style="text-align: center;">
+                                    <a href="javascript:void(0);" onclick="ShowEditModal( @item.ID )"> <i class="fas fa-pencil-alt"> </i></a>
+                                    <a href="javascript:void(0);" onclick="Delete(  @item.ID )" class="sa-warning"> <i class="fa fa-trash"> </i></a>
+                                </th>
+                                <th>@item.NumberProcess</th>
+                                <th>@item.ProductCode</th>
+                                <th>@item.ProductName</th>
+                                <th>@item.MachineCode</th>
+                                <th>@item.MaterialCode</th>
+                                <th>@item.WorkCenter</th>
+                                <th>@item.Note</th>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- add new modal content -->
+<div class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="addModal" id="addModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title mt-0" id="myLargeModalLabel">@localizer["Add"]</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+            </div>
+
+            <form id="addForm" method="post">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <label>@localizer["ProcessNo"]</label>
+                                <input type="text" class="form-control" id="NumberProcess" name="NumberProcess" required data-parsley-required-message="@localizer["Required"]" autocomplete="off" />
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["ProductCode"]</label>
+                                <select class="form-control" id="ProductCode" name="ProductCode"></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["MachineCode"]</label>
+                                <select class="form-control" id="MachineCode" name="MachineCode"></select>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <label>@localizer["WorkCenter"]</label>
+                                <select class="form-control" id="WorkCenter" name="WorkCenter"></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["MaterialCode"]</label>
+                                <select class="form-control" id="MaterialCode" name="MaterialCode"></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["Note"]</label>
+                                <input type="text" class="form-control" id="Note" name="Note" placeholder="@localizer["Note"]" autocomplete="off" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary waves-effect" data-dismiss="modal">@localizer["Close"]</button>
+                    <button type="submit" class="btn btn-primary waves-effect waves-light">@localizer["Save"]</button>
+                </div>
+            </form>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+<!-- edit modal content -->
+<div class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="editModal" id="editModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title mt-0" id="myLargeModalLabel">@localizer["Edit"]</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+            </div>
+
+            <form id="editForm" method="post">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <input type="hidden" name="Id" id="Id">
+
+                            <div class="form-group">
+                                <label>@localizer["ProcessNo"]</label>
+                                <input type="text" class="form-control" id="eNumberProcess" name="NumberProcess" required data-parsley-required-message="@localizer["Required"]" autocomplete="off" />
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["ProductCode"]</label>
+                                <select class="form-control" id="eProductCode" name="ProductCode"></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["MachineCode"]</label>
+                                <select class="form-control" id="eMachineCode" name="MachineCode"></select>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <label>@localizer["WorkCenter"]</label>
+                                <select class="form-control" id="eWorkCenter" name="WorkCenter"></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["MaterialCode"]</label>
+                                <select class="form-control" id="eMaterialCode" name="MaterialCode"></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["Note"]</label>
+                                <input type="text" class="form-control" id="eNote" name="Note" placeholder="@localizer["Note"]" autocomplete="off" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary waves-effect" data-dismiss="modal">@localizer["Close"]</button>
+                    <button type="submit" class="btn btn-primary waves-effect waves-light">@localizer["Save"]</button>
+                </div>
+            </form>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+@section Scripts
+    {
+    <script>
+        $(document).ready(function () {
+            $('#addForm').parsley().on('form:success', function () {
+                AddNew();
+            });
+            $('#editForm').parsley().on('form:success', function () {
+                Edit();
+            });
+            $("#addForm").submit(function (e) {
+                e.preventDefault();
+            });
+            $("#editForm").submit(function (e) {
+                e.preventDefault();
+            });
+        });
+
+
+        function ShowAddModal() {
+            const dataRes = CallWebApi('GET', '/Stage/StageDetailByStage?Id=0', null, 'application/json;charset=UTF-8', 'json');
+            const data = dataRes.responseJSON.data;
+            if (data != null) {
+
+                $("#NumberProcess").val(data.numberProcess);
+                $("#Note").val(data.note);
+
+                var ProductsCode = "";
+                $.each(data.productsCode, function (i, item) {
+                    ProductsCode += "<option value='" + item.key + "'>" + (item.value) + "</option>";
+                });
+                $("#ProductCode").html(ProductsCode);
+
+                var MaterialsCode = "";
+                $.each(data.materialsCode, function (i, item) {
+                    MaterialsCode += "<option value='" + item.key + "'>" + (item.value) + "</option>";
+                });
+                $("#MaterialCode").html(MaterialsCode);
+
+                var MachinesCode = "";
+                $.each(data.machinesCode, function (i, item) {
+                    MachinesCode += "<option value='" + item.key + "'>" + (item.value) + "</option>";
+                });
+                $("#MachineCode").html(MachinesCode);
+
+                var WorkCenters = "";
+                $.each(data.workCenters, function (i, item) {
+                    WorkCenters += "<option value='" + item.key + "'>" + (item.value) + "</option>";
+                });
+                $("#WorkCenter").html(WorkCenters);
+
+                $("#addModal").modal('show');
+            }
+        };
+
+
+        function ShowEditModal(id) {
+            const dataRes = CallWebApi('GET', '/Stage/StageDetailByStage?Id=' + id, null, 'application/json;charset=UTF-8', 'json');
+            const data = dataRes.responseJSON.data;
+            if (data != null) {
+
+                $("#Id").val(data.id);
+                $("#eNumberProcess").val(data.numberProcess);
+                $("#eNote").val(data.note);
+
+                var ProductsCode = "";
+                $.each(data.productsCode, function (i, item) {
+                    ProductsCode += "<option value='" + item.key + "'>" + (item.value) + "</option>";
+                });
+                $("#eProductCode").html(ProductsCode);
+                $("#eProductCode").val(data.productCode);
+
+                var MaterialsCode = "";
+                $.each(data.materialsCode, function (i, item) {
+                    MaterialsCode += "<option value='" + item.key + "'>" + (item.value) + "</option>";
+                });
+                $("#eMaterialCode").html(MaterialsCode);
+                $("#eMaterialCode").val(data.materialCode);
+
+                var MachinesCode = "";
+                $.each(data.machinesCode, function (i, item) {
+                    MachinesCode += "<option value='" + item.key + "'>" + (item.value) + "</option>";
+                });
+                $("#eMachineCode").html(MachinesCode);
+                $("#eMachineCode").val(data.machineCode);
+
+                var WorkCenters = "";
+                $.each(data.workCenters, function (i, item) {
+                    WorkCenters += "<option value='" + item.key + "'>" + (item.value) + "</option>";
+                });
+                $("#eWorkCenter").html(WorkCenters);
+                $("#eWorkCenter").val(data.workCenter);
+
+                $("#editModal").modal('show');
+            }
+        };
+
+        function AddNew() {
+            var data = {
+                Id: 0,
+                StageCode: document.getElementById("sStageCode").innerHTML,
+                StageName: document.getElementById("sStageName").innerHTML,
+                NumberProcess: document.getElementById("NumberProcess").value,
+                ProductCode: document.getElementById("ProductCode").options[document.getElementById("ProductCode").selectedIndex].text,
+                MachineCode: document.getElementById("MachineCode").options[document.getElementById("MachineCode").selectedIndex].value,
+                MaterialCode: document.getElementById("MaterialCode").options[document.getElementById("MaterialCode").selectedIndex].value,
+                WorkCenter: document.getElementById("WorkCenter").options[document.getElementById("WorkCenter").selectedIndex].value,
+                Note: document.getElementById("Note").value,
+            };
+
+            const dataRes = CallWebApi('POST', '/Stage/UpsertDetail', JSON.stringify(data), 'application/json', 'json');
+            const dataApi = dataRes.responseJSON;
+
+            if (dataApi.responseCode == 200) {
+                swal({
+                    title: @localizer["swal.msg.success.title"],
+                    text: @localizer["swal.msg.add.success.text"],
+                    timer: 2000,
+                    type: @localizer["swal.msg.success.type"],
+                }).then(
+                    function () {
+                    },
+                    // handling the promise rejection
+                    function (dismiss) {
+                        if (dismiss === 'timer') {
+                        }
+                    }
+                );
+
+                $("#addModal").modal('hide');
+
+                window.location.reload();
+            } else {
+                swal({
+                    title: @localizer["swal.msg.failure.title"],
+                    text: @localizer["swal.msg.add.failure.text"],
+                    type: 'error'
+                })
+            }
+        };
+
+        function Edit() {
+            var data = {
+                Id: document.getElementById("Id").value,
+                StageCode: document.getElementById("sStageCode").innerHTML,
+                StageName: document.getElementById("sStageName").innerHTML,
+                NumberProcess: document.getElementById("eNumberProcess").value,
+                ProductCode: document.getElementById("eProductCode").options[document.getElementById("eProductCode").selectedIndex].text,
+                MachineCode: document.getElementById("eMachineCode").options[document.getElementById("eMachineCode").selectedIndex].value,
+                MaterialCode: document.getElementById("eMaterialCode").options[document.getElementById("eMaterialCode").selectedIndex].value,
+                WorkCenter: document.getElementById("eWorkCenter").options[document.getElementById("eWorkCenter").selectedIndex].value,
+                Note: document.getElementById("eNote").value,
+            };
+            const dataRes = CallWebApi('POST', '/Stage/UpsertDetail', JSON.stringify(data), 'application/json', 'json');
+            const dataApi = dataRes.responseJSON;
+
+            if (dataApi.responseCode == 200) {
+                swal({
+                    title: @localizer["swal.msg.success.title"],
+                    text: @localizer["swal.msg.edit.success.text"],
+                    timer: 2000,
+                    type: @localizer["swal.msg.success.type"],
+                }).then(
+                    function () {
+                    },
+                    // handling the promise rejection
+                    function (dismiss) {
+                        if (dismiss === 'timer') {
+                        }
+                    }
+                );
+
+                $("#editModal").modal('hide');
+
+                window.location.reload();
+            } else {
+                swal({
+                    title: @localizer["swal.msg.failure.title"],
+                    text: @localizer["swal.msg.edit.failure.text"],
+                    type: @localizer["swal.exception.type"],
+                });
+            }
+        };
+
+        function Delete(id) {
+            swal({
+                title: @localizer["swal.msg.delete.confirm.title"],
+                text: @localizer["swal.msg.delete.confirm.text"],
+                type: @localizer["swal.msg.warning.type"],
+                showCancelButton: true,
+                confirmButtonClass: 'btn btn-success',
+                cancelButtonClass: 'btn btn-danger m-l-10',
+                cancelButtonText: @localizer["swal.msg.delete.confirm.cancelButtonText"],
+                confirmButtonText: @localizer["swal.msg.delete.confirm.confirmButtonText"],
+            }).then(function () {
+                const dataRes = CallWebApi('DELETE', '/Stage/DeleteDetail?Id=' + id, null, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+                const dataApi = dataRes.responseJSON;
+
+                if (dataApi.responseCode == 200) {
+                    swal({
+                        title: @localizer["swal.msg.delete.success.title"],
+                        text: @localizer["swal.msg.delete.success.text"],
+                        timer: 2000,
+                        type: @localizer["swal.msg.success.type"],
+                    }).then(
+                        function () {
+                        },
+                        // handling the promise rejection
+                        function (dismiss) {
+                            if (dismiss === 'timer') {
+                            }
+                        }
+                    );
+
+                    window.location.reload();
+                } else {
+                    swal({
+                        title: @localizer["swal.msg.failure.title"],
+                        text: @localizer["swal.msg.delete.failure.text"],
+                        type: @localizer["swal.exception.type"],
+                    })
+                }
+            }, function (dismiss) {
+            });
+        };
+    </script>
+    }

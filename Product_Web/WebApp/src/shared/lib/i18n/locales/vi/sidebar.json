@@ -1,0 +1,59 @@
+{
+  "menu": {
+    "dashboard": "Bảng điều khiển",
+    "sale_order": "Quản lý đơn đặt hàng từ khách hàng",
+    "purchase_order": "Quản lý đơn đặt mua nguyên liệu",
+    "produce_instruction": "Quản lý chỉ thị sản xuất",
+    "produce_instruction_progress": "Quản lý tiến độ sản xuất",
+    "produce_withdrawal": "Trích rút nguyên liệu",
+    "produce_withdrawal_detail": "Nhập thực tế trích rút",
+    "produce_transfer": "Chuyển kho theo chỉ thị",
+    "stock_transfer": "Chuyển kho",
+    "traceability": "Truy xuất nguồn gốc",
+    "stock_inventory": "Kiểm kê tồn kho",
+    "warehouse-diagram": "Sơ đồ kho",
+    "stock_report": "Báo cáo tồn kho",
+    "master_management": "Quản lý master",
+    "label_print_history": "Quản lý lịch sử in tem",
+    "stock_group": "Quản lý kho",
+    "produce_group": "Quản lý sản xuất",
+    "sale_group": "Quản lý bán hàng",
+    "purchase_group": "Quản lý mua hàng",
+    "report_group": "Báo cáo",
+    "stock_first": "Tồn kho đầu kì",
+    "stock_in": "Nhập kho",
+    "stock_out": "Xuất kho",
+    "master": {
+      "product": "Sản phẩm",
+      "bom": "Định mức nguyên vật liệu (BOM)",
+      "process": "Công đoạn",
+      "mold": "Master khuôn",
+      "customer_vendor": "Khách hàng / Nhà cung cấp",
+      "factory": "Nhà máy",
+      "product_type": "Loại sản phẩm",
+      "product_group": "Nhóm sản phẩm",
+      "error": "Lỗi",
+      "location": "Vị trí kho",
+      "produce_time": "Thời gian sản xuất",
+      "machine": "Master máy sản xuất",
+      "work_center": "Trung tâm công việc",
+      "purchase_price": "Đơn giá mua",
+      "sale_price": "Đơn giá bán",
+      "product_process": "Sơ đồ công đoạn sản phẩm"
+    },
+    "user_management": "Quản lý hệ thống",
+    "user": {
+      "user_account": "Quản lý tài khoản",
+      "user_group": "Quản lý phân quyền",
+      "user_config": "Cài đặt hệ thống"
+    },
+    "system_management": "Quản lý chức năng",
+    "system": {
+      "system_menu": "Quản lý Menu",
+      "system_screen": "Quản lý màn hình",
+      "system_dictionary": "Quản lý Dictionary",
+      "system_constant": "Quản lý Constant",
+      "system_translate": "Quản lý đa ngôn ngữ"
+    }
+  }
+}

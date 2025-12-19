@@ -1,0 +1,240 @@
+﻿@using System.Globalization
+@using Libs.Constants
+@using Microsoft.Extensions.Localization
+@using WebApplication.Helpers
+@using HD_WebComponents.Models
+@using static Libs.Constants.SCREENS
+@using static Libs.Constants.ACTIONS
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer localizer
+@{
+    ViewData["Title"] = "Mold Master";
+    var langHelper = LanguageHelper.GetLanguageComponents();
+    var screenName = MasterMold;
+
+    //Columns init
+    List<ColumnModel> columns = new List<ColumnModel>
+    {
+        new ColumnModel (name:"ID", header:"#", searchVisible:false),
+        new ColumnModel (name:"MoldCode", header:localizer.GetString("MoldCode")),
+        new ColumnModel (name:"MoldName", header:localizer.GetString("MoldName")),
+        new ColumnModel (name:"StartDate", header:localizer.GetString("StartDate")),
+        new ColumnModel (name:"EndDate", header:localizer.GetString("EndDate")),
+        new ColumnModel (name:"Factory", header:localizer.GetString("Factory")),
+        new ColumnModel (name:"Department", header:localizer.GetString("Department")),
+    };
+
+    //SearchArea init
+    SearchAreaModel searchArea = new SearchAreaModel(columns: columns);
+    searchArea.AddButton(text: @langHelper.Search, isModalTarget: true, iconClass: "fa fa-search");
+    searchArea.AddButton(text: @langHelper.Add, onClick: "ShowAddModal()", iconClass: "fa fa-plus");
+    searchArea.AddButton(text: langHelper.DownloadTemplate, onClick: "DownloadTemplate()", iconClass: "fas fa-download", allowAction: SystemPermission.CheckAction(MasterMold, DownloadTemplate));
+    searchArea.AddButton(text: langHelper.UploadData, onClick: "ShowModalUpload()", iconClass: "fas fa-upload", allowAction: SystemPermission.CheckAction(MasterMold, UploadData));
+
+    searchArea.SetOnLoad(requestUrl: $"/MasterMold/Search");
+
+    //Table init
+    TableModel tableComponent = new TableModel(columns: columns, searchArea: searchArea);
+    tableComponent.SetOnDelete($"/MasterMold/Delete");
+
+    //Controls for Modal Add, Edit
+    var controlMoldCode = new ControlModel(name: "MoldCode", header: localizer.GetString("MoldCode"), isRequired: true);
+    var controlStartDate = new ControlModel(name: "StartDate", header: localizer.GetString("StartDate"), type: ControlType.Date, isRequired: true);
+    var controlMoldName = new ControlModel(name: "MoldName", header: localizer.GetString("MoldName"), isRequired: true);
+    var controlEndDate = new ControlModel(name: "EndDate", header: localizer.GetString("EndDate"), type: ControlType.Date, isRequired: true);
+    var controlEMoldCode = new ControlModel(name: "MoldCode", header: localizer.GetString("MoldCode"), isReadonly: true);
+
+    //Modal Add: Init
+    ModalModel modalAdd = new ModalModel(modalName: "Add", type: ModalType.Add, header: @langHelper.Add);
+    modalAdd.AddRow(controlMoldCode, controlMoldName);
+    modalAdd.AddRow(controlStartDate, controlEndDate);
+    modalAdd.SetOnSubmit(requestUrl: $"/MasterMold/Upsert");
+
+    //Modal Edit: Init
+    ModalModel modalEdit = new ModalModel(modalName: "Edit", type: ModalType.Edit, header: @langHelper.Edit, controlPrefixId: "e");
+    modalEdit.AddHiddenControl(name: "Id");
+    modalEdit.AddRow(controlEMoldCode, controlMoldName);
+    modalEdit.AddRow(controlStartDate, controlEndDate);
+    modalEdit.SetOnSubmit(requestUrl: $"/MasterMold/Upsert");
+    //Modal Upload
+    ModalModel modalUploadData = new ModalModel(modalName: "Upload", type: ModalType.UploadFile, header: @langHelper.UploadData);
+    var controlSelectFile_Upload = new ControlModel(id: "SelectFile_Upload", name: "File", header: @langHelper.FileUpload, type: ControlType.ChooseFile, fileAccept: ".xlsx", isRequired: true);
+    modalUploadData.AddRow(controlSelectFile_Upload);
+    modalUploadData.SetOnSubmit(requestUrl: "/MasterMold/UploadData");
+}
+@await Component.InvokeAsync("SearchArea", searchArea)
+@await Component.InvokeAsync("Table", tableComponent)
+@await Component.InvokeAsync("Modal", modalAdd)
+@await Component.InvokeAsync("Modal", modalEdit)
+@await Component.InvokeAsync("Modal", modalUploadData)
+
+@section Scripts
+    {
+    <script>
+        $(document).ready(function() {
+            $('#@modalAdd.FormName').parsley().on('form:validate', function () {
+                var sd = document.getElementById("StartDate").value;
+                var ed = document.getElementById("EndDate").value;
+                if (sd > ed) {
+                    swal({
+                        title: '@langHelper.swal_msg_failure_title',
+                        text: '@langHelper.swal_msg_date_text',
+                        type: '@langHelper.swal_msg_warning_type',
+                    });
+                    return false;
+                }
+
+                return true;
+            });
+
+            $('#@modalEdit.FormName').parsley().on('form:validate', function () {
+                var sd = document.getElementById("eStartDate").value;
+                var ed = document.getElementById("eEndDate").value;
+                if (sd > ed) {
+                    swal({
+                        title: '@langHelper.swal_msg_failure_title',
+                        text: '@langHelper.swal_msg_date_text',
+                        type: '@langHelper.swal_msg_warning_type',
+                    });
+                    return false;
+                }
+
+                return true;
+            });
+        });
+
+        function LoadData(dataApi) {
+            $('#@tableComponent.Id').DataTable({
+                destroy: true,
+                searching: false,
+                ordering: false,
+                scrollX: true,
+                language: {
+                    lengthMenu: '@langHelper.dt_lang_lengthMenu',
+                    zeroRecords: '@langHelper.dt_lang_zeroRecords',
+                    info: '@langHelper.dt_lang_info',
+                    infoEmpty: '@langHelper.dt_lang_infoEmpty',
+                    infoFiltered: '@langHelper.dt_lang_infoFiltered',
+                    search: '@langHelper.dt_lang_search',
+                    paginate: {
+                        previous: '@langHelper.dt_lang_paginate_previous',
+                        next: '@langHelper.dt_lang_paginate_next',
+                    }
+                },
+                data: dataApi,
+                columns: [
+                    {
+                        data: 'id',
+                        render: function (data) {
+                            // return '<a href="javascript:void(0);" onclick = "ShowEditModal(' + data + ')" > <i class="fas fa-pencil-alt" > </i></a >'
+                            //     + '<a href="javascript:void(0);" onclick = "Delete(' + data + ')" class="sa-warning" > <i class="fa fa-trash" > </i></a >'
+                            var actionDetail = "";
+                            actionDetail += AddButtonEdit('ShowEditModal(' + data + ')');
+                            actionDetail += AddButtonDelete('Delete(' + data + ')');
+                            return actionDetail
+                        }
+                    },
+                    { data: 'moldCode' },
+                    { data: 'moldName' },
+                    { data: 'startDate' },
+                    { data: 'endDate' },
+                    { data: 'factory' },
+                    { data: 'department' },
+                ],
+                columnDefs: [
+                    { className: "text-center", targets: [0, 3, 4] },
+                ]
+            });
+        }
+
+        // function QuickSearch() {
+        //     var searchData = $("#searchForm").serialize();
+        //     const dataRes = CallWebApi('POST', '/MasterMold/Search', searchData, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+        //     const dataApi = dataRes.responseJSON.data;
+
+        //     $('#datatable').DataTable({
+        //         destroy: true,
+        //         ordering: false,
+        //         scrollX: true,
+        //         language: {
+        //             lengthMenu: '@langHelper.dt_lang_lengthMenu',
+        //             zeroRecords: '@langHelper.dt_lang_zeroRecords',
+        //             info: '@langHelper.dt_lang_info',
+        //             infoEmpty: '@langHelper.dt_lang_infoEmpty',
+        //             infoFiltered: '@langHelper.dt_lang_infoFiltered',
+        //             search: '@langHelper.dt_lang_search',
+        //             paginate: {
+        //                 previous: '@langHelper.dt_lang_paginate_previous',
+        //                 next: '@langHelper.dt_lang_paginate_next',
+        //             }
+        //         },
+        //         data: dataApi,
+        //         columns: [
+        //             {
+        //                 data: 'id',
+        //                 render: function(data) {
+        //                     return '<a href="javascript:void(0);" onclick = "ShowEditModal(' + data + ')" > <i class="fas fa-pencil-alt" > </i></a >'
+        //                         + '<a href="javascript:void(0);" onclick = "Delete(' + data + ')" class="sa-warning" > <i class="fa fa-trash" > </i></a >'
+        //                 }
+        //             },
+        //             { data: 'moldCode' },
+        //             { data: 'moldName' },
+        //             { data: 'startDate' },
+        //             { data: 'endDate' },
+        //         ],
+        //         columnDefs: [
+        //             { className: "text-center", targets: [0] },
+        //         ]
+        //     });
+        // };
+
+        function ShowAddModal() {
+            $("#@modalAdd.ModalName").modal('show');
+            // const dataRes = CallWebApi('GET', '/MasterMold/Detail?Id=0', null, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+            // const data = dataRes.responseJSON.data;
+            // if (data != null) {
+            //     $("#MoldCode").val(data.moldCode);
+            //     $("#MoldName").val(data.moldName);
+            //     $("#EndDate").val(data.endDate);
+            //     $("#StartDate").val(data.startDate);
+
+            // }
+        };
+
+        function ShowEditModal(id) {
+            const dataRes = CallWebApi('GET', '/MasterMold/Detail?Id=' + id, null, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+            const data = dataRes.responseJSON.data;
+
+            if (data != null) {
+                $("#eId").val(data.id);
+                $("#eMoldCode").val(data.moldCode);
+                $("#eMoldName").val(data.moldName);
+                $("#eEndDate").val(data.endDate);
+                $("#eStartDate").val(data.startDate);
+
+                $("#@modalEdit.ModalName").modal('show');
+            }
+        };
+
+        function ShowModalUpload() {
+            $("#@modalUploadData.ModalName").modal('show');
+        }
+
+        function DownloadTemplate() {
+            const dataRes = CallWebApi('GET', '/@screenName/DownloadTemplate', null, 'application/json;charset=UTF-8', 'json');
+            const dataApi = JSON.parse(dataRes.responseText);
+
+            if (dataApi.responseCode == 200) {
+                const excelBase64Data = dataApi.data;
+                const newFileName = "@FilePaths.MasterMold";
+                ExportExcel(newFileName, excelBase64Data);
+
+            } else {
+                swal({
+                    title: '@langHelper.swal_msg_failure_title',
+                    text: dataApi.message,
+                    type: '@langHelper.swal_exception_type',
+                });
+            }
+        }
+    </script>
+}

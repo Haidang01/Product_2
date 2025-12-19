@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <!-- Error -->
+    <data name="errors.access_denied" xml:space="preserve">
+        <value>Truy cập bị từ chối</value>
+    </data>
+    <data name="errors.bad_request" xml:space="preserve">
+    <value>Yêu cầu không hợp lệ</value>
+</data>
+    <data name="errors.code_is_duplicated" xml:space="preserve">
+    <value>Mã bị trùng</value>
+</data>
+    <data name="errors.conflict" xml:space="preserve">
+    <value>Xung đột</value>
+</data>
+    <data name="errors.entity_not_found" xml:space="preserve">
+    <value>Không tìm thấy {0} với id = {1}</value>
+</data>
+    <data name="errors.invalid_account" xml:space="preserve">
+    <value>Tài khoản hoặc mật khẩu không chính xác</value>
+</data>
+    <data name="errors.exists_by_code" xml:space="preserve">
+    <value>Đã tồn tại theo mã = {0}</value>
+</data>
+    <data name="errors.exists_by_name" xml:space="preserve">
+    <value>Đã tồn tại theo tên = {0}</value>
+</data>
+    <data name="errors.internal_server_error" xml:space="preserve">
+    <value>Lỗi máy chủ nội bộ</value>
+</data>
+    <data name="errors.invalid_value" xml:space="preserve">
+    <value>Giá trị không hợp lệ</value>
+</data>
+    <data name="errors.existed_account" xml:space="preserve">
+    <value>Tài khoản đã tồn tại</value>
+</data>
+    <data name="errors.name_is_duplicated" xml:space="preserve">
+    <value>Tên bị trùng</value>
+</data>
+    <data name="errors.not_authentication" xml:space="preserve">
+    <value>Chưa xác thực</value>
+</data>
+    <data name="errors.not_found" xml:space="preserve">
+    <value>Không tìm thấy</value>
+</data>
+    <data name="errors.unauthorized" xml:space="preserve">
+    <value>Không có quyền</value>
+</data>
+
+    <!-- Not_found -->
+    <data name="errors.not_found.mold" xml:space="preserve">
+    <value>Khuôn không tồn tại trong hệ thống. Vui lòng kiểm tra lại!</value>
+</data>
+    <data name="errors.not_found.account" xml:space="preserve">
+    <value>Tài khoản không tồn tại trong hệ thống. Vui lòng kiểm tra lại!</value>
+</data>
+    <data name="errors.not_found.product" xml:space="preserve">
+    <value>Sản phẩm không tồn tại trong hệ thống. Vui lòng kiểm tra lại!</value>
+</data>
+
+    <!-- Message -->
+    <data name="messages.created" xml:space="preserve">
+    <value>Đã tạo</value>
+</data>
+    <data name="messages.deleted" xml:space="preserve">
+    <value>Đã xóa</value>
+</data>
+    <data name="messages.no_content" xml:space="preserve">
+    <value>Không có nội dung</value>
+</data>
+    <data name="messages.ok" xml:space="preserve">
+    <value>Thành công</value>
+</data>
+    <data name="messages.updated" xml:space="preserve">
+    <value>Đã cập nhật</value>
+</data>
+    <data name="entity.mold" xml:space="preserve">
+        <value>Khuôn</value>
+    </data>
+</root>

@@ -1,0 +1,14 @@
+/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/Libs/bin/Debug/net6.0/Libs.deps.json
+/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/Libs/bin/Debug/net6.0/Libs.dll
+/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/Libs/bin/Debug/net6.0/Libs.pdb
+/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/Libs/bin/Debug/net6.0/HD_Helpers.dll
+/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/Libs/obj/Debug/net6.0/Libs.csproj.AssemblyReference.cache
+/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/Libs/obj/Debug/net6.0/Libs.GeneratedMSBuildEditorConfig.editorconfig
+/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/Libs/obj/Debug/net6.0/Libs.AssemblyInfoInputs.cache
+/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/Libs/obj/Debug/net6.0/Libs.AssemblyInfo.cs
+/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/Libs/obj/Debug/net6.0/Libs.csproj.CoreCompileInputs.cache
+/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/Libs/obj/Debug/net6.0/Libs.csproj.CopyComplete
+/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/Libs/obj/Debug/net6.0/Libs.dll
+/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/Libs/obj/Debug/net6.0/refint/Libs.dll
+/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/Libs/obj/Debug/net6.0/Libs.pdb
+/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/Libs/obj/Debug/net6.0/ref/Libs.dll

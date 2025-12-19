@@ -1,0 +1,211 @@
+{
+  "loading": "読み込み中...",
+  "error": "エラーが発生しました",
+  "noData": "データがありません",
+  "header": {
+    "collapse_menu": "メニューを折りたたむ",
+    "language": "言語",
+    "fullscreen": "フルスクリーン",
+    "toggle_settings_drawer": "設定ドロワーを切り替える"
+  },
+  "time": {
+    "week": "週",
+    "month": "月",
+    "quarter": "四半期",
+    "year": "年"
+  },
+  "table": {
+    "actions": "アクション",
+    "display": "表示",
+    "records_per_page": "ページごとのレコード数",
+    "pageOf": "{{totalPages}} ページ中の {{page}} ページ",
+    "showing_page": "{{totalPages}} ページ中の {{currentPage}} ページを表示中",
+    "clearSelection": "選択を解除",
+    "toggleSelectRow": "行を選択",
+    "toggleSelectAll": "すべて選択",
+    "selectedCountOfRowCountRowsSelected": "{rowCount} 行中 {selectedCount} 行が選択されました",
+    "hideAll": "すべて非表示",
+    "showAll": "すべて表示",
+    "select": "選択",
+    "rowNumber": "番号",
+    "rowNumbers": "番号",
+    "showHideColumns": "列の表示/非表示",
+    "toggleDensity": "密度の切り替え",
+    "toggleFullScreen": "全画面モード",
+    "no_data": "データがありません",
+    "noRecordsToDisplay": "表示するレコードがありません",
+    "noResultsFound": "結果が見つかりません"
+  },
+  "button": {
+    "quick_search": "クイック検索",
+    "search": "検索",
+    "reset": "リセット",
+    "add": "新規追加",
+    "edit": "編集",
+    "delete": "削除",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "close": "閉じる",
+    "confirm": "確認",
+    "back": "戻る",
+    "export": "ファイルをエクスポート",
+    "upload_file": "ファイルをアップロード",
+    "download_template": "テンプレートをダウンロード",
+    "print": "印刷",
+    "select_file": "ファイルを選択",
+    "upload": "アップロード",
+    "order_history": "注文履歴",
+    "upload_file_update": "ファイルをアップロード",
+    "actual_import_list": "実際のインポートリスト",
+    "qa_actual_import_list": "「QA向けの事前輸入リスト」",
+    "actual_export_list": "実際のエクスポートリスト",
+    "viewPurchaseHistory": "購入履歴を見る",
+    "viewProductionHistory": "生産履歴を見る",
+    "printPalletLabel": "パレットラベルを印刷",
+    "print_label": "ラベルを印刷"
+  },
+  "comparison_options": {
+    "equal": "等しい",
+    "start_with": "で始まる",
+    "end_with": "で終わる",
+    "like": "部分検索",
+    "greater_or_equal": "≥ 以上",
+    "greater": "より大きい",
+    "less_or_equal": "≤ 以下",
+    "less": "< より小さい"
+  },
+  "form": {
+    "placeholder_search": "検索する値を入力してください",
+    "placeholder_select_item": "アイテムを選択"
+  },
+  "search_advance_modal": {
+    "title": "条件 WHERE",
+    "item": "項目",
+    "value": "値",
+    "negation": "否定",
+    "comparison": "比較",
+    "index": "番号",
+    "add_new_row": "新しい行を追加",
+    "delete_row": "行を削除"
+  },
+  "page": {
+    "software_title": "生産管理ソフトウェア",
+    "master_mold": "マスター型",
+    "master_department": "マスタ部門",
+    "master_machine": "マスタ機械",
+    "master_work_center": "マスタ作業センター",
+    "master_product": "マスタ製品",
+    "master_customer_vendor": "マスタ顧客/仕入先"
+  },
+  "dialog": {
+    "title": {
+      "add": "新規追加",
+      "edit": "編集",
+      "upload_file": "ファイルをアップロード"
+    }
+  },
+  "alert": {
+    "are_you_sure": "本当に削除しますか？",
+    "cannot_undo": "この操作は元に戻せません!",
+    "confirm_delete": "はい、削除します！",
+    "cancel_delete": "いいえ、保持します"
+  },
+  "message": {
+    "login_success": "ログインに成功しました",
+    "save_success": "保存に成功しました",
+    "delete_success": "削除に成功しました",
+    "upload_file_success": "ファイルのアップロードに成功しました",
+    "upload_file_error": "ファイルのアップロードに失敗しました！エラーファイルを確認してください。",
+    "badRequest": "不正なリクエストです。もう一度お試しください。",
+    "unauthorized": "認証されていません。再度ログインしてください。",
+    "forbidden": "このリソースにアクセスする権限がありません。",
+    "notFound": "リクエストされたリソースが見つかりません。",
+    "serverError": "サーバーに問題があります。後でもう一度試してください。",
+    "networkError": "ネットワークエラーです。インターネット接続を確認してください。",
+    "connectionError": "サーバーが応答していません。接続を確認してください。",
+    "genericError": "問題が発生しました。",
+    "uploadError": "データのアップロード中にエラーが発生しました。ログファイルを確認してください！",
+    "start_date_greater_than_end_date": "開始日は終了日より後にできません",
+    "inventory_update_success": "在庫の更新に成功しました",
+    "inventory_update": "在庫の更新"
+  },
+  "validation": {
+    "required": "このフィールドは必須です"
+  },
+  "drawer_setting": {
+    "theme_customizer": "テーマカスタマイザー",
+    "customize_preview": "リアルタイムでカスタマイズ＆プレビュー",
+    "primary_color": "プライマリカラー",
+    "mode": "モード",
+    "layouts": "レイアウト",
+    "theming": "テーマ",
+    "layout": "レイアウト",
+    "light": "ライト",
+    "dark": "ダーク",
+    "system": "システム",
+    "vertical_layout": "縦型レイアウト",
+    "collapsed_layout": "折りたたみレイアウト"
+  },
+  "user_menu": {
+    "account_info": "アカウント情報",
+    "change_password": "パスワード変更",
+    "logout": "ログアウト"
+  },
+  "moldCode": "金型コード",
+  "moldName": "金型名",
+  "startDate": "開始日",
+  "endDate": "終了日",
+  "factory": "工場",
+  "department": "部署",
+  "dashBoard": {
+    "total_output": "総生産量",
+    "completion_rate": "計画達成率",
+    "error_rate": "エラー率",
+    "downtime": "停止時間",
+    "revenue_over_time": "時間別売上",
+    "revenue_by_customer": "顧客別売上比率",
+    "top5_revenue_products": "売上トップ5製品",
+    "revenue": "売上",
+    "column_chart": "カラム",
+    "line_chart": "ライン",
+    "filter_data": "データフィルタ",
+    "product": "製品",
+    "time": "時間",
+    "zoom": "ズーム"
+  },
+  "auth": {
+    "login": "ログイン",
+    "welcome_back": "お帰りなさい!",
+    "login_to_continue": "ウェブサイトにアクセスするにはログインしてください。",
+    "username": "ユーザー名 *",
+    "password": "パスワード *",
+    "username_placeholder": "ユーザー名を入力",
+    "password_placeholder": "***************",
+    "remember_account": "アカウントを記憶する",
+    "forgot_password": "パスワードを忘れた？",
+    "login_button": "ログイン"
+  },
+  "saleOrder": {
+    "title": "顧客注文管理",
+    "poDateValidation": "注文日は納期より後にできません",
+    "fileName": "saleOrder.xlsx"
+  },
+  "error_page": {
+    "forbidden": {
+      "title": "アクセス拒否",
+      "subtitle": "このリソースにアクセスする権限がありません"
+    },
+    "not_found": {
+      "title": "ページが見つかりません",
+      "subtitle": "お探しのページは存在しません"
+    },
+    "server_error": {
+      "title": "サーバーエラー",
+      "subtitle": "サーバーで問題が発生しました"
+    },
+    "default": {
+      "title": "申し訳ありません！エラーが発生しました",
+      "subtitle": "リクエストの処理中に予期せぬエラーが発生しました。後でもう一度お試しいただくか、問題が解決しない場合はサポートまでご連絡ください。"
+    }
+  }
+}

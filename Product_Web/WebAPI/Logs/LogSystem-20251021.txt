@@ -1,0 +1,885 @@
+2025-10-21T11:19:36.2769340+07:00  [INF] User profile is available. Using '"/Users/haidang/.aspnet/DataProtection-Keys"' as key repository; keys will not be encrypted at rest. (a162847e)
+2025-10-21T11:20:58.3655540+07:00  [INF] User profile is available. Using '"/Users/haidang/.aspnet/DataProtection-Keys"' as key repository; keys will not be encrypted at rest. (a162847e)
+2025-10-21T11:21:26.3401170+07:00  [INF] User profile is available. Using '"/Users/haidang/.aspnet/DataProtection-Keys"' as key repository; keys will not be encrypted at rest. (a162847e)
+2025-10-21T11:22:27.2358040+07:00  [INF] User profile is available. Using '"/Users/haidang/.aspnet/DataProtection-Keys"' as key repository; keys will not be encrypted at rest. (a162847e)
+2025-10-21T11:22:27.3005450+07:00  [INF] Now listening on: "http://localhost:5222" (d826f4b8)
+2025-10-21T11:22:27.3018180+07:00  [INF] Application started. Press Ctrl+C to shut down. (dcaefe54)
+2025-10-21T11:22:27.3018660+07:00  [INF] Hosting environment: "Development" (c3307c92)
+2025-10-21T11:22:27.3018790+07:00  [INF] Content root path: "/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/" (b5d60022)
+2025-10-21T11:22:27.7008280+07:00 0HNGGB5OO79R0:00000002 [INF] Request starting HTTP/1.1 GET http://localhost:5222/swagger - - (ca22a1cb)
+2025-10-21T11:22:27.7240110+07:00 0HNGGB5OO79R0:00000002 [INF] Request finished HTTP/1.1 GET http://localhost:5222/swagger - - - 301 0 - 22.7381ms (791a596a)
+2025-10-21T11:22:27.7291810+07:00 0HNGGB5OO79R0:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/swagger/index.html - - (ca22a1cb)
+2025-10-21T11:22:27.7500560+07:00 0HNGGB5OO79R0:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/swagger/index.html - - - 200 - text/html;charset=utf-8 20.7695ms (791a596a)
+2025-10-21T11:22:27.9058130+07:00 0HNGGB5OO79R2:00000002 [INF] Request starting HTTP/1.1 GET http://localhost:5222/swagger/swagger-ui-standalone-preset.js - - (ca22a1cb)
+2025-10-21T11:22:27.9059490+07:00 0HNGGB5OO79R1:00000002 [INF] Request starting HTTP/1.1 GET http://localhost:5222/swagger/swagger-ui-bundle.js - - (ca22a1cb)
+2025-10-21T11:22:27.9069440+07:00 0HNGGB5OO79R0:00000004 [INF] Request starting HTTP/1.1 GET http://localhost:5222/swagger/swagger-ui.css - - (ca22a1cb)
+2025-10-21T11:22:28.2121730+07:00 0HNGGB5OO79R0:00000004 [INF] Sending file. Request path: '"/swagger-ui.css"'. Physical path: '"N/A"' (27b0a520)
+2025-10-21T11:22:28.2121770+07:00 0HNGGB5OO79R1:00000002 [INF] Sending file. Request path: '"/swagger-ui-bundle.js"'. Physical path: '"N/A"' (27b0a520)
+2025-10-21T11:22:28.2121720+07:00 0HNGGB5OO79R2:00000002 [INF] Sending file. Request path: '"/swagger-ui-standalone-preset.js"'. Physical path: '"N/A"' (27b0a520)
+2025-10-21T11:22:28.2132210+07:00 0HNGGB5OO79R1:00000002 [INF] Request finished HTTP/1.1 GET http://localhost:5222/swagger/swagger-ui-bundle.js - - - 200 1061536 application/javascript 307.2337ms (791a596a)
+2025-10-21T11:22:28.2132240+07:00 0HNGGB5OO79R2:00000002 [INF] Request finished HTTP/1.1 GET http://localhost:5222/swagger/swagger-ui-standalone-preset.js - - - 200 312163 application/javascript 307.3902ms (791a596a)
+2025-10-21T11:22:28.2132230+07:00 0HNGGB5OO79R0:00000004 [INF] Request finished HTTP/1.1 GET http://localhost:5222/swagger/swagger-ui.css - - - 200 144929 text/css 306.2468ms (791a596a)
+2025-10-21T11:22:28.2727620+07:00 0HNGGB5OO79R1:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/swagger/v1/swagger.json - - (ca22a1cb)
+2025-10-21T11:22:28.2794020+07:00 0HNGGB5OO79R2:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/swagger/favicon-32x32.png - - (ca22a1cb)
+2025-10-21T11:22:28.2796910+07:00 0HNGGB5OO79R2:00000003 [INF] Sending file. Request path: '"/favicon-32x32.png"'. Physical path: '"N/A"' (27b0a520)
+2025-10-21T11:22:28.2797680+07:00 0HNGGB5OO79R2:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/swagger/favicon-32x32.png - - - 200 628 image/png 0.3716ms (791a596a)
+2025-10-21T11:22:28.4180720+07:00 0HNGGB5OO79R1:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/swagger/v1/swagger.json - - - 200 - application/json;charset=utf-8 145.2673ms (791a596a)
+2025-10-21T11:23:14.3755740+07:00 0HNGGB5OO79R3:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/dashboard/search - - (ca22a1cb)
+2025-10-21T11:23:14.3782470+07:00 0HNGGB5OO79R3:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:23:14.3791610+07:00 0HNGGB5OO79R3:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/dashboard/search - - - 204 - - 3.8119ms (791a596a)
+2025-10-21T11:23:14.4051740+07:00 0HNGGB5OO79R3:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/dashboard/search application/json 15 (ca22a1cb)
+2025-10-21T11:23:14.4052600+07:00 0HNGGB5OO79R3:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:23:14.4124180+07:00 0HNGGB5OO79R3:00000003 [WRN] Failed to determine the https port for redirect. (ca76cc21)
+2025-10-21T11:23:14.5332220+07:00 0HNGGB5OO79R3:00000003 [INF] Failed to validate the token. (616bef97)
+Microsoft.IdentityModel.Tokens.SecurityTokenExpiredException: IDX10223: Lifetime validation failed. The token is expired. ValidTo: 'System.DateTime', Current time: 'System.DateTime'.
+   at Microsoft.IdentityModel.Tokens.Validators.ValidateLifetime(Nullable`1 notBefore, Nullable`1 expires, SecurityToken securityToken, TokenValidationParameters validationParameters)
+   at System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler.ValidateLifetime(Nullable`1 notBefore, Nullable`1 expires, JwtSecurityToken jwtToken, TokenValidationParameters validationParameters)
+   at System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler.ValidateTokenPayload(JwtSecurityToken jwtToken, TokenValidationParameters validationParameters)
+   at System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler.ValidateToken(String token, TokenValidationParameters validationParameters, SecurityToken& validatedToken)
+   at Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler.HandleAuthenticateAsync()
+2025-10-21T11:23:14.5337180+07:00 0HNGGB5OO79R3:00000003 [INF] "Bearer" was not authenticated. Failure message: "IDX10223: Lifetime validation failed. The token is expired. ValidTo: 'System.DateTime', Current time: 'System.DateTime'." (48071232)
+2025-10-21T11:23:14.7295330+07:00 0HNGGB5OO79R3:00000003 [INF] Authorization failed. "These requirements were not met:
+DenyAnonymousAuthorizationRequirement: Requires an authenticated user." (92d7f7d3)
+2025-10-21T11:23:14.7326480+07:00 0HNGGB5OO79R3:00000003 [INF] AuthenticationScheme: "Bearer" was challenged. (d45f1f38)
+2025-10-21T11:23:14.7340270+07:00 0HNGGB5OO79R3:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/dashboard/search application/json 15 - 401 0 - 328.8596ms (791a596a)
+2025-10-21T11:25:00.9148840+07:00 0HNGGB5OO79R3:00000004 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemLogin/signin - - (ca22a1cb)
+2025-10-21T11:25:00.9175110+07:00 0HNGGB5OO79R3:00000004 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:25:00.9184620+07:00 0HNGGB5OO79R3:00000004 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemLogin/signin - - - 204 - - 4.1155ms (791a596a)
+2025-10-21T11:25:00.9539090+07:00 0HNGGB5OO79R3:00000005 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/systemLogin/signin application/json 35 (ca22a1cb)
+2025-10-21T11:25:00.9541290+07:00 0HNGGB5OO79R3:00000005 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:25:00.9736090+07:00 0HNGGB5OO79R3:00000005 [INF] Failed to validate the token. (616bef97)
+Microsoft.IdentityModel.Tokens.SecurityTokenExpiredException: IDX10223: Lifetime validation failed. The token is expired. ValidTo: 'System.DateTime', Current time: 'System.DateTime'.
+   at Microsoft.IdentityModel.Tokens.Validators.ValidateLifetime(Nullable`1 notBefore, Nullable`1 expires, SecurityToken securityToken, TokenValidationParameters validationParameters)
+   at System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler.ValidateLifetime(Nullable`1 notBefore, Nullable`1 expires, JwtSecurityToken jwtToken, TokenValidationParameters validationParameters)
+   at System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler.ValidateTokenPayload(JwtSecurityToken jwtToken, TokenValidationParameters validationParameters)
+   at System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler.ValidateToken(String token, TokenValidationParameters validationParameters, SecurityToken& validatedToken)
+   at Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler.HandleAuthenticateAsync()
+2025-10-21T11:25:00.9737850+07:00 0HNGGB5OO79R3:00000005 [INF] "Bearer" was not authenticated. Failure message: "IDX10223: Lifetime validation failed. The token is expired. ValidTo: 'System.DateTime', Current time: 'System.DateTime'." (48071232)
+2025-10-21T11:25:00.9779810+07:00 0HNGGB5OO79R3:00000005 [INF] Executing endpoint '"WebAPI.Controllers.SystemLoginController.Login (WebAPI)"' (500cc934)
+2025-10-21T11:25:01.0018820+07:00 0HNGGB5OO79R3:00000005 [INF] Route matched with "{action = \"Login\", controller = \"SystemLogin\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Object]]] Login(Libs.Models.Login.LoginModel)" on controller "WebAPI.Controllers.SystemLoginController" ("WebAPI"). (122b2fdf)
+2025-10-21T11:25:01.1252730+07:00 0HNGGB5OO79R3:00000005 [INF] Executing action method "WebAPI.Controllers.SystemLoginController.Login (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T11:25:02.3864510+07:00 0HNGGB5OO79R3:00000005 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-21T11:25:02.4493120+07:00 0HNGGB5OO79R3:00000005 [INF] Executed DbCommand ("49"ms) [Parameters=["@__user_UserGroupCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [u].[ScreenCode], [u].[ActionCode]
+FROM [UserGroupPermission] AS [u]
+WHERE [u].[GroupCode] = @__user_UserGroupCode_0" (0723d8ff)
+2025-10-21T11:25:02.4614730+07:00 0HNGGB5OO79R3:00000005 [INF] Executed action method "WebAPI.Controllers.SystemLoginController.Login (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 1333.9975ms. (50a9e262)
+2025-10-21T11:25:02.4648570+07:00 0HNGGB5OO79R3:00000005 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T11:25:02.5098880+07:00 0HNGGB5OO79R3:00000005 [INF] Executed action "WebAPI.Controllers.SystemLoginController.Login (WebAPI)" in 1505.4858ms (afa2e885)
+2025-10-21T11:25:02.5103630+07:00 0HNGGB5OO79R3:00000005 [INF] Executed endpoint '"WebAPI.Controllers.SystemLoginController.Login (WebAPI)"' (99874f2b)
+2025-10-21T11:25:02.5177400+07:00 0HNGGB5OO79R3:00000005 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/systemLogin/signin application/json 35 - 200 - application/json;+charset=utf-8 1567.2265ms (791a596a)
+2025-10-21T11:25:02.6104320+07:00 0HNGGB5OO79R3:00000006 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/dashboard/search - - (ca22a1cb)
+2025-10-21T11:25:02.6104870+07:00 0HNGGB5OO79R3:00000006 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:25:02.6105480+07:00 0HNGGB5OO79R3:00000006 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/dashboard/search - - - 204 - - 0.1367ms (791a596a)
+2025-10-21T11:25:02.6110530+07:00 0HNGGB5OO79R3:00000007 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/dashboard/search application/json 15 (ca22a1cb)
+2025-10-21T11:25:02.6110980+07:00 0HNGGB5OO79R3:00000007 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:25:02.6701280+07:00 0HNGGB5OO79R3:00000007 [INF] Executing endpoint '"WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)"' (500cc934)
+2025-10-21T11:25:02.6711770+07:00 0HNGGB5OO79R3:00000007 [INF] Route matched with "{action = \"GetDashboardData\", controller = \"Dashboard\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetDashboardData(Libs.Models.Dashboard.DashboardSearchDto)" on controller "WebAPI.Controllers.DashboardController" ("WebAPI"). (122b2fdf)
+2025-10-21T11:25:02.8977040+07:00 0HNGGB5OO79R3:00000007 [INF] Executing action method "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T11:25:02.9025800+07:00 0HNGGB5OO79R3:00000007 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-21T11:25:02.9530850+07:00 0HNGGB5OO79R3:00000007 [INF] Executed DbCommand ("26"ms) [Parameters=["@__effectiveStartYear_0='?' (DbType = Int32), @__8__locals1_currentYear_1='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT DATEPART(year, [s].[DeliveryDate]) AS [Year], COALESCE(SUM([s].[Price]), 0.0) AS [Revenue]
+FROM [SaleOut] AS [s]
+WHERE (DATEPART(year, [s].[DeliveryDate]) >= @__effectiveStartYear_0) AND (DATEPART(year, [s].[DeliveryDate]) <= @__8__locals1_currentYear_1)
+GROUP BY DATEPART(year, [s].[DeliveryDate])" (0723d8ff)
+2025-10-21T11:25:02.9819060+07:00 0HNGGB5OO79R3:00000007 [INF] Executed DbCommand ("12"ms) [Parameters=["@__p_3='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT TOP(@__p_3) [s].[ProductCode], (
+    SELECT TOP(1) [s0].[ProductCode]
+    FROM [SaleOut] AS [s0]
+    WHERE (DATEPART(year, [s0].[DeliveryDate]) = COALESCE(NULL, DATEPART(year, GETDATE()))) AND ([s].[ProductCode] = [s0].[ProductCode])), COALESCE(SUM([s].[Price]), 0.0)
+FROM [SaleOut] AS [s]
+WHERE DATEPART(year, [s].[DeliveryDate]) = COALESCE(NULL, DATEPART(year, GETDATE()))
+GROUP BY [s].[ProductCode]
+HAVING COALESCE(SUM([s].[Price]), 0.0) > 0.0
+ORDER BY COALESCE(SUM([s].[Price]), 0.0) DESC" (0723d8ff)
+2025-10-21T11:25:03.1248280+07:00 0HNGGB5OO79R3:00000007 [INF] Executed DbCommand ("124"ms) [Parameters=["@__year_0='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[CustomerCode], CASE
+    WHEN [m].[ID] IS NOT NULL THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END, [m].[ItemName], [s].[Price], [s].[DeliveryDate]
+FROM [SaleOut] AS [s]
+LEFT JOIN [MasterCustomerVendor] AS [m] ON [s].[CustomerCode] = [m].[ItemCode]
+WHERE DATEPART(year, [s].[DeliveryDate]) = @__year_0" (0723d8ff)
+2025-10-21T11:25:03.2094750+07:00 0HNGGB5OO79R3:00000007 [INF] Executed DbCommand ("26"ms) [Parameters=["@__8__locals1_year_0='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [p].[ID], [p].[AddDateTime], [p].[BatchNoTotal], [p].[BranchCode], [p].[CartonPerPallet], [p].[Classification], [p].[CreateBy], [p].[DepartmentCode], [p].[ErrorDescription], [p].[ErrorList], [p].[FactoryCode], [p].[ListBatchNo], [p].[LocationCode], [p].[LotNo], [p].[MachineCode], [p].[ModDateTime], [p].[NumOfPlan], [p].[NumberInput], [p].[NumberProcess], [p].[PalletNo], [p].[Price], [p].[ProcessCode], [p].[ProductCode], [p].[Quantity], [p].[QuantityNG], [p].[QuantityPallet], [p].[QuantityPrinted], [p].[QuantityUnprinted], [p].[Remaining], [p].[ScanDate], [p].[So], [p].[Status], [p].[UnitPrice], [p].[UpdVesionNo], [p].[UpdateBy], [p].[UpdateDescription], [p].[WarehouseCode], [p].[WoDate], [p].[WoNo]
+FROM [ProduceIn] AS [p]
+WHERE DATEPART(year, [p].[WoDate]) = @__8__locals1_year_0" (0723d8ff)
+2025-10-21T11:25:03.2273260+07:00 0HNGGB5OO79R3:00000007 [INF] Executed action method "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 329.5757ms. (50a9e262)
+2025-10-21T11:25:03.2274680+07:00 0HNGGB5OO79R3:00000007 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T11:25:03.2329660+07:00 0HNGGB5OO79R3:00000007 [INF] Executed action "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)" in 561.7569ms (afa2e885)
+2025-10-21T11:25:03.2329880+07:00 0HNGGB5OO79R3:00000007 [INF] Executed endpoint '"WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)"' (99874f2b)
+2025-10-21T11:25:03.2339280+07:00 0HNGGB5OO79R3:00000007 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/dashboard/search application/json 15 - 200 - application/json;+charset=utf-8 622.8701ms (791a596a)
+2025-10-21T11:27:06.7044700+07:00 0HNGGB5OO79R5:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOrder - - (ca22a1cb)
+2025-10-21T11:27:06.7044700+07:00 0HNGGB5OO79R4:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/saleOrder/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-21T11:27:06.7062640+07:00 0HNGGB5OO79R5:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:27:06.7062640+07:00 0HNGGB5OO79R4:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:27:06.7070500+07:00 0HNGGB5OO79R4:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/saleOrder/search?pageIndex=0&pageSize=10 - - - 204 - - 2.9181ms (791a596a)
+2025-10-21T11:27:06.7070510+07:00 0HNGGB5OO79R5:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOrder - - - 204 - - 3.0102ms (791a596a)
+2025-10-21T11:27:06.7808450+07:00 0HNGGB5OO79R4:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOrder - - (ca22a1cb)
+2025-10-21T11:27:06.8603770+07:00 0HNGGB5OO79R5:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/saleOrder/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-21T11:27:06.8605570+07:00 0HNGGB5OO79R5:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:27:06.8605590+07:00 0HNGGB5OO79R4:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:27:06.8666760+07:00 0HNGGB5OO79R4:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-21T11:27:06.8762090+07:00 0HNGGB5OO79R4:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-21T11:27:07.2291660+07:00 0HNGGB5OO79R5:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SaleOrderController.GetSoSearch (WebAPI)"' (500cc934)
+2025-10-21T11:27:07.2305820+07:00 0HNGGB5OO79R5:00000003 [INF] Route matched with "{action = \"GetSoSearch\", controller = \"SaleOrder\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.SaleOrder.SaleOrderSearchDto]]]] GetSoSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.SaleOrderController" ("WebAPI"). (122b2fdf)
+2025-10-21T11:27:07.2411980+07:00 0HNGGB5OO79R4:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T11:27:07.2580890+07:00 0HNGGB5OO79R4:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-21T11:27:07.2715340+07:00 0HNGGB5OO79R4:00000003 [INF] Executed DbCommand ("9"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-21T11:27:07.3624270+07:00 0HNGGB5OO79R4:00000003 [INF] Executed DbCommand ("55"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-21T11:27:07.4068910+07:00 0HNGGB5OO79R4:00000003 [INF] Executed DbCommand ("33"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-21T11:27:07.4500270+07:00 0HNGGB5OO79R4:00000003 [INF] Executed DbCommand ("38"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-21T11:27:07.4654750+07:00 0HNGGB5OO79R4:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 224.2187ms. (50a9e262)
+2025-10-21T11:27:07.4655860+07:00 0HNGGB5OO79R4:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T11:27:07.4673240+07:00 0HNGGB5OO79R5:00000003 [INF] Executing action method "WebAPI.Controllers.SaleOrderController.GetSoSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T11:27:07.4901140+07:00 0HNGGB5OO79R4:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 613.7731ms (afa2e885)
+2025-10-21T11:27:07.4901710+07:00 0HNGGB5OO79R4:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-21T11:27:07.4903240+07:00 0HNGGB5OO79R4:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOrder - - - 200 - application/json;+charset=utf-8 709.5205ms (791a596a)
+2025-10-21T11:27:07.6054880+07:00 0HNGGB5OO79R5:00000003 [INF] Executed action method "WebAPI.Controllers.SaleOrderController.GetSoSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 138.1188ms. (50a9e262)
+2025-10-21T11:27:07.6056290+07:00 0HNGGB5OO79R5:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T11:27:07.6181150+07:00 0HNGGB5OO79R5:00000003 [INF] Executed action "WebAPI.Controllers.SaleOrderController.GetSoSearch (WebAPI)" in 387.3621ms (afa2e885)
+2025-10-21T11:27:07.6183110+07:00 0HNGGB5OO79R5:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SaleOrderController.GetSoSearch (WebAPI)"' (99874f2b)
+2025-10-21T11:27:07.6184430+07:00 0HNGGB5OO79R5:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/saleOrder/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 786.7875ms (791a596a)
+2025-10-21T11:42:48.6587500+07:00 0HNGGB5OO79R7:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOrder - - (ca22a1cb)
+2025-10-21T11:42:48.6587500+07:00 0HNGGB5OO79R6:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/historySaleOrder/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-21T11:42:48.6596060+07:00 0HNGGB5OO79R6:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:42:48.6596060+07:00 0HNGGB5OO79R7:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:42:48.6599950+07:00 0HNGGB5OO79R6:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/historySaleOrder/search?pageIndex=0&pageSize=10 - - - 204 - - 1.5056ms (791a596a)
+2025-10-21T11:42:48.6600250+07:00 0HNGGB5OO79R7:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOrder - - - 204 - - 1.5129ms (791a596a)
+2025-10-21T11:42:48.7324170+07:00 0HNGGB5OO79R6:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOrder - - (ca22a1cb)
+2025-10-21T11:42:48.7324340+07:00 0HNGGB5OO79R7:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/historySaleOrder/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-21T11:42:48.7541560+07:00 0HNGGB5OO79R7:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:42:48.8067630+07:00 0HNGGB5OO79R6:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:42:48.8097610+07:00 0HNGGB5OO79R6:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-21T11:42:48.8113890+07:00 0HNGGB5OO79R6:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-21T11:42:49.3723430+07:00 0HNGGB5OO79R7:00000003 [INF] Executing endpoint '"WebAPI.Controllers.HistorySaleOrderController.GetInventoriesSearch (WebAPI)"' (500cc934)
+2025-10-21T11:42:49.3783210+07:00 0HNGGB5OO79R7:00000003 [INF] Route matched with "{action = \"GetInventoriesSearch\", controller = \"HistorySaleOrder\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.HistorySaleOrder.HistorySaleOrderViewDto]]]] GetInventoriesSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.HistorySaleOrderController" ("WebAPI"). (122b2fdf)
+2025-10-21T11:42:49.5021620+07:00 0HNGGB5OO79R6:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T11:42:49.5028260+07:00 0HNGGB5OO79R6:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-21T11:42:49.5134920+07:00 0HNGGB5OO79R6:00000003 [INF] Executed DbCommand ("10"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-21T11:42:49.7086350+07:00 0HNGGB5OO79R6:00000003 [INF] Executed DbCommand ("193"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-21T11:42:49.7204870+07:00 0HNGGB5OO79R6:00000003 [INF] Executed DbCommand ("9"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-21T11:42:49.8484560+07:00 0HNGGB5OO79R6:00000003 [INF] Executed DbCommand ("50"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-21T11:42:49.8500410+07:00 0HNGGB5OO79R6:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 347.7878ms. (50a9e262)
+2025-10-21T11:42:49.8502140+07:00 0HNGGB5OO79R6:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T11:42:49.8513360+07:00 0HNGGB5OO79R6:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 1039.8852ms (afa2e885)
+2025-10-21T11:42:49.8514060+07:00 0HNGGB5OO79R6:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-21T11:42:49.8516030+07:00 0HNGGB5OO79R6:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOrder - - - 200 - application/json;+charset=utf-8 1144.8579ms (791a596a)
+2025-10-21T11:42:49.9206810+07:00 0HNGGB5OO79R7:00000003 [INF] Executing action method "WebAPI.Controllers.HistorySaleOrderController.GetInventoriesSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T11:42:50.0688150+07:00 0HNGGB5OO79R7:00000003 [INF] Executed action method "WebAPI.Controllers.HistorySaleOrderController.GetInventoriesSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 148.0771ms. (50a9e262)
+2025-10-21T11:42:50.0689570+07:00 0HNGGB5OO79R7:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T11:42:50.0733490+07:00 0HNGGB5OO79R7:00000003 [INF] Executed action "WebAPI.Controllers.HistorySaleOrderController.GetInventoriesSearch (WebAPI)" in 694.9525ms (afa2e885)
+2025-10-21T11:42:50.0733760+07:00 0HNGGB5OO79R7:00000003 [INF] Executed endpoint '"WebAPI.Controllers.HistorySaleOrderController.GetInventoriesSearch (WebAPI)"' (99874f2b)
+2025-10-21T11:42:50.0734460+07:00 0HNGGB5OO79R7:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/historySaleOrder/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 1367.7971ms (791a596a)
+2025-10-21T11:43:48.6441470+07:00 0HNGGB5OO79R8:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/saleOrder/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-21T11:43:48.6441470+07:00 0HNGGB5OO79R9:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOrder - - (ca22a1cb)
+2025-10-21T11:43:48.6441470+07:00 0HNGGB5OO79RA:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/saleOrder/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-21T11:43:48.6704970+07:00 0HNGGB5OO79R8:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:43:48.6704970+07:00 0HNGGB5OO79R9:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:43:48.6704970+07:00 0HNGGB5OO79RA:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:43:48.6707240+07:00 0HNGGB5OO79R8:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/saleOrder/search?pageIndex=0&pageSize=10 - - - 204 - - 26.6923ms (791a596a)
+2025-10-21T11:43:48.6707240+07:00 0HNGGB5OO79R9:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOrder - - - 204 - - 26.6922ms (791a596a)
+2025-10-21T11:43:48.6707530+07:00 0HNGGB5OO79RA:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/saleOrder/search?pageIndex=0&pageSize=10 - - - 204 - - 26.5557ms (791a596a)
+2025-10-21T11:43:48.6923610+07:00 0HNGGB5OO79RA:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/saleOrder/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-21T11:43:48.6923890+07:00 0HNGGB5OO79R9:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/saleOrder/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-21T11:43:48.6925220+07:00 0HNGGB5OO79RA:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:43:48.6925270+07:00 0HNGGB5OO79R9:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:43:48.6925480+07:00 0HNGGB5OO79R8:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOrder - - (ca22a1cb)
+2025-10-21T11:43:48.7142110+07:00 0HNGGB5OO79R8:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:43:48.7155340+07:00 0HNGGB5OO79R8:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-21T11:43:48.7158830+07:00 0HNGGB5OO79R8:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-21T11:43:48.9332460+07:00 0HNGGB5OO79RA:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SaleOrderController.GetSoSearch (WebAPI)"' (500cc934)
+2025-10-21T11:43:48.9332460+07:00 0HNGGB5OO79R9:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SaleOrderController.GetSoSearch (WebAPI)"' (500cc934)
+2025-10-21T11:43:48.9333050+07:00 0HNGGB5OO79RA:00000003 [INF] Route matched with "{action = \"GetSoSearch\", controller = \"SaleOrder\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.SaleOrder.SaleOrderSearchDto]]]] GetSoSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.SaleOrderController" ("WebAPI"). (122b2fdf)
+2025-10-21T11:43:48.9333050+07:00 0HNGGB5OO79R9:00000003 [INF] Route matched with "{action = \"GetSoSearch\", controller = \"SaleOrder\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.SaleOrder.SaleOrderSearchDto]]]] GetSoSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.SaleOrderController" ("WebAPI"). (122b2fdf)
+2025-10-21T11:43:49.3409420+07:00 0HNGGB5OO79RA:00000003 [INF] Executing action method "WebAPI.Controllers.SaleOrderController.GetSoSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T11:43:49.3409420+07:00 0HNGGB5OO79R9:00000003 [INF] Executing action method "WebAPI.Controllers.SaleOrderController.GetSoSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T11:43:49.5271040+07:00 0HNGGB5OO79R8:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T11:43:49.5275150+07:00 0HNGGB5OO79R8:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-21T11:43:49.5730350+07:00 0HNGGB5OO79R8:00000003 [INF] Executed DbCommand ("45"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-21T11:43:49.5733640+07:00 0HNGGB5OO79RA:00000003 [INF] Executed action method "WebAPI.Controllers.SaleOrderController.GetSoSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 232.3798ms. (50a9e262)
+2025-10-21T11:43:49.5733850+07:00 0HNGGB5OO79R9:00000003 [INF] Executed action method "WebAPI.Controllers.SaleOrderController.GetSoSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 232.4066ms. (50a9e262)
+2025-10-21T11:43:49.5734950+07:00 0HNGGB5OO79RA:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T11:43:49.5734960+07:00 0HNGGB5OO79R9:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T11:43:49.5738190+07:00 0HNGGB5OO79R9:00000003 [INF] Executed action "WebAPI.Controllers.SaleOrderController.GetSoSearch (WebAPI)" in 640.5023ms (afa2e885)
+2025-10-21T11:43:49.5738220+07:00 0HNGGB5OO79RA:00000003 [INF] Executed action "WebAPI.Controllers.SaleOrderController.GetSoSearch (WebAPI)" in 640.5075ms (afa2e885)
+2025-10-21T11:43:49.5738420+07:00 0HNGGB5OO79RA:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SaleOrderController.GetSoSearch (WebAPI)"' (99874f2b)
+2025-10-21T11:43:49.5738420+07:00 0HNGGB5OO79R9:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SaleOrderController.GetSoSearch (WebAPI)"' (99874f2b)
+2025-10-21T11:43:49.5740780+07:00 0HNGGB5OO79R9:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/saleOrder/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 881.6833ms (791a596a)
+2025-10-21T11:43:49.5741060+07:00 0HNGGB5OO79RA:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/saleOrder/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 881.8080ms (791a596a)
+2025-10-21T11:43:49.6790730+07:00 0HNGGB5OO79R8:00000003 [INF] Executed DbCommand ("105"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-21T11:43:49.7069990+07:00 0HNGGB5OO79R8:00000003 [INF] Executed DbCommand ("26"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-21T11:43:49.7358240+07:00 0HNGGB5OO79R8:00000003 [INF] Executed DbCommand ("27"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-21T11:43:49.7374650+07:00 0HNGGB5OO79R8:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 210.2908ms. (50a9e262)
+2025-10-21T11:43:49.7376980+07:00 0HNGGB5OO79R8:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T11:43:49.7396600+07:00 0HNGGB5OO79R8:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 1023.6929ms (afa2e885)
+2025-10-21T11:43:49.7397450+07:00 0HNGGB5OO79R8:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-21T11:43:49.7400170+07:00 0HNGGB5OO79R8:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOrder - - - 200 - application/json;+charset=utf-8 1047.5015ms (791a596a)
+2025-10-21T11:44:03.0101550+07:00 0HNGGB5OO79RC:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOut - - (ca22a1cb)
+2025-10-21T11:44:03.0102910+07:00 0HNGGB5OO79RC:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:44:03.0102830+07:00 0HNGGB5OO79RB:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/saleOut/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-21T11:44:03.0103420+07:00 0HNGGB5OO79RB:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:44:03.0104150+07:00 0HNGGB5OO79RC:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOut - - - 204 - - 0.2862ms (791a596a)
+2025-10-21T11:44:03.0106140+07:00 0HNGGB5OO79RB:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/saleOut/search?pageIndex=0&pageSize=10 - - - 204 - - 0.4097ms (791a596a)
+2025-10-21T11:44:03.0342820+07:00 0HNGGB5OO79RC:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/saleOut/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-21T11:44:03.0343740+07:00 0HNGGB5OO79RC:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:44:03.0564210+07:00 0HNGGB5OO79RB:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOut - - (ca22a1cb)
+2025-10-21T11:44:03.0592570+07:00 0HNGGB5OO79RB:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:44:03.0640800+07:00 0HNGGB5OO79RB:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-21T11:44:03.0641920+07:00 0HNGGB5OO79RB:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-21T11:44:03.3459860+07:00 0HNGGB5OO79RC:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SaleOutController.GetProductOutputSearch (WebAPI)"' (500cc934)
+2025-10-21T11:44:03.3491540+07:00 0HNGGB5OO79RC:00000003 [INF] Route matched with "{action = \"GetProductOutputSearch\", controller = \"SaleOut\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.SaleOut.SaleOutViewDto]]]] GetProductOutputSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.SaleOutController" ("WebAPI"). (122b2fdf)
+2025-10-21T11:44:03.4567300+07:00 0HNGGB5OO79RB:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T11:44:03.4571650+07:00 0HNGGB5OO79RB:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-21T11:44:03.4787350+07:00 0HNGGB5OO79RB:00000003 [INF] Executed DbCommand ("21"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-21T11:44:03.6157540+07:00 0HNGGB5OO79RB:00000003 [INF] Executed DbCommand ("11"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-21T11:44:03.7097890+07:00 0HNGGB5OO79RB:00000003 [INF] Executed DbCommand ("93"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-21T11:44:03.7185100+07:00 0HNGGB5OO79RB:00000003 [INF] Executed DbCommand ("7"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-21T11:44:03.7199910+07:00 0HNGGB5OO79RB:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 263.2006ms. (50a9e262)
+2025-10-21T11:44:03.7202110+07:00 0HNGGB5OO79RB:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T11:44:03.7219820+07:00 0HNGGB5OO79RB:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 657.6337ms (afa2e885)
+2025-10-21T11:44:03.7221510+07:00 0HNGGB5OO79RB:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-21T11:44:03.7223010+07:00 0HNGGB5OO79RB:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOut - - - 200 - application/json;+charset=utf-8 665.9105ms (791a596a)
+2025-10-21T11:44:03.8571880+07:00 0HNGGB5OO79RC:00000003 [INF] Executing action method "WebAPI.Controllers.SaleOutController.GetProductOutputSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T11:44:03.9146300+07:00 0HNGGB5OO79RC:00000003 [INF] Executed action method "WebAPI.Controllers.SaleOutController.GetProductOutputSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 57.3973ms. (50a9e262)
+2025-10-21T11:44:03.9147310+07:00 0HNGGB5OO79RC:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T11:44:03.9149440+07:00 0HNGGB5OO79RC:00000003 [INF] Executed action "WebAPI.Controllers.SaleOutController.GetProductOutputSearch (WebAPI)" in 565.7495ms (afa2e885)
+2025-10-21T11:44:03.9149610+07:00 0HNGGB5OO79RC:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SaleOutController.GetProductOutputSearch (WebAPI)"' (99874f2b)
+2025-10-21T11:44:03.9150180+07:00 0HNGGB5OO79RC:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/saleOut/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 880.7859ms (791a596a)
+2025-10-21T11:44:35.0086460+07:00 0HNGGB5OO79RD:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/saleOut/0 - - (ca22a1cb)
+2025-10-21T11:44:35.0088050+07:00 0HNGGB5OO79RD:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:44:35.0089800+07:00 0HNGGB5OO79RD:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/saleOut/0 - - - 204 - - 0.3835ms (791a596a)
+2025-10-21T11:44:35.0354340+07:00 0HNGGB5OO79RD:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/saleOut/0 - - (ca22a1cb)
+2025-10-21T11:44:35.0627000+07:00 0HNGGB5OO79RD:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:44:35.3053420+07:00 0HNGGB5OO79RD:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SaleOutController.GetProductOutputDetail (WebAPI)"' (500cc934)
+2025-10-21T11:44:35.3078560+07:00 0HNGGB5OO79RD:00000003 [INF] Route matched with "{action = \"GetProductOutputDetail\", controller = \"SaleOut\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.SaleOut.SaleOutViewModel]]] GetProductOutputDetail(Int32)" on controller "WebAPI.Controllers.SaleOutController" ("WebAPI"). (122b2fdf)
+2025-10-21T11:44:35.5237840+07:00 0HNGGB5OO79RD:00000003 [INF] Executing action method "WebAPI.Controllers.SaleOutController.GetProductOutputDetail (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T11:44:36.9741670+07:00 0HNGGB5OO79RD:00000003 [INF] Executed action method "WebAPI.Controllers.SaleOutController.GetProductOutputDetail (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 1450.3555ms. (50a9e262)
+2025-10-21T11:44:36.9743580+07:00 0HNGGB5OO79RD:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T11:44:36.9821990+07:00 0HNGGB5OO79RD:00000003 [INF] Executed action "WebAPI.Controllers.SaleOutController.GetProductOutputDetail (WebAPI)" in 1674.3177ms (afa2e885)
+2025-10-21T11:44:36.9822240+07:00 0HNGGB5OO79RD:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SaleOutController.GetProductOutputDetail (WebAPI)"' (99874f2b)
+2025-10-21T11:44:36.9825780+07:00 0HNGGB5OO79RD:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/saleOut/0 - - - 200 - application/json;+charset=utf-8 1948.3972ms (791a596a)
+2025-10-21T11:44:52.6118280+07:00 0HNGGB5OO79RF:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - (ca22a1cb)
+2025-10-21T11:44:52.6121910+07:00 0HNGGB5OO79RF:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:44:52.6122860+07:00 0HNGGB5OO79RE:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-21T11:44:52.6123340+07:00 0HNGGB5OO79RE:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:44:52.6126330+07:00 0HNGGB5OO79RE:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 - - - 204 - - 0.7032ms (791a596a)
+2025-10-21T11:44:52.6126450+07:00 0HNGGB5OO79RF:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - - 204 - - 0.6892ms (791a596a)
+2025-10-21T11:44:52.6610510+07:00 0HNGGB5OO79RE:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - (ca22a1cb)
+2025-10-21T11:44:52.6610840+07:00 0HNGGB5OO79RF:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-21T11:44:52.6611930+07:00 0HNGGB5OO79RF:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:44:52.6641550+07:00 0HNGGB5OO79RE:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:44:52.6654100+07:00 0HNGGB5OO79RE:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-21T11:44:52.6656110+07:00 0HNGGB5OO79RE:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-21T11:44:52.9031880+07:00 0HNGGB5OO79RF:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)"' (500cc934)
+2025-10-21T11:44:52.9546300+07:00 0HNGGB5OO79RF:00000003 [INF] Route matched with "{action = \"Search\", controller = \"SaleOutDetail\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.SaleOutDetail.SaleOutDetailModelDto]]]] Search(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.SaleOutDetailController" ("WebAPI"). (122b2fdf)
+2025-10-21T11:44:53.1280660+07:00 0HNGGB5OO79RE:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T11:44:53.1286370+07:00 0HNGGB5OO79RE:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-21T11:44:53.1340070+07:00 0HNGGB5OO79RE:00000003 [INF] Executed DbCommand ("5"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-21T11:44:53.1559230+07:00 0HNGGB5OO79RE:00000003 [INF] Executed DbCommand ("21"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-21T11:44:53.1823350+07:00 0HNGGB5OO79RE:00000003 [INF] Executed DbCommand ("26"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-21T11:44:53.2216240+07:00 0HNGGB5OO79RE:00000003 [INF] Executed DbCommand ("17"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-21T11:44:53.2224990+07:00 0HNGGB5OO79RE:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 94.3842ms. (50a9e262)
+2025-10-21T11:44:53.2226410+07:00 0HNGGB5OO79RE:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T11:44:53.2235750+07:00 0HNGGB5OO79RE:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 557.9345ms (afa2e885)
+2025-10-21T11:44:53.2236310+07:00 0HNGGB5OO79RE:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-21T11:44:53.2237630+07:00 0HNGGB5OO79RE:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - - 200 - application/json;+charset=utf-8 588.7315ms (791a596a)
+2025-10-21T11:44:53.2708610+07:00 0HNGGB5OO79RF:00000003 [INF] Executing action method "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T11:44:53.3326390+07:00 0HNGGB5OO79RF:00000003 [INF] Executed action method "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 61.7258ms. (50a9e262)
+2025-10-21T11:44:53.3328680+07:00 0HNGGB5OO79RF:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T11:44:53.3334760+07:00 0HNGGB5OO79RF:00000003 [INF] Executed action "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)" in 378.7997ms (afa2e885)
+2025-10-21T11:44:53.3335150+07:00 0HNGGB5OO79RF:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)"' (99874f2b)
+2025-10-21T11:44:53.3336630+07:00 0HNGGB5OO79RF:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 698.6107ms (791a596a)
+2025-10-21T11:45:02.5866310+07:00 0HNGGB5OO79RG:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOut - - (ca22a1cb)
+2025-10-21T11:45:02.5870170+07:00 0HNGGB5OO79RG:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:45:02.5871250+07:00 0HNGGB5OO79RH:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/saleOut/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-21T11:45:02.5871400+07:00 0HNGGB5OO79RG:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOut - - - 204 - - 0.5218ms (791a596a)
+2025-10-21T11:45:02.5872170+07:00 0HNGGB5OO79RH:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:45:02.5873180+07:00 0HNGGB5OO79RH:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/saleOut/search?pageIndex=0&pageSize=10 - - - 204 - - 0.1927ms (791a596a)
+2025-10-21T11:45:02.5881450+07:00 0HNGGB5OO79RG:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOut - - (ca22a1cb)
+2025-10-21T11:45:02.5881680+07:00 0HNGGB5OO79RH:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/saleOut/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-21T11:45:02.5882310+07:00 0HNGGB5OO79RH:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:45:02.5882420+07:00 0HNGGB5OO79RG:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:45:02.5886580+07:00 0HNGGB5OO79RG:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-21T11:45:02.5887300+07:00 0HNGGB5OO79RG:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-21T11:45:02.7190380+07:00 0HNGGB5OO79RH:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SaleOutController.GetProductOutputSearch (WebAPI)"' (500cc934)
+2025-10-21T11:45:02.7191080+07:00 0HNGGB5OO79RH:00000003 [INF] Route matched with "{action = \"GetProductOutputSearch\", controller = \"SaleOut\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.SaleOut.SaleOutViewDto]]]] GetProductOutputSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.SaleOutController" ("WebAPI"). (122b2fdf)
+2025-10-21T11:45:02.8182080+07:00 0HNGGB5OO79RG:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T11:45:02.8185160+07:00 0HNGGB5OO79RG:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-21T11:45:02.8686620+07:00 0HNGGB5OO79RG:00000003 [INF] Executed DbCommand ("50"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-21T11:45:03.0647580+07:00 0HNGGB5OO79RG:00000003 [INF] Executed DbCommand ("93"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-21T11:45:03.0726830+07:00 0HNGGB5OO79RG:00000003 [INF] Executed DbCommand ("6"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-21T11:45:03.0836830+07:00 0HNGGB5OO79RG:00000003 [INF] Executed DbCommand ("8"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-21T11:45:03.0857930+07:00 0HNGGB5OO79RG:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 267.4932ms. (50a9e262)
+2025-10-21T11:45:03.0861630+07:00 0HNGGB5OO79RG:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T11:45:03.0886400+07:00 0HNGGB5OO79RG:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 499.827ms (afa2e885)
+2025-10-21T11:45:03.0890090+07:00 0HNGGB5OO79RG:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-21T11:45:03.0894160+07:00 0HNGGB5OO79RG:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOut - - - 200 - application/json;+charset=utf-8 501.1244ms (791a596a)
+2025-10-21T11:45:03.1394030+07:00 0HNGGB5OO79RH:00000003 [INF] Executing action method "WebAPI.Controllers.SaleOutController.GetProductOutputSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T11:45:03.2430530+07:00 0HNGGB5OO79RH:00000003 [INF] Executed action method "WebAPI.Controllers.SaleOutController.GetProductOutputSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 103.564ms. (50a9e262)
+2025-10-21T11:45:03.2433370+07:00 0HNGGB5OO79RH:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T11:45:03.2438020+07:00 0HNGGB5OO79RH:00000003 [INF] Executed action "WebAPI.Controllers.SaleOutController.GetProductOutputSearch (WebAPI)" in 524.6693ms (afa2e885)
+2025-10-21T11:45:03.2438440+07:00 0HNGGB5OO79RH:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SaleOutController.GetProductOutputSearch (WebAPI)"' (99874f2b)
+2025-10-21T11:45:03.2440520+07:00 0HNGGB5OO79RH:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/saleOut/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 655.9002ms (791a596a)
+2025-10-21T11:45:29.2428810+07:00 0HNGGB5OO79RJ:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOut - - (ca22a1cb)
+2025-10-21T11:45:29.2428810+07:00 0HNGGB5OO79RI:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/saleOut/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-21T11:45:29.2436590+07:00 0HNGGB5OO79RI:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:45:29.2436590+07:00 0HNGGB5OO79RJ:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:45:29.2439990+07:00 0HNGGB5OO79RI:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/saleOut/search?pageIndex=0&pageSize=10 - - - 204 - - 1.3477ms (791a596a)
+2025-10-21T11:45:29.2439990+07:00 0HNGGB5OO79RJ:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOut - - - 204 - - 1.3484ms (791a596a)
+2025-10-21T11:45:29.2450350+07:00 0HNGGB5OO79RJ:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/saleOut/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-21T11:45:29.2450840+07:00 0HNGGB5OO79RJ:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:45:29.2452620+07:00 0HNGGB5OO79RI:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOut - - (ca22a1cb)
+2025-10-21T11:45:29.2456910+07:00 0HNGGB5OO79RI:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:45:29.2485620+07:00 0HNGGB5OO79RI:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-21T11:45:29.2494540+07:00 0HNGGB5OO79RI:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-21T11:45:29.7057040+07:00 0HNGGB5OO79RJ:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SaleOutController.GetProductOutputSearch (WebAPI)"' (500cc934)
+2025-10-21T11:45:29.7060480+07:00 0HNGGB5OO79RJ:00000003 [INF] Route matched with "{action = \"GetProductOutputSearch\", controller = \"SaleOut\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.SaleOut.SaleOutViewDto]]]] GetProductOutputSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.SaleOutController" ("WebAPI"). (122b2fdf)
+2025-10-21T11:45:29.8604890+07:00 0HNGGB5OO79RI:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T11:45:29.8621430+07:00 0HNGGB5OO79RI:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-21T11:45:29.9836990+07:00 0HNGGB5OO79RI:00000003 [INF] Executed DbCommand ("70"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-21T11:45:30.1119060+07:00 0HNGGB5OO79RI:00000003 [INF] Executed DbCommand ("78"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-21T11:45:30.1987430+07:00 0HNGGB5OO79RI:00000003 [INF] Executed DbCommand ("76"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-21T11:45:30.2289940+07:00 0HNGGB5OO79RI:00000003 [INF] Executed DbCommand ("6"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-21T11:45:30.2302260+07:00 0HNGGB5OO79RJ:00000003 [INF] Executing action method "WebAPI.Controllers.SaleOutController.GetProductOutputSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T11:45:30.2304250+07:00 0HNGGB5OO79RI:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 369.8768ms. (50a9e262)
+2025-10-21T11:45:30.2306000+07:00 0HNGGB5OO79RI:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T11:45:30.2321380+07:00 0HNGGB5OO79RI:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 982.5987ms (afa2e885)
+2025-10-21T11:45:30.2322050+07:00 0HNGGB5OO79RI:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-21T11:45:30.2324080+07:00 0HNGGB5OO79RI:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOut - - - 200 - application/json;+charset=utf-8 987.3570ms (791a596a)
+2025-10-21T11:45:30.3369910+07:00 0HNGGB5OO79RJ:00000003 [INF] Executed action method "WebAPI.Controllers.SaleOutController.GetProductOutputSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 106.7072ms. (50a9e262)
+2025-10-21T11:45:30.3371970+07:00 0HNGGB5OO79RJ:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T11:45:30.3376920+07:00 0HNGGB5OO79RJ:00000003 [INF] Executed action "WebAPI.Controllers.SaleOutController.GetProductOutputSearch (WebAPI)" in 631.5821ms (afa2e885)
+2025-10-21T11:45:30.3377280+07:00 0HNGGB5OO79RJ:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SaleOutController.GetProductOutputSearch (WebAPI)"' (99874f2b)
+2025-10-21T11:45:30.3378900+07:00 0HNGGB5OO79RJ:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/saleOut/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 1092.8627ms (791a596a)
+2025-10-21T11:45:37.2960020+07:00 0HNGGB5OO79RK:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-21T11:45:37.2960290+07:00 0HNGGB5OO79RL:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - (ca22a1cb)
+2025-10-21T11:45:37.2961220+07:00 0HNGGB5OO79RL:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:45:37.2961230+07:00 0HNGGB5OO79RK:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:45:37.2962300+07:00 0HNGGB5OO79RL:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - - 204 - - 0.1968ms (791a596a)
+2025-10-21T11:45:37.2962450+07:00 0HNGGB5OO79RK:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 - - - 204 - - 0.5545ms (791a596a)
+2025-10-21T11:45:37.2973260+07:00 0HNGGB5OO79RL:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-21T11:45:37.2973670+07:00 0HNGGB5OO79RK:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - (ca22a1cb)
+2025-10-21T11:45:37.2973760+07:00 0HNGGB5OO79RL:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:45:37.2974070+07:00 0HNGGB5OO79RK:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:45:37.2978570+07:00 0HNGGB5OO79RK:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-21T11:45:37.2979550+07:00 0HNGGB5OO79RK:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-21T11:45:37.6604170+07:00 0HNGGB5OO79RL:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)"' (500cc934)
+2025-10-21T11:45:37.6605670+07:00 0HNGGB5OO79RL:00000003 [INF] Route matched with "{action = \"Search\", controller = \"SaleOutDetail\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.SaleOutDetail.SaleOutDetailModelDto]]]] Search(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.SaleOutDetailController" ("WebAPI"). (122b2fdf)
+2025-10-21T11:45:37.7556910+07:00 0HNGGB5OO79RK:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T11:45:37.7561940+07:00 0HNGGB5OO79RK:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-21T11:45:37.7603130+07:00 0HNGGB5OO79RK:00000003 [INF] Executed DbCommand ("4"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-21T11:45:37.7651610+07:00 0HNGGB5OO79RK:00000003 [INF] Executed DbCommand ("4"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-21T11:45:37.7698170+07:00 0HNGGB5OO79RK:00000003 [INF] Executed DbCommand ("4"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-21T11:45:37.7739190+07:00 0HNGGB5OO79RK:00000003 [INF] Executed DbCommand ("4"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-21T11:45:37.7746020+07:00 0HNGGB5OO79RK:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 18.8633ms. (50a9e262)
+2025-10-21T11:45:37.7747230+07:00 0HNGGB5OO79RK:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T11:45:37.7757530+07:00 0HNGGB5OO79RK:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 477.7698ms (afa2e885)
+2025-10-21T11:45:37.8004660+07:00 0HNGGB5OO79RK:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-21T11:45:37.8497280+07:00 0HNGGB5OO79RK:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - - 200 - application/json;+charset=utf-8 527.8349ms (791a596a)
+2025-10-21T11:45:37.9483390+07:00 0HNGGB5OO79RL:00000003 [INF] Executing action method "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T11:45:38.0034120+07:00 0HNGGB5OO79RL:00000003 [INF] Executed action method "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 54.9353ms. (50a9e262)
+2025-10-21T11:45:38.0035220+07:00 0HNGGB5OO79RL:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T11:45:38.0038560+07:00 0HNGGB5OO79RL:00000003 [INF] Executed action "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)" in 343.2648ms (afa2e885)
+2025-10-21T11:45:38.0038780+07:00 0HNGGB5OO79RL:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)"' (99874f2b)
+2025-10-21T11:45:38.0040410+07:00 0HNGGB5OO79RL:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 706.6967ms (791a596a)
+2025-10-21T11:56:35.7696300+07:00 0HNGGB5OO79RM:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-21T11:56:35.7696300+07:00 0HNGGB5OO79RN:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - (ca22a1cb)
+2025-10-21T11:56:35.7703230+07:00 0HNGGB5OO79RM:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:56:35.7703230+07:00 0HNGGB5OO79RN:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:56:35.7706000+07:00 0HNGGB5OO79RM:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 - - - 204 - - 1.1417ms (791a596a)
+2025-10-21T11:56:35.7706000+07:00 0HNGGB5OO79RN:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - - 204 - - 1.1431ms (791a596a)
+2025-10-21T11:56:35.8948750+07:00 0HNGGB5OO79RN:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-21T11:56:35.8948900+07:00 0HNGGB5OO79RM:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - (ca22a1cb)
+2025-10-21T11:56:35.9300970+07:00 0HNGGB5OO79RM:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:56:35.9300970+07:00 0HNGGB5OO79RN:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T11:56:35.9322510+07:00 0HNGGB5OO79RM:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-21T11:56:35.9327330+07:00 0HNGGB5OO79RM:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-21T11:56:36.9496010+07:00 0HNGGB5OO79RN:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)"' (500cc934)
+2025-10-21T11:56:36.9497150+07:00 0HNGGB5OO79RN:00000003 [INF] Route matched with "{action = \"Search\", controller = \"SaleOutDetail\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.SaleOutDetail.SaleOutDetailModelDto]]]] Search(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.SaleOutDetailController" ("WebAPI"). (122b2fdf)
+2025-10-21T11:56:37.0320620+07:00 0HNGGB5OO79RM:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T11:56:37.0324470+07:00 0HNGGB5OO79RM:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-21T11:56:37.1158960+07:00 0HNGGB5OO79RM:00000003 [INF] Executed DbCommand ("60"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-21T11:56:37.3000350+07:00 0HNGGB5OO79RM:00000003 [INF] Executed DbCommand ("38"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-21T11:56:37.4187420+07:00 0HNGGB5OO79RM:00000003 [INF] Executed DbCommand ("37"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-21T11:56:37.6293000+07:00 0HNGGB5OO79RM:00000003 [INF] Executed DbCommand ("178"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-21T11:56:37.7414730+07:00 0HNGGB5OO79RM:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 710.5201ms. (50a9e262)
+2025-10-21T11:56:37.7417100+07:00 0HNGGB5OO79RM:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T11:56:37.7434300+07:00 0HNGGB5OO79RM:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 1813.2569ms (afa2e885)
+2025-10-21T11:56:37.7434940+07:00 0HNGGB5OO79RM:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-21T11:56:37.7437060+07:00 0HNGGB5OO79RM:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - - 200 - application/json;+charset=utf-8 1851.4422ms (791a596a)
+2025-10-21T11:56:37.8360750+07:00 0HNGGB5OO79RN:00000003 [INF] Executing action method "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T11:56:37.8879160+07:00 0HNGGB5OO79RN:00000003 [INF] Executed action method "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 51.8698ms. (50a9e262)
+2025-10-21T11:56:37.8880640+07:00 0HNGGB5OO79RN:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T11:56:37.8883680+07:00 0HNGGB5OO79RN:00000003 [INF] Executed action "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)" in 940.2274ms (afa2e885)
+2025-10-21T11:56:37.8883890+07:00 0HNGGB5OO79RN:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)"' (99874f2b)
+2025-10-21T11:56:37.8886580+07:00 0HNGGB5OO79RN:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 1996.7136ms (791a596a)
+2025-10-21T12:01:03.5574800+07:00 0HNGGB5OO79RO:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-21T12:01:03.5574800+07:00 0HNGGB5OO79RP:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - (ca22a1cb)
+2025-10-21T12:01:03.5599550+07:00 0HNGGB5OO79RP:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T12:01:03.5599590+07:00 0HNGGB5OO79RO:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T12:01:03.5607430+07:00 0HNGGB5OO79RO:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 - - - 204 - - 4.0082ms (791a596a)
+2025-10-21T12:01:03.5607500+07:00 0HNGGB5OO79RP:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - - 204 - - 3.9909ms (791a596a)
+2025-10-21T12:01:03.5629160+07:00 0HNGGB5OO79RO:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - (ca22a1cb)
+2025-10-21T12:01:03.5629650+07:00 0HNGGB5OO79RP:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-21T12:01:03.5630290+07:00 0HNGGB5OO79RP:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T12:01:03.5636820+07:00 0HNGGB5OO79RO:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T12:01:03.5694330+07:00 0HNGGB5OO79RO:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-21T12:01:03.5710290+07:00 0HNGGB5OO79RO:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-21T12:01:04.1675540+07:00 0HNGGB5OO79RP:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)"' (500cc934)
+2025-10-21T12:01:04.1676710+07:00 0HNGGB5OO79RP:00000003 [INF] Route matched with "{action = \"Search\", controller = \"SaleOutDetail\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.SaleOutDetail.SaleOutDetailModelDto]]]] Search(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.SaleOutDetailController" ("WebAPI"). (122b2fdf)
+2025-10-21T12:01:04.2072520+07:00 0HNGGB5OO79RO:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T12:01:04.2100150+07:00 0HNGGB5OO79RO:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-21T12:01:04.2726440+07:00 0HNGGB5OO79RO:00000003 [INF] Executed DbCommand ("62"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-21T12:01:04.4206360+07:00 0HNGGB5OO79RO:00000003 [INF] Executed DbCommand ("5"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-21T12:01:04.5855450+07:00 0HNGGB5OO79RO:00000003 [INF] Executed DbCommand ("60"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-21T12:01:04.6391740+07:00 0HNGGB5OO79RO:00000003 [INF] Executed DbCommand ("25"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-21T12:01:04.6409530+07:00 0HNGGB5OO79RO:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 433.604ms. (50a9e262)
+2025-10-21T12:01:04.6417280+07:00 0HNGGB5OO79RO:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T12:01:04.7207960+07:00 0HNGGB5OO79RO:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 1149.634ms (afa2e885)
+2025-10-21T12:01:04.7208610+07:00 0HNGGB5OO79RO:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-21T12:01:04.7210590+07:00 0HNGGB5OO79RO:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - - 200 - application/json;+charset=utf-8 1158.1475ms (791a596a)
+2025-10-21T12:01:04.7968920+07:00 0HNGGB5OO79RP:00000003 [INF] Executing action method "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T12:01:04.8792030+07:00 0HNGGB5OO79RP:00000003 [INF] Executed action method "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 82.2753ms. (50a9e262)
+2025-10-21T12:01:04.8793120+07:00 0HNGGB5OO79RP:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T12:01:04.8795840+07:00 0HNGGB5OO79RP:00000003 [INF] Executed action "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)" in 711.8916ms (afa2e885)
+2025-10-21T12:01:04.8796030+07:00 0HNGGB5OO79RP:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)"' (99874f2b)
+2025-10-21T12:01:04.8796580+07:00 0HNGGB5OO79RP:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 1316.7914ms (791a596a)
+2025-10-21T12:16:37.5473320+07:00 0HNGGB5OO79RR:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - (ca22a1cb)
+2025-10-21T12:16:37.5473580+07:00 0HNGGB5OO79RQ:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-21T12:16:37.5491800+07:00 0HNGGB5OO79RQ:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T12:16:37.5491800+07:00 0HNGGB5OO79RR:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T12:16:37.5499760+07:00 0HNGGB5OO79RQ:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 - - - 204 - - 2.4825ms (791a596a)
+2025-10-21T12:16:37.5499750+07:00 0HNGGB5OO79RR:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - - 204 - - 3.1682ms (791a596a)
+2025-10-21T12:16:37.6262770+07:00 0HNGGB5OO79RQ:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - (ca22a1cb)
+2025-10-21T12:16:37.6523810+07:00 0HNGGB5OO79RR:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-21T12:16:37.6525780+07:00 0HNGGB5OO79RR:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T12:16:37.6820010+07:00 0HNGGB5OO79RQ:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T12:16:37.7128320+07:00 0HNGGB5OO79RQ:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-21T12:16:37.7141910+07:00 0HNGGB5OO79RQ:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-21T12:16:38.3032940+07:00 0HNGGB5OO79RR:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)"' (500cc934)
+2025-10-21T12:16:38.3034230+07:00 0HNGGB5OO79RR:00000003 [INF] Route matched with "{action = \"Search\", controller = \"SaleOutDetail\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.SaleOutDetail.SaleOutDetailModelDto]]]] Search(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.SaleOutDetailController" ("WebAPI"). (122b2fdf)
+2025-10-21T12:16:38.3771800+07:00 0HNGGB5OO79RQ:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T12:16:38.3777150+07:00 0HNGGB5OO79RQ:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-21T12:16:38.3896260+07:00 0HNGGB5OO79RQ:00000003 [INF] Executed DbCommand ("12"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-21T12:16:38.3973040+07:00 0HNGGB5OO79RQ:00000003 [INF] Executed DbCommand ("7"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-21T12:16:38.4421840+07:00 0HNGGB5OO79RQ:00000003 [INF] Executed DbCommand ("44"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-21T12:16:38.6172080+07:00 0HNGGB5OO79RQ:00000003 [INF] Executed DbCommand ("23"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-21T12:16:38.6186180+07:00 0HNGGB5OO79RQ:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 241.3598ms. (50a9e262)
+2025-10-21T12:16:38.6189650+07:00 0HNGGB5OO79RQ:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T12:16:38.6209580+07:00 0HNGGB5OO79RQ:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 906.6965ms (afa2e885)
+2025-10-21T12:16:38.6210120+07:00 0HNGGB5OO79RQ:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-21T12:16:38.6212210+07:00 0HNGGB5OO79RQ:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - - 200 - application/json;+charset=utf-8 996.3899ms (791a596a)
+2025-10-21T12:16:38.7040560+07:00 0HNGGB5OO79RR:00000003 [INF] Executing action method "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T12:16:38.7829030+07:00 0HNGGB5OO79RR:00000003 [INF] Executed action method "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 78.809ms. (50a9e262)
+2025-10-21T12:16:38.7830170+07:00 0HNGGB5OO79RR:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T12:16:38.7833070+07:00 0HNGGB5OO79RR:00000003 [INF] Executed action "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)" in 479.8707ms (afa2e885)
+2025-10-21T12:16:38.7833240+07:00 0HNGGB5OO79RR:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)"' (99874f2b)
+2025-10-21T12:16:38.7834060+07:00 0HNGGB5OO79RR:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 1158.6146ms (791a596a)
+2025-10-21T13:35:04.0709610+07:00 0HNGGB5OO79RS:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-21T13:35:04.0710870+07:00 0HNGGB5OO79RT:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - (ca22a1cb)
+2025-10-21T13:35:04.0718270+07:00 0HNGGB5OO79RS:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T13:35:04.0718340+07:00 0HNGGB5OO79RT:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T13:35:04.0721700+07:00 0HNGGB5OO79RS:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 - - - 204 - - 1.4495ms (791a596a)
+2025-10-21T13:35:04.0722060+07:00 0HNGGB5OO79RT:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - - 204 - - 1.4496ms (791a596a)
+2025-10-21T13:35:04.0737560+07:00 0HNGGB5OO79RT:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-21T13:35:04.0737810+07:00 0HNGGB5OO79RS:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - (ca22a1cb)
+2025-10-21T13:35:04.0737930+07:00 0HNGGB5OO79RT:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T13:35:04.0740650+07:00 0HNGGB5OO79RS:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T13:35:04.0758910+07:00 0HNGGB5OO79RS:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-21T13:35:04.0763150+07:00 0HNGGB5OO79RS:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-21T13:35:04.5159050+07:00 0HNGGB5OO79RT:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)"' (500cc934)
+2025-10-21T13:35:04.5159870+07:00 0HNGGB5OO79RT:00000003 [INF] Route matched with "{action = \"Search\", controller = \"SaleOutDetail\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.SaleOutDetail.SaleOutDetailModelDto]]]] Search(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.SaleOutDetailController" ("WebAPI"). (122b2fdf)
+2025-10-21T13:35:04.5495470+07:00 0HNGGB5OO79RS:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T13:35:04.5500480+07:00 0HNGGB5OO79RS:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-21T13:35:04.6727780+07:00 0HNGGB5OO79RS:00000003 [INF] Executed DbCommand ("97"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-21T13:35:04.7024660+07:00 0HNGGB5OO79RS:00000003 [INF] Executed DbCommand ("7"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-21T13:35:04.7099020+07:00 0HNGGB5OO79RS:00000003 [INF] Executed DbCommand ("5"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-21T13:35:04.7194170+07:00 0HNGGB5OO79RS:00000003 [INF] Executed DbCommand ("9"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-21T13:35:04.7207000+07:00 0HNGGB5OO79RS:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 171.1039ms. (50a9e262)
+2025-10-21T13:35:04.7208570+07:00 0HNGGB5OO79RS:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T13:35:04.7217160+07:00 0HNGGB5OO79RS:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 645.3497ms (afa2e885)
+2025-10-21T13:35:04.7217400+07:00 0HNGGB5OO79RS:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-21T13:35:04.7218730+07:00 0HNGGB5OO79RS:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - - 200 - application/json;+charset=utf-8 648.0950ms (791a596a)
+2025-10-21T13:35:04.8266670+07:00 0HNGGB5OO79RT:00000003 [INF] Executing action method "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T13:35:04.8824950+07:00 0HNGGB5OO79RT:00000003 [INF] Executed action method "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 55.7497ms. (50a9e262)
+2025-10-21T13:35:04.8826120+07:00 0HNGGB5OO79RT:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T13:35:04.8829030+07:00 0HNGGB5OO79RT:00000003 [INF] Executed action "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)" in 366.8934ms (afa2e885)
+2025-10-21T13:35:04.8829220+07:00 0HNGGB5OO79RT:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)"' (99874f2b)
+2025-10-21T13:35:04.8830750+07:00 0HNGGB5OO79RT:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 809.4377ms (791a596a)
+2025-10-21T13:54:23.6942940+07:00 0HNGGB5OO79RU:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-21T13:54:23.6942940+07:00 0HNGGB5OO79RV:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - (ca22a1cb)
+2025-10-21T13:54:23.6951890+07:00 0HNGGB5OO79RU:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T13:54:23.6951900+07:00 0HNGGB5OO79RV:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T13:54:23.6955630+07:00 0HNGGB5OO79RV:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - - 204 - - 1.5037ms (791a596a)
+2025-10-21T13:54:23.6955630+07:00 0HNGGB5OO79RU:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 - - - 204 - - 1.5030ms (791a596a)
+2025-10-21T13:54:23.8444320+07:00 0HNGGB5OO79RV:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-21T13:54:23.8445050+07:00 0HNGGB5OO79RU:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - (ca22a1cb)
+2025-10-21T13:54:23.8445510+07:00 0HNGGB5OO79RV:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T13:54:23.8704420+07:00 0HNGGB5OO79RU:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T13:54:23.8993830+07:00 0HNGGB5OO79RU:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-21T13:54:23.9054700+07:00 0HNGGB5OO79RU:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-21T13:54:24.3977050+07:00 0HNGGB5OO79RV:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)"' (500cc934)
+2025-10-21T13:54:24.3978150+07:00 0HNGGB5OO79RV:00000003 [INF] Route matched with "{action = \"Search\", controller = \"SaleOutDetail\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.SaleOutDetail.SaleOutDetailModelDto]]]] Search(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.SaleOutDetailController" ("WebAPI"). (122b2fdf)
+2025-10-21T13:54:24.6938160+07:00 0HNGGB5OO79RU:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T13:54:24.6945920+07:00 0HNGGB5OO79RU:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-21T13:54:24.6947570+07:00 0HNGGB5OO79RV:00000003 [INF] Executing action method "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T13:54:24.7044040+07:00 0HNGGB5OO79RU:00000003 [INF] Executed DbCommand ("9"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-21T13:54:24.7569890+07:00 0HNGGB5OO79RU:00000003 [INF] Executed DbCommand ("51"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-21T13:54:24.7642370+07:00 0HNGGB5OO79RU:00000003 [INF] Executed DbCommand ("5"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-21T13:54:24.7683290+07:00 0HNGGB5OO79RV:00000003 [INF] Executed action method "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 73.4549ms. (50a9e262)
+2025-10-21T13:54:24.7686580+07:00 0HNGGB5OO79RV:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T13:54:24.7696840+07:00 0HNGGB5OO79RV:00000003 [INF] Executed action "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)" in 371.8238ms (afa2e885)
+2025-10-21T13:54:24.7697340+07:00 0HNGGB5OO79RV:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)"' (99874f2b)
+2025-10-21T13:54:24.7700140+07:00 0HNGGB5OO79RV:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 925.6528ms (791a596a)
+2025-10-21T13:54:24.7732010+07:00 0HNGGB5OO79RU:00000003 [INF] Executed DbCommand ("7"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-21T13:54:24.7754470+07:00 0HNGGB5OO79RU:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 81.5615ms. (50a9e262)
+2025-10-21T13:54:24.7756540+07:00 0HNGGB5OO79RU:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T13:54:24.7777980+07:00 0HNGGB5OO79RU:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 872.1599ms (afa2e885)
+2025-10-21T13:54:24.7778530+07:00 0HNGGB5OO79RU:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-21T13:54:24.7799110+07:00 0HNGGB5OO79RU:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - - 200 - application/json;+charset=utf-8 935.3465ms (791a596a)
+2025-10-21T14:12:03.2358910+07:00 0HNGGB5OO79S0:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-21T14:12:03.2358910+07:00 0HNGGB5OO79S1:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - (ca22a1cb)
+2025-10-21T14:12:03.2370930+07:00 0HNGGB5OO79S0:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T14:12:03.2370930+07:00 0HNGGB5OO79S1:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T14:12:03.2375100+07:00 0HNGGB5OO79S0:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 - - - 204 - - 1.9660ms (791a596a)
+2025-10-21T14:12:03.2375100+07:00 0HNGGB5OO79S1:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - - 204 - - 1.9674ms (791a596a)
+2025-10-21T14:12:03.2391870+07:00 0HNGGB5OO79S1:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-21T14:12:03.2392100+07:00 0HNGGB5OO79S0:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - (ca22a1cb)
+2025-10-21T14:12:03.2392190+07:00 0HNGGB5OO79S1:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T14:12:03.2395750+07:00 0HNGGB5OO79S0:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T14:12:03.2420570+07:00 0HNGGB5OO79S0:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-21T14:12:03.2426300+07:00 0HNGGB5OO79S0:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-21T14:12:04.4525070+07:00 0HNGGB5OO79S1:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)"' (500cc934)
+2025-10-21T14:12:04.4542840+07:00 0HNGGB5OO79S1:00000003 [INF] Route matched with "{action = \"Search\", controller = \"SaleOutDetail\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.SaleOutDetail.SaleOutDetailModelDto]]]] Search(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.SaleOutDetailController" ("WebAPI"). (122b2fdf)
+2025-10-21T14:12:04.5941140+07:00 0HNGGB5OO79S0:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T14:12:04.5945830+07:00 0HNGGB5OO79S0:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-21T14:12:04.6015380+07:00 0HNGGB5OO79S0:00000003 [INF] Executed DbCommand ("7"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-21T14:12:04.6061090+07:00 0HNGGB5OO79S0:00000003 [INF] Executed DbCommand ("4"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-21T14:12:04.6111560+07:00 0HNGGB5OO79S0:00000003 [INF] Executed DbCommand ("4"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-21T14:12:04.6420690+07:00 0HNGGB5OO79S0:00000003 [INF] Executed DbCommand ("31"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-21T14:12:04.6657940+07:00 0HNGGB5OO79S0:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 71.635ms. (50a9e262)
+2025-10-21T14:12:04.6659350+07:00 0HNGGB5OO79S0:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T14:12:04.6668390+07:00 0HNGGB5OO79S0:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 1424.1204ms (afa2e885)
+2025-10-21T14:12:04.6668590+07:00 0HNGGB5OO79S0:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-21T14:12:04.6669210+07:00 0HNGGB5OO79S0:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - - 200 - application/json;+charset=utf-8 1427.6811ms (791a596a)
+2025-10-21T14:12:04.7254550+07:00 0HNGGB5OO79S1:00000003 [INF] Executing action method "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T14:12:04.7827150+07:00 0HNGGB5OO79S1:00000003 [INF] Executed action method "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 57.2184ms. (50a9e262)
+2025-10-21T14:12:04.7828180+07:00 0HNGGB5OO79S1:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T14:12:04.7830750+07:00 0HNGGB5OO79S1:00000003 [INF] Executed action "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)" in 328.7495ms (afa2e885)
+2025-10-21T14:12:04.7830950+07:00 0HNGGB5OO79S1:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)"' (99874f2b)
+2025-10-21T14:12:04.7836500+07:00 0HNGGB5OO79S1:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 1544.4241ms (791a596a)
+2025-10-21T16:15:45.5349580+07:00 0HNGGB5OO79S2:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-21T16:15:45.5349580+07:00 0HNGGB5OO79S3:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - (ca22a1cb)
+2025-10-21T16:15:45.5372250+07:00 0HNGGB5OO79S3:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T16:15:45.5372250+07:00 0HNGGB5OO79S2:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T16:15:45.5380760+07:00 0HNGGB5OO79S3:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - - 204 - - 3.9745ms (791a596a)
+2025-10-21T16:15:45.5381050+07:00 0HNGGB5OO79S2:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 - - - 204 - - 3.9939ms (791a596a)
+2025-10-21T16:15:45.5404530+07:00 0HNGGB5OO79S2:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - (ca22a1cb)
+2025-10-21T16:15:45.5405240+07:00 0HNGGB5OO79S3:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-21T16:15:45.5405850+07:00 0HNGGB5OO79S3:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T16:15:45.5413010+07:00 0HNGGB5OO79S2:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T16:15:45.5807370+07:00 0HNGGB5OO79S2:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-21T16:15:45.5833820+07:00 0HNGGB5OO79S2:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-21T16:15:46.2837090+07:00 0HNGGB5OO79S3:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)"' (500cc934)
+2025-10-21T16:15:46.2837990+07:00 0HNGGB5OO79S3:00000003 [INF] Route matched with "{action = \"Search\", controller = \"SaleOutDetail\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.SaleOutDetail.SaleOutDetailModelDto]]]] Search(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.SaleOutDetailController" ("WebAPI"). (122b2fdf)
+2025-10-21T16:15:46.3477050+07:00 0HNGGB5OO79S2:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T16:15:46.3496160+07:00 0HNGGB5OO79S2:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-21T16:15:46.3544140+07:00 0HNGGB5OO79S2:00000003 [INF] Executed DbCommand ("5"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-21T16:15:46.4102420+07:00 0HNGGB5OO79S2:00000003 [INF] Executed DbCommand ("55"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-21T16:15:46.4974500+07:00 0HNGGB5OO79S2:00000003 [INF] Executed DbCommand ("25"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-21T16:15:46.5314350+07:00 0HNGGB5OO79S2:00000003 [INF] Executed DbCommand ("33"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-21T16:15:46.6170570+07:00 0HNGGB5OO79S2:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 269.25ms. (50a9e262)
+2025-10-21T16:15:46.6181060+07:00 0HNGGB5OO79S2:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T16:15:46.6200720+07:00 0HNGGB5OO79S2:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 1036.5734ms (afa2e885)
+2025-10-21T16:15:46.6201060+07:00 0HNGGB5OO79S2:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-21T16:15:46.6202110+07:00 0HNGGB5OO79S2:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - - 200 - application/json;+charset=utf-8 1079.7667ms (791a596a)
+2025-10-21T16:15:46.6614370+07:00 0HNGGB5OO79S3:00000003 [INF] Executing action method "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T16:15:46.7444880+07:00 0HNGGB5OO79S3:00000003 [INF] Executed action method "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 83.0067ms. (50a9e262)
+2025-10-21T16:15:46.7446180+07:00 0HNGGB5OO79S3:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T16:15:46.7449000+07:00 0HNGGB5OO79S3:00000003 [INF] Executed action "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)" in 461.0803ms (afa2e885)
+2025-10-21T16:15:46.7449220+07:00 0HNGGB5OO79S3:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)"' (99874f2b)
+2025-10-21T16:15:46.7450450+07:00 0HNGGB5OO79S3:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 1204.6103ms (791a596a)
+2025-10-21T16:23:26.4804590+07:00 0HNGGB5OO79S4:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-21T16:23:26.4804570+07:00 0HNGGB5OO79S5:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - (ca22a1cb)
+2025-10-21T16:23:26.4825350+07:00 0HNGGB5OO79S4:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T16:23:26.4825300+07:00 0HNGGB5OO79S5:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T16:23:26.4832830+07:00 0HNGGB5OO79S4:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 - - - 204 - - 3.1989ms (791a596a)
+2025-10-21T16:23:26.4833010+07:00 0HNGGB5OO79S5:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - - 204 - - 32.1542ms (791a596a)
+2025-10-21T16:23:26.4862270+07:00 0HNGGB5OO79S4:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - (ca22a1cb)
+2025-10-21T16:23:26.4862830+07:00 0HNGGB5OO79S5:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-21T16:23:26.5152970+07:00 0HNGGB5OO79S4:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T16:23:26.5153010+07:00 0HNGGB5OO79S5:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T16:23:26.5484900+07:00 0HNGGB5OO79S4:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-21T16:23:26.5496720+07:00 0HNGGB5OO79S4:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-21T16:23:27.0112830+07:00 0HNGGB5OO79S5:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)"' (500cc934)
+2025-10-21T16:23:27.0113650+07:00 0HNGGB5OO79S5:00000003 [INF] Route matched with "{action = \"Search\", controller = \"SaleOutDetail\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.SaleOutDetail.SaleOutDetailModelDto]]]] Search(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.SaleOutDetailController" ("WebAPI"). (122b2fdf)
+2025-10-21T16:23:27.1929440+07:00 0HNGGB5OO79S4:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T16:23:27.1937830+07:00 0HNGGB5OO79S4:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-21T16:23:27.2006690+07:00 0HNGGB5OO79S4:00000003 [INF] Executed DbCommand ("6"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-21T16:23:27.2056070+07:00 0HNGGB5OO79S4:00000003 [INF] Executed DbCommand ("4"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-21T16:23:27.2317120+07:00 0HNGGB5OO79S4:00000003 [INF] Executed DbCommand ("25"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-21T16:23:27.2630180+07:00 0HNGGB5OO79S4:00000003 [INF] Executed DbCommand ("31"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-21T16:23:27.2640970+07:00 0HNGGB5OO79S4:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 71.075ms. (50a9e262)
+2025-10-21T16:23:27.2642720+07:00 0HNGGB5OO79S4:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T16:23:27.2653960+07:00 0HNGGB5OO79S4:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 715.6161ms (afa2e885)
+2025-10-21T16:23:27.2654240+07:00 0HNGGB5OO79S4:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-21T16:23:27.2654900+07:00 0HNGGB5OO79S4:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - - 200 - application/json;+charset=utf-8 779.2940ms (791a596a)
+2025-10-21T16:23:27.3721920+07:00 0HNGGB5OO79S5:00000003 [INF] Executing action method "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T16:23:27.4445330+07:00 0HNGGB5OO79S5:00000003 [INF] Executed action method "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 72.3005ms. (50a9e262)
+2025-10-21T16:23:27.4446430+07:00 0HNGGB5OO79S5:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T16:23:27.4450180+07:00 0HNGGB5OO79S5:00000003 [INF] Executed action "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)" in 433.6321ms (afa2e885)
+2025-10-21T16:23:27.4450370+07:00 0HNGGB5OO79S5:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)"' (99874f2b)
+2025-10-21T16:23:27.4451820+07:00 0HNGGB5OO79S5:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 958.9649ms (791a596a)
+2025-10-21T16:25:51.0741420+07:00 0HNGGB5OO79S6:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-21T16:25:51.0741420+07:00 0HNGGB5OO79S7:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - (ca22a1cb)
+2025-10-21T16:25:51.0745280+07:00 0HNGGB5OO79S7:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T16:25:51.0745280+07:00 0HNGGB5OO79S6:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T16:25:51.0748720+07:00 0HNGGB5OO79S6:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 - - - 204 - - 0.9030ms (791a596a)
+2025-10-21T16:25:51.0748720+07:00 0HNGGB5OO79S7:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - - 204 - - 0.8582ms (791a596a)
+2025-10-21T16:25:51.1328130+07:00 0HNGGB5OO79S7:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-21T16:25:51.1328090+07:00 0HNGGB5OO79S6:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - (ca22a1cb)
+2025-10-21T16:25:51.1638650+07:00 0HNGGB5OO79S7:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T16:25:51.1638650+07:00 0HNGGB5OO79S6:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-21T16:25:51.1684130+07:00 0HNGGB5OO79S6:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-21T16:25:51.1687500+07:00 0HNGGB5OO79S6:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-21T16:25:51.3693860+07:00 0HNGGB5OO79S7:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)"' (500cc934)
+2025-10-21T16:25:51.3694490+07:00 0HNGGB5OO79S7:00000003 [INF] Route matched with "{action = \"Search\", controller = \"SaleOutDetail\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.SaleOutDetail.SaleOutDetailModelDto]]]] Search(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.SaleOutDetailController" ("WebAPI"). (122b2fdf)
+2025-10-21T16:25:51.5902350+07:00 0HNGGB5OO79S6:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T16:25:51.5905540+07:00 0HNGGB5OO79S6:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-21T16:25:51.6490390+07:00 0HNGGB5OO79S6:00000003 [INF] Executed DbCommand ("31"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-21T16:25:51.6542110+07:00 0HNGGB5OO79S6:00000003 [INF] Executed DbCommand ("4"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-21T16:25:51.6812120+07:00 0HNGGB5OO79S6:00000003 [INF] Executed DbCommand ("26"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-21T16:25:51.7125660+07:00 0HNGGB5OO79S6:00000003 [INF] Executed DbCommand ("31"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-21T16:25:51.7130470+07:00 0HNGGB5OO79S6:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 122.7767ms. (50a9e262)
+2025-10-21T16:25:51.7131370+07:00 0HNGGB5OO79S6:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T16:25:51.7738490+07:00 0HNGGB5OO79S6:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 605.0234ms (afa2e885)
+2025-10-21T16:25:51.7738790+07:00 0HNGGB5OO79S6:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-21T16:25:51.7749020+07:00 0HNGGB5OO79S6:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=SaleOutDetail - - - 200 - application/json;+charset=utf-8 642.1376ms (791a596a)
+2025-10-21T16:25:51.7750120+07:00 0HNGGB5OO79S7:00000003 [INF] Executing action method "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-21T16:25:51.8232410+07:00 0HNGGB5OO79S7:00000003 [INF] Executed action method "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 48.1981ms. (50a9e262)
+2025-10-21T16:25:51.8233760+07:00 0HNGGB5OO79S7:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-21T16:25:51.8236650+07:00 0HNGGB5OO79S7:00000003 [INF] Executed action "WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)" in 454.1966ms (afa2e885)
+2025-10-21T16:25:51.8236890+07:00 0HNGGB5OO79S7:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SaleOutDetailController.Search (WebAPI)"' (99874f2b)
+2025-10-21T16:25:51.8237910+07:00 0HNGGB5OO79S7:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/saleOutDetail/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 691.0406ms (791a596a)

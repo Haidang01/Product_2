@@ -1,0 +1,216 @@
+is_global = true
+build_property.TargetFramework = net6.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = WebApplication
+build_property.RootNamespace = WebApplication
+build_property.ProjectDir = /Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/
+build_property.RazorLangVersion = 6.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = true
+build_property.MSBuildProjectDirectory = /Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication
+build_property._RazorSourceGeneratorDebug = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9Qcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/MasterBom/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWFzdGVyQm9tL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/MasterCustomerVendor/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWFzdGVyQ3VzdG9tZXJWZW5kb3IvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/MasterDepartment/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWFzdGVyRGVwYXJ0bWVudC9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/MasterFactory/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWFzdGVyRmFjdG9yeS9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/MasterItem/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWFzdGVySXRlbS9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/MasterLocation/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWFzdGVyTG9jYXRpb24vSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/MasterMachine/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWFzdGVyTWFjaGluZS9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/MasterMold/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWFzdGVyTW9sZC9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/MasterProcess/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWFzdGVyUHJvY2Vzcy9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/MasterProcess/StageDetail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWFzdGVyUHJvY2Vzcy9TdGFnZURldGFpbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/MasterProduceTime/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWFzdGVyUHJvZHVjZVRpbWUvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/MasterProductProcess/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWFzdGVyUHJvZHVjdFByb2Nlc3MvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/MasterWorkCenter/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWFzdGVyV29ya0NlbnRlci9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/ProduceCommand/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHJvZHVjZUNvbW1hbmQvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/ProduceIn/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHJvZHVjZUluL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/ProduceInDetail/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHJvZHVjZUluRGV0YWlsL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/ProduceInDetailQA/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHJvZHVjZUluRGV0YWlsUUEvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/ProduceRetrieval/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHJvZHVjZVJldHJpZXZhbC9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/ProduceTransfer/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHJvZHVjZVRyYW5zZmVyL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/ProduceTransferDetail/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHJvZHVjZVRyYW5zZmVyRGV0YWlsL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/ProduceWithdrawal/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHJvZHVjZVdpdGhkcmF3YWwvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/PurchaseIn/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHVyY2hhc2VJbi9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/PurchaseInDetail/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHVyY2hhc2VJbkRldGFpbC9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/PurchaseInDetailQA/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHVyY2hhc2VJbkRldGFpbFFBL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/PurchaseOrder/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHVyY2hhc2VPcmRlci9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/PurchasePrice/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHVyY2hhc2VQcmljZS9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/SaleOrder/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2FsZU9yZGVyL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/SaleOut/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2FsZU91dC9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/SaleOutDetail/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2FsZU91dERldGFpbC9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/SalePrice/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2FsZVByaWNlL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/Shared/_CulturePartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19DdWx0dXJlUGFydGlhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/Shared/_Footer.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19Gb290ZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/Shared/_Scripts.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19TY3JpcHRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/Shared/_Styles.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19TdHlsZXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/Shared/_TopNavigation.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19Ub3BOYXZpZ2F0aW9uLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/StockInventory/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3RvY2tJbnZlbnRvcnkvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/StockReportInventory/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3RvY2tSZXBvcnRJbnZlbnRvcnkvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/StockTransfer/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3RvY2tUcmFuc2Zlci9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/StockTransferDetail/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3RvY2tUcmFuc2ZlckRldGFpbC9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/StockWithdrawal/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3RvY2tXaXRoZHJhd2FsL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/SystemAccount/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3lzdGVtQWNjb3VudC9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/SystemConfig/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3lzdGVtQ29uZmlnL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/SystemGroup/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3lzdGVtR3JvdXAvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/SystemLogin/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3lzdGVtTG9naW4vSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApplication/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 

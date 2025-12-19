@@ -1,0 +1,205 @@
+{
+  "loading": "Loading...",
+  "error": "An error occurred",
+  "noData": "No data",
+  "header": {
+    "collapse_menu": "Collapse menu",
+    "language": "Language",
+    "fullscreen": "Fullscreen",
+    "toggle_settings_drawer": "Toggle settings drawer"
+  },
+  "time": {
+    "week": "Week",
+    "month": "Month",
+    "quarter": "Quarter",
+    "year": "Year"
+  },
+  "table": {
+    "actions": "Actions",
+    "display": "Display",
+    "records_per_page": "records per page",
+    "pageOf": "Page {{page}} of {{totalPages}} pages",
+    "showing_page": "Showing page {{currentPage}} of {{totalPages}} pages",
+    "clearSelection": "Clear selection",
+    "toggleSelectRow": "Select row",
+    "toggleSelectAll": "Select all",
+    "selectedCountOfRowCountRowsSelected": "{selectedCount} of {rowCount} rows selected",
+    "hideAll": "Hide all",
+    "showAll": "Show all",
+    "select": "Select",
+    "rowNumber": "No.",
+    "rowNumbers": "No.",
+    "showHideColumns": "Show/Hide Columns",
+    "toggleDensity": "Toggle Density",
+    "toggleFullScreen": "Full Screen Mode",
+    "no_data": "No data",
+    "noRecordsToDisplay": "No records to display",
+    "noResultsFound": "No results found"
+  },
+  "button": {
+    "quick_search": "Quick search",
+    "search": "Search",
+    "reset": "Reset",
+    "add": "Add New",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "confirm": "Confirm",
+    "back": "Back",
+    "export": "Export File",
+    "upload_file": "Upload File",
+    "download_template": "Download Template",
+    "print": "Print",
+    "select_file": "Select File",
+    "upload": "Upload",
+    "order_history": "Order History",
+    "upload_file_update": "Upload Update File",
+    "actual_import_list": "Actual Import List",
+    "inventory_update": "Inventory Update",
+    "qa_actual_import_list": "Preliminary Import List for QA",
+    "actual_export_list": "Actual Export List",
+    "viewPurchaseHistory": "View purchase history",
+    "viewProductionHistory": "View production history",
+    "printPalletLabel": "Print pallet label",
+    "print_label": "Print label"
+  },
+  "comparison_options": {
+    "equal": "Equal",
+    "start_with": "Start with",
+    "end_with": "End with",
+    "like": "Partial search",
+    "greater_or_equal": "≥ Greater or equal",
+    "greater": "Greater",
+    "less_or_equal": "≤ Less or equal",
+    "less": "< Less"
+  },
+  "form": {
+    "placeholder_search": "Enter value to search",
+    "placeholder_select_item": "Select an item"
+  },
+  "search_advance_modal": {
+    "title": "WHERE Condition",
+    "item": "Item",
+    "value": "Value",
+    "negation": "Negation",
+    "comparison": "Comparison",
+    "index": "#",
+    "add_new_row": "Add new row",
+    "delete_row": "Delete row"
+  },
+  "page": {
+    "software_title": "Production Management Software",
+    "master_mold": "Master Mold",
+    "master_department": "Master Department",
+    "master_machine": "Master Machine",
+    "master_work_center": "Master Work Center",
+    "master_product": "Master Product",
+    "master_customer_vendor": "Master Customer/Vendor"
+  },
+  "dialog": {
+    "title": {
+      "add": "Add New",
+      "edit": "Edit",
+      "upload_file": "Upload File"
+    }
+  },
+  "alert": {
+    "are_you_sure": "Are you sure?",
+    "cannot_undo": "This action cannot be undone!",
+    "confirm_delete": "Yes, delete it!",
+    "cancel_delete": "No, keep it"
+  },
+  "message": {
+    "login_success": "Login successfully",
+    "save_success": "Saved successfully",
+    "delete_success": "Deleted successfully",
+    "upload_file_success": "File uploaded successfully",
+    "upload_file_error": "File upload failed! Please check the error file.",
+    "badRequest": "Bad request. Please try again.",
+    "unauthorized": "You are not authorized. Please log in again.",
+    "forbidden": "You do not have permission to access this resource.",
+    "notFound": "The requested resource could not be found.",
+    "serverError": "There is an issue with the server. Please try again later.",
+    "networkError": "Network error. Please check your internet connection.",
+    "connectionError": "The server is not responding, please check your connection.",
+    "genericError": "Something went wrong.",
+    "uploadError": "An error occurred when uploading data. Please check the log file!",
+    "start_date_greater_than_end_date": "The start date cannot be later than the end date.",
+    "inventory_update_success": "Inventory update successfully"
+  },
+  "validation": {
+    "required": "This field is required"
+  },
+  "drawer_setting": {
+    "theme_customizer": "Theme Customizer",
+    "customize_preview": "Customize & Preview in Real Time",
+    "primary_color": "Primary Color",
+    "mode": "Mode",
+    "layouts": "Layouts",
+    "theming": "Theming",
+    "layout": "Layout",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "vertical_layout": "Vertical Layout",
+    "collapsed_layout": "Collapsed Layout"
+  },
+  "user_menu": {
+    "account_info": "Account Information",
+    "change_password": "Change Password",
+    "logout": "Logout"
+  },
+  "dashBoard": {
+    "total_output": "Total Output",
+    "completion_rate": "Completion Rate",
+    "error_rate": "Error Rate",
+    "downtime": "Downtime",
+    "revenue_over_time": "Revenue Over Time",
+    "revenue_by_customer": "Revenue by Customer",
+    "top5_revenue_products": "Top 5 Highest Revenue Products",
+    "revenue": "Revenue",
+    "column_chart": "Column",
+    "line_chart": "Line",
+    "filter_data": "Filter Data",
+    "product": "Product",
+    "time": "Time",
+    "zoom": "Zoom"
+  },
+  "auth": {
+    "login": "Login",
+    "welcome_back": "Welcome back!",
+    "login_to_continue": "Login to continue to the website.",
+    "username": "Username *",
+    "password": "Password *",
+    "username_placeholder": "Enter your username",
+    "password_placeholder": "***************",
+    "remember_account": "Remember account",
+    "forgot_password": "Forgot password?",
+    "login_button": "Login"
+  },
+  "saleOrder": {
+    "title": "Customer Order Management",
+    "poDateValidation": "Order date cannot be later than delivery date",
+    "fileName": "saleOrder.xlsx"
+  },
+  "error_page": {
+    "forbidden": {
+      "title": "Access Denied",
+      "subtitle": "You don't have permission to access this resource"
+    },
+    "not_found": {
+      "title": "Page Not Found",
+      "subtitle": "The page you are looking for does not exist"
+    },
+    "server_error": {
+      "title": "Internal Server Error",
+      "subtitle": "Something went wrong on our servers"
+    },
+    "default": {
+      "title": "Oops! Something went wrong",
+      "subtitle": "An unexpected error has occurred while processing your request. Please try again later or contact support if the issue persists"
+    }
+  }
+}

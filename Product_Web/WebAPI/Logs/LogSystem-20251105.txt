@@ -1,0 +1,1038 @@
+2025-11-05T09:13:35.2457510+07:00  [INF] User profile is available. Using '"/Users/haidang/.aspnet/DataProtection-Keys"' as key repository; keys will not be encrypted at rest. (a162847e)
+2025-11-05T09:13:35.4359870+07:00  [INF] Now listening on: "http://localhost:5001" (d826f4b8)
+2025-11-05T09:13:35.4360410+07:00  [INF] Now listening on: "http://localhost:5000" (d826f4b8)
+2025-11-05T09:13:35.4383850+07:00  [INF] Application started. Press Ctrl+C to shut down. (dcaefe54)
+2025-11-05T09:13:35.4386060+07:00  [INF] Hosting environment: "Development" (c3307c92)
+2025-11-05T09:13:35.4386340+07:00  [INF] Content root path: "/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/" (b5d60022)
+2025-11-05T09:13:36.1830720+07:00 0HNGS23MKIPVQ:00000002 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/index.html - - (ca22a1cb)
+2025-11-05T09:13:36.2732980+07:00 0HNGS23MKIPVQ:00000002 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/index.html - - - 200 - text/html;charset=utf-8 94.3753ms (791a596a)
+2025-11-05T09:13:36.3286920+07:00 0HNGS23MKIPVQ:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - (ca22a1cb)
+2025-11-05T09:13:36.5609240+07:00 0HNGS23MKIPVQ:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - - 200 - application/json;charset=utf-8 232.1580ms (791a596a)
+2025-11-05T09:14:08.4843070+07:00 0HNGS23MKIPVR:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/dashboard/search - - (ca22a1cb)
+2025-11-05T09:14:08.4927450+07:00 0HNGS23MKIPVR:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:14:08.4964410+07:00 0HNGS23MKIPVR:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/dashboard/search - - - 204 - - 12.4900ms (791a596a)
+2025-11-05T09:14:08.4987980+07:00 0HNGS23MKIPVR:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/dashboard/search application/json 15 (ca22a1cb)
+2025-11-05T09:14:08.4990940+07:00 0HNGS23MKIPVR:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:14:08.5240940+07:00 0HNGS23MKIPVR:00000003 [WRN] Failed to determine the https port for redirect. (ca76cc21)
+2025-11-05T09:14:08.8580490+07:00 0HNGS23MKIPVR:00000003 [INF] Executing endpoint '"WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)"' (500cc934)
+2025-11-05T09:14:08.8671640+07:00 0HNGS23MKIPVR:00000003 [INF] Route matched with "{action = \"GetDashboardData\", controller = \"Dashboard\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetDashboardData(Libs.Models.Dashboard.DashboardSearchDto)" on controller "WebAPI.Controllers.DashboardController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:14:10.7543480+07:00 0HNGS23MKIPVR:00000003 [INF] Executing action method "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T09:14:10.8635490+07:00 0HNGS23MKIPVR:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-11-05T09:14:10.9572440+07:00 0HNGS23MKIPVR:00000003 [INF] Executed DbCommand ("40"ms) [Parameters=["@__effectiveStartYear_0='?' (DbType = Int32), @__8__locals1_currentYear_1='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT DATEPART(year, [s].[DeliveryDate]) AS [Year], COALESCE(SUM([s].[Price]), 0.0) AS [Revenue]
+FROM [SaleOut] AS [s]
+WHERE (DATEPART(year, [s].[DeliveryDate]) >= @__effectiveStartYear_0) AND (DATEPART(year, [s].[DeliveryDate]) <= @__8__locals1_currentYear_1)
+GROUP BY DATEPART(year, [s].[DeliveryDate])" (0723d8ff)
+2025-11-05T09:14:11.0465910+07:00 0HNGS23MKIPVR:00000003 [INF] Executed DbCommand ("51"ms) [Parameters=["@__p_3='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT TOP(@__p_3) [s].[ProductCode], (
+    SELECT TOP(1) [s0].[ProductCode]
+    FROM [SaleOut] AS [s0]
+    WHERE (DATEPART(year, [s0].[DeliveryDate]) = COALESCE(NULL, DATEPART(year, GETDATE()))) AND ([s].[ProductCode] = [s0].[ProductCode])), COALESCE(SUM([s].[Price]), 0.0)
+FROM [SaleOut] AS [s]
+WHERE DATEPART(year, [s].[DeliveryDate]) = COALESCE(NULL, DATEPART(year, GETDATE()))
+GROUP BY [s].[ProductCode]
+HAVING COALESCE(SUM([s].[Price]), 0.0) > 0.0
+ORDER BY COALESCE(SUM([s].[Price]), 0.0) DESC" (0723d8ff)
+2025-11-05T09:14:11.0505580+07:00 0HNGS23MKIPVR:00000003 [WRN] The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results. (f43d926b)
+2025-11-05T09:14:11.0600850+07:00 0HNGS23MKIPVR:00000003 [INF] Executed DbCommand ("5"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT TOP(1) [w].[ID], [w].[AddDateTime], [w].[CartonPerPallet], [w].[Classification], [w].[CreateBy], [w].[CustomerProductCode], [w].[DepartmentCode], [w].[ExpiryDate], [w].[FactoryCode], [w].[IRFID], [w].[IsPrintedRFID], [w].[ModDateTime], [w].[Mold], [w].[ProductCode], [w].[ProductGroupCode], [w].[ProductName], [w].[ProductTypeCode], [w].[QuantityStockMax], [w].[QuantityStockMin], [w].[Specifications], [w].[StockOutType], [w].[Unit], [w].[UpdVesionNo], [w].[UpdateBy], [w].[UpdateDescription], [w].[WarehouseCode], [w].[WithdrawalCode], [w].[WorkCenter]
+FROM (
+    SELECT * FROM MasterItem WHERE [ProductCode] = 'UPXXX-K010002' 
+) AS [w]" (0723d8ff)
+2025-11-05T09:14:11.0935260+07:00 0HNGS23MKIPVR:00000003 [INF] Executed DbCommand ("11"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT TOP(1) [w].[ID], [w].[AddDateTime], [w].[CartonPerPallet], [w].[Classification], [w].[CreateBy], [w].[CustomerProductCode], [w].[DepartmentCode], [w].[ExpiryDate], [w].[FactoryCode], [w].[IRFID], [w].[IsPrintedRFID], [w].[ModDateTime], [w].[Mold], [w].[ProductCode], [w].[ProductGroupCode], [w].[ProductName], [w].[ProductTypeCode], [w].[QuantityStockMax], [w].[QuantityStockMin], [w].[Specifications], [w].[StockOutType], [w].[Unit], [w].[UpdVesionNo], [w].[UpdateBy], [w].[UpdateDescription], [w].[WarehouseCode], [w].[WithdrawalCode], [w].[WorkCenter]
+FROM (
+    SELECT * FROM MasterItem WHERE [ProductCode] = 'UPXXX-K010002' 
+) AS [w]" (0723d8ff)
+2025-11-05T09:14:11.1242580+07:00 0HNGS23MKIPVR:00000003 [INF] Executed DbCommand ("27"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT TOP(1) [w].[ID], [w].[AddDateTime], [w].[CartonPerPallet], [w].[Classification], [w].[CreateBy], [w].[CustomerProductCode], [w].[DepartmentCode], [w].[ExpiryDate], [w].[FactoryCode], [w].[IRFID], [w].[IsPrintedRFID], [w].[ModDateTime], [w].[Mold], [w].[ProductCode], [w].[ProductGroupCode], [w].[ProductName], [w].[ProductTypeCode], [w].[QuantityStockMax], [w].[QuantityStockMin], [w].[Specifications], [w].[StockOutType], [w].[Unit], [w].[UpdVesionNo], [w].[UpdateBy], [w].[UpdateDescription], [w].[WarehouseCode], [w].[WithdrawalCode], [w].[WorkCenter]
+FROM (
+    SELECT * FROM MasterItem WHERE [ProductCode] = 'UPXXX-K010002' 
+) AS [w]" (0723d8ff)
+2025-11-05T09:14:11.1538070+07:00 0HNGS23MKIPVR:00000003 [INF] Executed DbCommand ("4"ms) [Parameters=["@__year_0='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[CustomerCode], CASE
+    WHEN [m].[ID] IS NOT NULL THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END, [m].[ItemName], [s].[Price], [s].[DeliveryDate]
+FROM [SaleOut] AS [s]
+LEFT JOIN [MasterCustomerVendor] AS [m] ON [s].[CustomerCode] = [m].[ItemCode]
+WHERE DATEPART(year, [s].[DeliveryDate]) = @__year_0" (0723d8ff)
+2025-11-05T09:14:11.2086480+07:00 0HNGS23MKIPVR:00000003 [INF] Executed DbCommand ("48"ms) [Parameters=["@__8__locals1_year_0='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [p].[ID], [p].[AddDateTime], [p].[BatchNoTotal], [p].[BranchCode], [p].[CartonPerPallet], [p].[Classification], [p].[CreateBy], [p].[DepartmentCode], [p].[ErrorDescription], [p].[ErrorList], [p].[FactoryCode], [p].[ListBatchNo], [p].[ListPalletNo], [p].[LocationCode], [p].[LotNo], [p].[MachineCode], [p].[ModDateTime], [p].[NumOfPlan], [p].[NumberInput], [p].[NumberProcess], [p].[PalletNo], [p].[Price], [p].[ProcessCode], [p].[ProductCode], [p].[Quantity], [p].[QuantityNG], [p].[QuantityPallet], [p].[QuantityPrinted], [p].[QuantityUnprinted], [p].[Remaining], [p].[ScanDate], [p].[So], [p].[Status], [p].[UnitPrice], [p].[UpdVesionNo], [p].[UpdateBy], [p].[UpdateDescription], [p].[WarehouseCode], [p].[WoDate], [p].[WoNo]
+FROM [ProduceIn] AS [p]
+WHERE DATEPART(year, [p].[WoDate]) = @__8__locals1_year_0" (0723d8ff)
+2025-11-05T09:14:11.2335180+07:00 0HNGS23MKIPVR:00000003 [INF] Executed action method "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 476.8578ms. (50a9e262)
+2025-11-05T09:14:11.2382000+07:00 0HNGS23MKIPVR:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T09:14:11.2942690+07:00 0HNGS23MKIPVR:00000003 [INF] Executed action "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)" in 2424.4469ms (afa2e885)
+2025-11-05T09:14:11.2948540+07:00 0HNGS23MKIPVR:00000003 [INF] Executed endpoint '"WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)"' (99874f2b)
+2025-11-05T09:14:11.3041000+07:00 0HNGS23MKIPVR:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/dashboard/search application/json 15 - 200 - application/json;+charset=utf-8 2805.4758ms (791a596a)
+2025-11-05T09:24:35.6389240+07:00 0HNGS23MKIPVS:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/dashboard/search - - (ca22a1cb)
+2025-11-05T09:24:35.6416250+07:00 0HNGS23MKIPVS:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:24:35.6428450+07:00 0HNGS23MKIPVS:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/dashboard/search - - - 204 - - 4.6399ms (791a596a)
+2025-11-05T09:24:35.6846320+07:00 0HNGS23MKIPVS:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/dashboard/search application/json 15 (ca22a1cb)
+2025-11-05T09:24:35.6848040+07:00 0HNGS23MKIPVS:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:24:35.7971180+07:00 0HNGS23MKIPVS:00000003 [INF] Executing endpoint '"WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)"' (500cc934)
+2025-11-05T09:24:35.7975270+07:00 0HNGS23MKIPVS:00000003 [INF] Route matched with "{action = \"GetDashboardData\", controller = \"Dashboard\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetDashboardData(Libs.Models.Dashboard.DashboardSearchDto)" on controller "WebAPI.Controllers.DashboardController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:24:36.4968440+07:00 0HNGS23MKIPVS:00000003 [INF] Executing action method "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T09:24:36.4981340+07:00 0HNGS23MKIPVS:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-11-05T09:24:36.5032600+07:00 0HNGS23MKIPVS:00000003 [INF] Executed DbCommand ("4"ms) [Parameters=["@__effectiveStartYear_0='?' (DbType = Int32), @__8__locals1_currentYear_1='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT DATEPART(year, [s].[DeliveryDate]) AS [Year], COALESCE(SUM([s].[Price]), 0.0) AS [Revenue]
+FROM [SaleOut] AS [s]
+WHERE (DATEPART(year, [s].[DeliveryDate]) >= @__effectiveStartYear_0) AND (DATEPART(year, [s].[DeliveryDate]) <= @__8__locals1_currentYear_1)
+GROUP BY DATEPART(year, [s].[DeliveryDate])" (0723d8ff)
+2025-11-05T09:24:36.5330740+07:00 0HNGS23MKIPVS:00000003 [INF] Executed DbCommand ("29"ms) [Parameters=["@__p_3='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT TOP(@__p_3) [s].[ProductCode], (
+    SELECT TOP(1) [s0].[ProductCode]
+    FROM [SaleOut] AS [s0]
+    WHERE (DATEPART(year, [s0].[DeliveryDate]) = COALESCE(NULL, DATEPART(year, GETDATE()))) AND ([s].[ProductCode] = [s0].[ProductCode])), COALESCE(SUM([s].[Price]), 0.0)
+FROM [SaleOut] AS [s]
+WHERE DATEPART(year, [s].[DeliveryDate]) = COALESCE(NULL, DATEPART(year, GETDATE()))
+GROUP BY [s].[ProductCode]
+HAVING COALESCE(SUM([s].[Price]), 0.0) > 0.0
+ORDER BY COALESCE(SUM([s].[Price]), 0.0) DESC" (0723d8ff)
+2025-11-05T09:24:36.6049650+07:00 0HNGS23MKIPVS:00000003 [INF] Executed DbCommand ("72"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT TOP(1) [w].[ID], [w].[AddDateTime], [w].[CartonPerPallet], [w].[Classification], [w].[CreateBy], [w].[CustomerProductCode], [w].[DepartmentCode], [w].[ExpiryDate], [w].[FactoryCode], [w].[IRFID], [w].[IsPrintedRFID], [w].[ModDateTime], [w].[Mold], [w].[ProductCode], [w].[ProductGroupCode], [w].[ProductName], [w].[ProductTypeCode], [w].[QuantityStockMax], [w].[QuantityStockMin], [w].[Specifications], [w].[StockOutType], [w].[Unit], [w].[UpdVesionNo], [w].[UpdateBy], [w].[UpdateDescription], [w].[WarehouseCode], [w].[WithdrawalCode], [w].[WorkCenter]
+FROM (
+    SELECT * FROM MasterItem WHERE [ProductCode] = 'UPXXX-K010002' 
+) AS [w]" (0723d8ff)
+2025-11-05T09:24:36.6251920+07:00 0HNGS23MKIPVS:00000003 [INF] Executed DbCommand ("9"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT TOP(1) [w].[ID], [w].[AddDateTime], [w].[CartonPerPallet], [w].[Classification], [w].[CreateBy], [w].[CustomerProductCode], [w].[DepartmentCode], [w].[ExpiryDate], [w].[FactoryCode], [w].[IRFID], [w].[IsPrintedRFID], [w].[ModDateTime], [w].[Mold], [w].[ProductCode], [w].[ProductGroupCode], [w].[ProductName], [w].[ProductTypeCode], [w].[QuantityStockMax], [w].[QuantityStockMin], [w].[Specifications], [w].[StockOutType], [w].[Unit], [w].[UpdVesionNo], [w].[UpdateBy], [w].[UpdateDescription], [w].[WarehouseCode], [w].[WithdrawalCode], [w].[WorkCenter]
+FROM (
+    SELECT * FROM MasterItem WHERE [ProductCode] = 'UPXXX-K010002' 
+) AS [w]" (0723d8ff)
+2025-11-05T09:24:36.7609650+07:00 0HNGS23MKIPVS:00000003 [INF] Executed DbCommand ("135"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT TOP(1) [w].[ID], [w].[AddDateTime], [w].[CartonPerPallet], [w].[Classification], [w].[CreateBy], [w].[CustomerProductCode], [w].[DepartmentCode], [w].[ExpiryDate], [w].[FactoryCode], [w].[IRFID], [w].[IsPrintedRFID], [w].[ModDateTime], [w].[Mold], [w].[ProductCode], [w].[ProductGroupCode], [w].[ProductName], [w].[ProductTypeCode], [w].[QuantityStockMax], [w].[QuantityStockMin], [w].[Specifications], [w].[StockOutType], [w].[Unit], [w].[UpdVesionNo], [w].[UpdateBy], [w].[UpdateDescription], [w].[WarehouseCode], [w].[WithdrawalCode], [w].[WorkCenter]
+FROM (
+    SELECT * FROM MasterItem WHERE [ProductCode] = 'UPXXX-K010002' 
+) AS [w]" (0723d8ff)
+2025-11-05T09:24:36.9044680+07:00 0HNGS23MKIPVS:00000003 [INF] Executed DbCommand ("141"ms) [Parameters=["@__year_0='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[CustomerCode], CASE
+    WHEN [m].[ID] IS NOT NULL THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END, [m].[ItemName], [s].[Price], [s].[DeliveryDate]
+FROM [SaleOut] AS [s]
+LEFT JOIN [MasterCustomerVendor] AS [m] ON [s].[CustomerCode] = [m].[ItemCode]
+WHERE DATEPART(year, [s].[DeliveryDate]) = @__year_0" (0723d8ff)
+2025-11-05T09:24:36.9711490+07:00 0HNGS23MKIPVS:00000003 [INF] Executed DbCommand ("3"ms) [Parameters=["@__8__locals1_year_0='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [p].[ID], [p].[AddDateTime], [p].[BatchNoTotal], [p].[BranchCode], [p].[CartonPerPallet], [p].[Classification], [p].[CreateBy], [p].[DepartmentCode], [p].[ErrorDescription], [p].[ErrorList], [p].[FactoryCode], [p].[ListBatchNo], [p].[ListPalletNo], [p].[LocationCode], [p].[LotNo], [p].[MachineCode], [p].[ModDateTime], [p].[NumOfPlan], [p].[NumberInput], [p].[NumberProcess], [p].[PalletNo], [p].[Price], [p].[ProcessCode], [p].[ProductCode], [p].[Quantity], [p].[QuantityNG], [p].[QuantityPallet], [p].[QuantityPrinted], [p].[QuantityUnprinted], [p].[Remaining], [p].[ScanDate], [p].[So], [p].[Status], [p].[UnitPrice], [p].[UpdVesionNo], [p].[UpdateBy], [p].[UpdateDescription], [p].[WarehouseCode], [p].[WoDate], [p].[WoNo]
+FROM [ProduceIn] AS [p]
+WHERE DATEPART(year, [p].[WoDate]) = @__8__locals1_year_0" (0723d8ff)
+2025-11-05T09:24:36.9721760+07:00 0HNGS23MKIPVS:00000003 [INF] Executed action method "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 475.2773ms. (50a9e262)
+2025-11-05T09:24:36.9724940+07:00 0HNGS23MKIPVS:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T09:24:36.9737260+07:00 0HNGS23MKIPVS:00000003 [INF] Executed action "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)" in 1176.1678ms (afa2e885)
+2025-11-05T09:24:36.9737560+07:00 0HNGS23MKIPVS:00000003 [INF] Executed endpoint '"WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)"' (99874f2b)
+2025-11-05T09:24:36.9744650+07:00 0HNGS23MKIPVS:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/dashboard/search application/json 15 - 200 - application/json;+charset=utf-8 1289.9975ms (791a596a)
+2025-11-05T09:39:58.4567910+07:00 0HNGS23MKIPVT:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/dashboard/search - - (ca22a1cb)
+2025-11-05T09:39:58.4577320+07:00 0HNGS23MKIPVT:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:39:58.4583820+07:00 0HNGS23MKIPVT:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/dashboard/search - - - 204 - - 1.6257ms (791a596a)
+2025-11-05T09:39:58.5194050+07:00 0HNGS23MKIPVT:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/dashboard/search application/json 15 (ca22a1cb)
+2025-11-05T09:39:58.5194930+07:00 0HNGS23MKIPVT:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:39:58.6206160+07:00 0HNGS23MKIPVT:00000003 [INF] Executing endpoint '"WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)"' (500cc934)
+2025-11-05T09:39:58.6208690+07:00 0HNGS23MKIPVT:00000003 [INF] Route matched with "{action = \"GetDashboardData\", controller = \"Dashboard\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetDashboardData(Libs.Models.Dashboard.DashboardSearchDto)" on controller "WebAPI.Controllers.DashboardController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:39:58.8988140+07:00 0HNGS23MKIPVT:00000003 [INF] Executing action method "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T09:39:58.9093080+07:00 0HNGS23MKIPVT:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-11-05T09:39:58.9698740+07:00 0HNGS23MKIPVT:00000003 [INF] Executed DbCommand ("31"ms) [Parameters=["@__effectiveStartYear_0='?' (DbType = Int32), @__8__locals1_currentYear_1='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT DATEPART(year, [s].[DeliveryDate]) AS [Year], COALESCE(SUM([s].[Price]), 0.0) AS [Revenue]
+FROM [SaleOut] AS [s]
+WHERE (DATEPART(year, [s].[DeliveryDate]) >= @__effectiveStartYear_0) AND (DATEPART(year, [s].[DeliveryDate]) <= @__8__locals1_currentYear_1)
+GROUP BY DATEPART(year, [s].[DeliveryDate])" (0723d8ff)
+2025-11-05T09:39:59.0680500+07:00 0HNGS23MKIPVT:00000003 [INF] Executed DbCommand ("24"ms) [Parameters=["@__p_3='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT TOP(@__p_3) [s].[ProductCode], (
+    SELECT TOP(1) [s0].[ProductCode]
+    FROM [SaleOut] AS [s0]
+    WHERE (DATEPART(year, [s0].[DeliveryDate]) = COALESCE(NULL, DATEPART(year, GETDATE()))) AND ([s].[ProductCode] = [s0].[ProductCode])), COALESCE(SUM([s].[Price]), 0.0)
+FROM [SaleOut] AS [s]
+WHERE DATEPART(year, [s].[DeliveryDate]) = COALESCE(NULL, DATEPART(year, GETDATE()))
+GROUP BY [s].[ProductCode]
+HAVING COALESCE(SUM([s].[Price]), 0.0) > 0.0
+ORDER BY COALESCE(SUM([s].[Price]), 0.0) DESC" (0723d8ff)
+2025-11-05T09:39:59.0727080+07:00 0HNGS23MKIPVT:00000003 [INF] Executed DbCommand ("4"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT TOP(1) [w].[ID], [w].[AddDateTime], [w].[CartonPerPallet], [w].[Classification], [w].[CreateBy], [w].[CustomerProductCode], [w].[DepartmentCode], [w].[ExpiryDate], [w].[FactoryCode], [w].[IRFID], [w].[IsPrintedRFID], [w].[ModDateTime], [w].[Mold], [w].[ProductCode], [w].[ProductGroupCode], [w].[ProductName], [w].[ProductTypeCode], [w].[QuantityStockMax], [w].[QuantityStockMin], [w].[Specifications], [w].[StockOutType], [w].[Unit], [w].[UpdVesionNo], [w].[UpdateBy], [w].[UpdateDescription], [w].[WarehouseCode], [w].[WithdrawalCode], [w].[WorkCenter]
+FROM (
+    SELECT * FROM MasterItem WHERE [ProductCode] = 'UPXXX-K010002' 
+) AS [w]" (0723d8ff)
+2025-11-05T09:39:59.1088950+07:00 0HNGS23MKIPVT:00000003 [INF] Executed DbCommand ("35"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT TOP(1) [w].[ID], [w].[AddDateTime], [w].[CartonPerPallet], [w].[Classification], [w].[CreateBy], [w].[CustomerProductCode], [w].[DepartmentCode], [w].[ExpiryDate], [w].[FactoryCode], [w].[IRFID], [w].[IsPrintedRFID], [w].[ModDateTime], [w].[Mold], [w].[ProductCode], [w].[ProductGroupCode], [w].[ProductName], [w].[ProductTypeCode], [w].[QuantityStockMax], [w].[QuantityStockMin], [w].[Specifications], [w].[StockOutType], [w].[Unit], [w].[UpdVesionNo], [w].[UpdateBy], [w].[UpdateDescription], [w].[WarehouseCode], [w].[WithdrawalCode], [w].[WorkCenter]
+FROM (
+    SELECT * FROM MasterItem WHERE [ProductCode] = 'UPXXX-K010002' 
+) AS [w]" (0723d8ff)
+2025-11-05T09:39:59.1172270+07:00 0HNGS23MKIPVT:00000003 [INF] Executed DbCommand ("7"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT TOP(1) [w].[ID], [w].[AddDateTime], [w].[CartonPerPallet], [w].[Classification], [w].[CreateBy], [w].[CustomerProductCode], [w].[DepartmentCode], [w].[ExpiryDate], [w].[FactoryCode], [w].[IRFID], [w].[IsPrintedRFID], [w].[ModDateTime], [w].[Mold], [w].[ProductCode], [w].[ProductGroupCode], [w].[ProductName], [w].[ProductTypeCode], [w].[QuantityStockMax], [w].[QuantityStockMin], [w].[Specifications], [w].[StockOutType], [w].[Unit], [w].[UpdVesionNo], [w].[UpdateBy], [w].[UpdateDescription], [w].[WarehouseCode], [w].[WithdrawalCode], [w].[WorkCenter]
+FROM (
+    SELECT * FROM MasterItem WHERE [ProductCode] = 'UPXXX-K010002' 
+) AS [w]" (0723d8ff)
+2025-11-05T09:39:59.1223990+07:00 0HNGS23MKIPVT:00000003 [INF] Executed DbCommand ("3"ms) [Parameters=["@__year_0='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[CustomerCode], CASE
+    WHEN [m].[ID] IS NOT NULL THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END, [m].[ItemName], [s].[Price], [s].[DeliveryDate]
+FROM [SaleOut] AS [s]
+LEFT JOIN [MasterCustomerVendor] AS [m] ON [s].[CustomerCode] = [m].[ItemCode]
+WHERE DATEPART(year, [s].[DeliveryDate]) = @__year_0" (0723d8ff)
+2025-11-05T09:39:59.3327150+07:00 0HNGS23MKIPVT:00000003 [INF] Executed DbCommand ("175"ms) [Parameters=["@__8__locals1_year_0='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [p].[ID], [p].[AddDateTime], [p].[BatchNoTotal], [p].[BranchCode], [p].[CartonPerPallet], [p].[Classification], [p].[CreateBy], [p].[DepartmentCode], [p].[ErrorDescription], [p].[ErrorList], [p].[FactoryCode], [p].[ListBatchNo], [p].[ListPalletNo], [p].[LocationCode], [p].[LotNo], [p].[MachineCode], [p].[ModDateTime], [p].[NumOfPlan], [p].[NumberInput], [p].[NumberProcess], [p].[PalletNo], [p].[Price], [p].[ProcessCode], [p].[ProductCode], [p].[Quantity], [p].[QuantityNG], [p].[QuantityPallet], [p].[QuantityPrinted], [p].[QuantityUnprinted], [p].[Remaining], [p].[ScanDate], [p].[So], [p].[Status], [p].[UnitPrice], [p].[UpdVesionNo], [p].[UpdateBy], [p].[UpdateDescription], [p].[WarehouseCode], [p].[WoDate], [p].[WoNo]
+FROM [ProduceIn] AS [p]
+WHERE DATEPART(year, [p].[WoDate]) = @__8__locals1_year_0" (0723d8ff)
+2025-11-05T09:39:59.3352890+07:00 0HNGS23MKIPVT:00000003 [INF] Executed action method "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 436.3841ms. (50a9e262)
+2025-11-05T09:39:59.3357460+07:00 0HNGS23MKIPVT:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T09:39:59.3373130+07:00 0HNGS23MKIPVT:00000003 [INF] Executed action "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)" in 716.3832ms (afa2e885)
+2025-11-05T09:39:59.3373990+07:00 0HNGS23MKIPVT:00000003 [INF] Executed endpoint '"WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)"' (99874f2b)
+2025-11-05T09:39:59.3376220+07:00 0HNGS23MKIPVT:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/dashboard/search application/json 15 - 200 - application/json;+charset=utf-8 818.2893ms (791a596a)
+2025-11-05T09:47:41.6802620+07:00 0HNGS23MKIPVU:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/dashboard/search - - (ca22a1cb)
+2025-11-05T09:47:41.6807710+07:00 0HNGS23MKIPVU:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:47:41.6809770+07:00 0HNGS23MKIPVU:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/dashboard/search - - - 204 - - 0.9226ms (791a596a)
+2025-11-05T09:47:41.7068190+07:00 0HNGS23MKIPVU:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/dashboard/search application/json 15 (ca22a1cb)
+2025-11-05T09:47:41.7068760+07:00 0HNGS23MKIPVU:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:47:41.7888190+07:00 0HNGS23MKIPVU:00000003 [INF] Executing endpoint '"WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)"' (500cc934)
+2025-11-05T09:47:41.7890770+07:00 0HNGS23MKIPVU:00000003 [INF] Route matched with "{action = \"GetDashboardData\", controller = \"Dashboard\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetDashboardData(Libs.Models.Dashboard.DashboardSearchDto)" on controller "WebAPI.Controllers.DashboardController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:47:44.6826110+07:00 0HNGS23MKIPVV:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-11-05T09:47:44.6830380+07:00 0HNGS23MKIPVV:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:47:44.7870970+07:00 0HNGS23MKIPVV:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - - 204 - - 77.1613ms (791a596a)
+2025-11-05T09:47:44.8379600+07:00 0HNGS23MKIQ00:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - (ca22a1cb)
+2025-11-05T09:47:44.8381630+07:00 0HNGS23MKIPVV:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-11-05T09:47:44.8381710+07:00 0HNGS23MKIQ00:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:47:44.8382710+07:00 0HNGS23MKIPVV:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:47:44.8404650+07:00 0HNGS23MKIQ00:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - - 204 - - 52.8002ms (791a596a)
+2025-11-05T09:47:44.8659080+07:00 0HNGS23MKIQ00:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - (ca22a1cb)
+2025-11-05T09:47:44.8664910+07:00 0HNGS23MKIPVV:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T09:47:44.8672660+07:00 0HNGS23MKIQ00:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:47:44.8680350+07:00 0HNGS23MKIQ00:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-11-05T09:47:44.8773270+07:00 0HNGS23MKIQ00:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:47:44.8775870+07:00 0HNGS23MKIPVV:00000003 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:47:45.4917610+07:00 0HNGS23MKIPVV:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T09:47:45.9159930+07:00 0HNGS23MKIPVV:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 424.1605ms. (50a9e262)
+2025-11-05T09:47:45.9162410+07:00 0HNGS23MKIPVV:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T09:47:45.9254410+07:00 0HNGS23MKIPVV:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 1047.7615ms (afa2e885)
+2025-11-05T09:47:45.9255020+07:00 0HNGS23MKIPVV:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T09:47:45.9256250+07:00 0HNGS23MKIPVV:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 1087.4760ms (791a596a)
+2025-11-05T09:48:15.0053510+07:00 0HNGS23MKIPVU:00000003 [INF] Executed action "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)" in 33215.5772ms (afa2e885)
+2025-11-05T09:48:15.0060940+07:00 0HNGS23MKIPVU:00000003 [INF] Executed endpoint '"WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)"' (99874f2b)
+2025-11-05T09:48:15.0312670+07:00 0HNGS23MKIPVU:00000003 [ERR] 11/05/2025 02:48:15 - Unhandled exception occurred. Path: "/api/dashboard/search", Method: "POST", ClientIP: "::1", Exception: "HdsException", Message: "errors.unauthorized: Không có quyền", Inner Message: null (487d7619)
+WebAPI.Exceptions.HdsException: errors.unauthorized: Không có quyền
+   at WebAPI.Services.BaseServices..ctor(IHttpContextAccessor accesor, IConfiguration config) in /Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/Services/BaseServices.cs:line 30
+   at WebAPI.Services.CommonServices..ctor(IHttpContextAccessor accesor, ApplicationDbContext dbContext, IConfiguration config) in /Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/Services/CommonServices.cs:line 35
+   at ResolveService(ILEmitResolverBuilderRuntimeContext , ServiceProviderEngineScope )
+   at ResolveService(ILEmitResolverBuilderRuntimeContext , ServiceProviderEngineScope )
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider.GetService(Type serviceType, ServiceProviderEngineScope serviceProviderEngineScope)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.ServiceProviderEngineScope.GetService(Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ActivatorUtilities.GetService(IServiceProvider sp, Type type, Type requiredBy, Boolean isDefaultParameterRequired)
+   at lambda_method142(Closure , IServiceProvider , Object[] )
+   at Microsoft.AspNetCore.Mvc.Controllers.ControllerActivatorProvider.<>c__DisplayClass7_0.<CreateActivator>b__0(ControllerContext controllerContext)
+   at Microsoft.AspNetCore.Mvc.Controllers.ControllerFactoryProvider.<>c__DisplayClass6_0.<CreateControllerFactory>g__CreateController|0(ControllerContext controllerContext)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|6_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.Policy.AuthorizationMiddlewareResultHandler.HandleAsync(RequestDelegate next, HttpContext context, AuthorizationPolicy policy, PolicyAuthorizationResult authorizeResult)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at WebAPI.Middlewares.GlobalExceptionMiddleware.InvokeAsync(HttpContext context, RequestDelegate next) in /Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/Middlewares/GlobalExceptionMiddleware.cs:line 25
+2025-11-05T09:48:15.0342260+07:00 0HNGS23MKIPVU:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/dashboard/search application/json 15 - 401 - application/json 33326.8736ms (791a596a)
+2025-11-05T09:48:16.4509280+07:00 0HNGS23MKIQ00:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 31572.9812ms (afa2e885)
+2025-11-05T09:48:16.4512290+07:00 0HNGS23MKIQ00:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-11-05T09:48:16.5030910+07:00 0HNGS23MKIQ00:00000003 [ERR] 11/05/2025 02:48:16 - Unhandled exception occurred. Path: "/api/systemControl/getControl", Method: "GET", ClientIP: "::1", Exception: "HdsException", Message: "errors.unauthorized: Không có quyền", Inner Message: null (487d7619)
+WebAPI.Exceptions.HdsException: errors.unauthorized: Không có quyền
+   at WebAPI.Services.BaseServices..ctor(IHttpContextAccessor accesor, IConfiguration config) in /Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/Services/BaseServices.cs:line 30
+   at WebAPI.Services.CommonServices..ctor(IHttpContextAccessor accesor, ApplicationDbContext dbContext, IConfiguration config) in /Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/Services/CommonServices.cs:line 35
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Span`1& arguments, Signature sig, Boolean constructor, Boolean wrapExceptions)
+   at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSiteMain(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSiteMain(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.Resolve(ServiceCallSite callSite, ServiceProviderEngineScope scope)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.DynamicServiceProviderEngine.<>c__DisplayClass2_0.<RealizeService>b__0(ServiceProviderEngineScope scope)
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider.GetService(Type serviceType, ServiceProviderEngineScope serviceProviderEngineScope)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.ServiceProviderEngineScope.GetService(Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ActivatorUtilities.GetService(IServiceProvider sp, Type type, Type requiredBy, Boolean isDefaultParameterRequired)
+   at lambda_method653(Closure , IServiceProvider , Object[] )
+   at Microsoft.AspNetCore.Mvc.Controllers.ControllerActivatorProvider.<>c__DisplayClass7_0.<CreateActivator>b__0(ControllerContext controllerContext)
+   at Microsoft.AspNetCore.Mvc.Controllers.ControllerFactoryProvider.<>c__DisplayClass6_0.<CreateControllerFactory>g__CreateController|0(ControllerContext controllerContext)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|6_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at WebAPI.Middlewares.GlobalExceptionMiddleware.InvokeAsync(HttpContext context, RequestDelegate next) in /Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/Middlewares/GlobalExceptionMiddleware.cs:line 25
+2025-11-05T09:48:16.5038480+07:00 0HNGS23MKIQ00:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - - 401 - application/json 31637.5502ms (791a596a)
+2025-11-05T09:48:30.1744740+07:00 0HNGS23MKIQ01:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/systemLogin/signin - - (ca22a1cb)
+2025-11-05T09:48:30.1748620+07:00 0HNGS23MKIQ01:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:48:30.1751240+07:00 0HNGS23MKIQ01:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/systemLogin/signin - - - 204 - - 0.6880ms (791a596a)
+2025-11-05T09:48:30.1765190+07:00 0HNGS23MKIQ01:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/systemLogin/signin application/json 35 (ca22a1cb)
+2025-11-05T09:48:30.1766220+07:00 0HNGS23MKIQ01:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:48:30.2002150+07:00 0HNGS23MKIQ01:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemLoginController.Login (WebAPI)"' (500cc934)
+2025-11-05T09:48:30.2061480+07:00 0HNGS23MKIQ01:00000003 [INF] Route matched with "{action = \"Login\", controller = \"SystemLogin\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Object]]] Login(Libs.Models.Login.LoginModel)" on controller "WebAPI.Controllers.SystemLoginController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:48:30.3033510+07:00 0HNGS23MKIQ01:00000003 [INF] Executing action method "WebAPI.Controllers.SystemLoginController.Login (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T09:48:30.5828310+07:00 0HNGS23MKIQ01:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-11-05T09:48:30.6320130+07:00 0HNGS23MKIQ01:00000003 [INF] Executed DbCommand ("47"ms) [Parameters=["@__user_UserGroupCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [u].[ScreenCode], [u].[ActionCode]
+FROM [UserGroupPermission] AS [u]
+WHERE [u].[GroupCode] = @__user_UserGroupCode_0" (0723d8ff)
+2025-11-05T09:48:30.6401040+07:00 0HNGS23MKIQ01:00000003 [INF] Executed action method "WebAPI.Controllers.SystemLoginController.Login (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 336.7049ms. (50a9e262)
+2025-11-05T09:48:30.6402490+07:00 0HNGS23MKIQ01:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T09:48:30.6430520+07:00 0HNGS23MKIQ01:00000003 [INF] Executed action "WebAPI.Controllers.SystemLoginController.Login (WebAPI)" in 436.8002ms (afa2e885)
+2025-11-05T09:48:30.6430710+07:00 0HNGS23MKIQ01:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemLoginController.Login (WebAPI)"' (99874f2b)
+2025-11-05T09:48:30.6435040+07:00 0HNGS23MKIQ01:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/systemLogin/signin application/json 35 - 200 - application/json;+charset=utf-8 467.0160ms (791a596a)
+2025-11-05T09:48:30.7068970+07:00 0HNGS23MKIQ01:00000004 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/dashboard/search - - (ca22a1cb)
+2025-11-05T09:48:30.7069570+07:00 0HNGS23MKIQ01:00000004 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:48:30.7070140+07:00 0HNGS23MKIQ01:00000004 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/dashboard/search - - - 204 - - 0.1372ms (791a596a)
+2025-11-05T09:48:30.7074960+07:00 0HNGS23MKIQ01:00000005 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/dashboard/search application/json 15 (ca22a1cb)
+2025-11-05T09:48:30.7075180+07:00 0HNGS23MKIQ01:00000005 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:48:30.7679210+07:00 0HNGS23MKIQ01:00000005 [INF] Executing endpoint '"WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)"' (500cc934)
+2025-11-05T09:48:30.7680040+07:00 0HNGS23MKIQ01:00000005 [INF] Route matched with "{action = \"GetDashboardData\", controller = \"Dashboard\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetDashboardData(Libs.Models.Dashboard.DashboardSearchDto)" on controller "WebAPI.Controllers.DashboardController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:48:30.9736250+07:00 0HNGS23MKIQ01:00000005 [INF] Executing action method "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T09:48:30.9739890+07:00 0HNGS23MKIQ01:00000005 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-11-05T09:48:31.0836350+07:00 0HNGS23MKIQ01:00000005 [INF] Executed DbCommand ("109"ms) [Parameters=["@__effectiveStartYear_0='?' (DbType = Int32), @__8__locals1_currentYear_1='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT DATEPART(year, [s].[DeliveryDate]) AS [Year], COALESCE(SUM([s].[Price]), 0.0) AS [Revenue]
+FROM [SaleOut] AS [s]
+WHERE (DATEPART(year, [s].[DeliveryDate]) >= @__effectiveStartYear_0) AND (DATEPART(year, [s].[DeliveryDate]) <= @__8__locals1_currentYear_1)
+GROUP BY DATEPART(year, [s].[DeliveryDate])" (0723d8ff)
+2025-11-05T09:48:31.2562880+07:00 0HNGS23MKIQ01:00000005 [INF] Executed DbCommand ("54"ms) [Parameters=["@__p_3='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT TOP(@__p_3) [s].[ProductCode], (
+    SELECT TOP(1) [s0].[ProductCode]
+    FROM [SaleOut] AS [s0]
+    WHERE (DATEPART(year, [s0].[DeliveryDate]) = COALESCE(NULL, DATEPART(year, GETDATE()))) AND ([s].[ProductCode] = [s0].[ProductCode])), COALESCE(SUM([s].[Price]), 0.0)
+FROM [SaleOut] AS [s]
+WHERE DATEPART(year, [s].[DeliveryDate]) = COALESCE(NULL, DATEPART(year, GETDATE()))
+GROUP BY [s].[ProductCode]
+HAVING COALESCE(SUM([s].[Price]), 0.0) > 0.0
+ORDER BY COALESCE(SUM([s].[Price]), 0.0) DESC" (0723d8ff)
+2025-11-05T09:48:31.3170440+07:00 0HNGS23MKIQ01:00000005 [INF] Executed DbCommand ("60"ms) [Parameters=["@__year_0='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[CustomerCode], CASE
+    WHEN [m].[ID] IS NOT NULL THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END, [m].[ItemName], [s].[Price], [s].[DeliveryDate]
+FROM [SaleOut] AS [s]
+LEFT JOIN [MasterCustomerVendor] AS [m] ON [s].[CustomerCode] = [m].[ItemCode]
+WHERE DATEPART(year, [s].[DeliveryDate]) = @__year_0" (0723d8ff)
+2025-11-05T09:48:31.4003720+07:00 0HNGS23MKIQ01:00000005 [INF] Executed DbCommand ("83"ms) [Parameters=["@__8__locals1_year_0='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [p].[ID], [p].[AddDateTime], [p].[BatchNoTotal], [p].[BranchCode], [p].[CartonPerPallet], [p].[Classification], [p].[CreateBy], [p].[DepartmentCode], [p].[ErrorDescription], [p].[ErrorList], [p].[FactoryCode], [p].[ListBatchNo], [p].[ListPalletNo], [p].[LocationCode], [p].[LotNo], [p].[MachineCode], [p].[ModDateTime], [p].[NumOfPlan], [p].[NumberInput], [p].[NumberProcess], [p].[PalletNo], [p].[Price], [p].[ProcessCode], [p].[ProductCode], [p].[Quantity], [p].[QuantityNG], [p].[QuantityPallet], [p].[QuantityPrinted], [p].[QuantityUnprinted], [p].[Remaining], [p].[ScanDate], [p].[So], [p].[Status], [p].[UnitPrice], [p].[UpdVesionNo], [p].[UpdateBy], [p].[UpdateDescription], [p].[WarehouseCode], [p].[WoDate], [p].[WoNo]
+FROM [ProduceIn] AS [p]
+WHERE DATEPART(year, [p].[WoDate]) = @__8__locals1_year_0" (0723d8ff)
+2025-11-05T09:48:31.4006250+07:00 0HNGS23MKIQ01:00000005 [INF] Executed action method "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 426.9544ms. (50a9e262)
+2025-11-05T09:48:31.4007590+07:00 0HNGS23MKIQ01:00000005 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T09:48:31.4011080+07:00 0HNGS23MKIQ01:00000005 [INF] Executed action "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)" in 633.0775ms (afa2e885)
+2025-11-05T09:48:31.4011340+07:00 0HNGS23MKIQ01:00000005 [INF] Executed endpoint '"WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)"' (99874f2b)
+2025-11-05T09:48:31.4012070+07:00 0HNGS23MKIQ01:00000005 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/dashboard/search application/json 15 - 200 - application/json;+charset=utf-8 693.6899ms (791a596a)
+2025-11-05T09:48:35.8483730+07:00 0HNGS23MKIQ02:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-11-05T09:48:35.8484370+07:00 0HNGS23MKIQ03:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - (ca22a1cb)
+2025-11-05T09:48:35.8484980+07:00 0HNGS23MKIQ02:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:48:35.8485100+07:00 0HNGS23MKIQ03:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:48:35.8486290+07:00 0HNGS23MKIQ03:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - - 204 - - 0.1870ms (791a596a)
+2025-11-05T09:48:35.8486500+07:00 0HNGS23MKIQ02:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - - 204 - - 0.2862ms (791a596a)
+2025-11-05T09:48:35.8499800+07:00 0HNGS23MKIQ02:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - (ca22a1cb)
+2025-11-05T09:48:35.8501130+07:00 0HNGS23MKIQ03:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-11-05T09:48:35.8501460+07:00 0HNGS23MKIQ03:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:48:35.8501510+07:00 0HNGS23MKIQ02:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:48:35.8506820+07:00 0HNGS23MKIQ02:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-11-05T09:48:35.8508080+07:00 0HNGS23MKIQ02:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:48:35.8513940+07:00 0HNGS23MKIQ03:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T09:48:35.8515120+07:00 0HNGS23MKIQ03:00000003 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:48:36.1646910+07:00 0HNGS23MKIQ02:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T09:48:36.1691570+07:00 0HNGS23MKIQ02:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-11-05T09:48:36.1842580+07:00 0HNGS23MKIQ02:00000003 [INF] Executed DbCommand ("14"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-11-05T09:48:36.2499960+07:00 0HNGS23MKIQ02:00000003 [INF] Executed DbCommand ("58"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-11-05T09:48:36.2505100+07:00 0HNGS23MKIQ03:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T09:48:36.2906200+07:00 0HNGS23MKIQ02:00000003 [INF] Executed DbCommand ("34"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-11-05T09:48:36.3634750+07:00 0HNGS23MKIQ02:00000003 [INF] Executed DbCommand ("68"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-11-05T09:48:36.3658510+07:00 0HNGS23MKIQ02:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 201.1208ms. (50a9e262)
+2025-11-05T09:48:36.3659710+07:00 0HNGS23MKIQ02:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T09:48:36.3807470+07:00 0HNGS23MKIQ02:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 529.9ms (afa2e885)
+2025-11-05T09:48:36.3808270+07:00 0HNGS23MKIQ02:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-11-05T09:48:36.3808870+07:00 0HNGS23MKIQ02:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - - 200 - application/json;+charset=utf-8 530.9148ms (791a596a)
+2025-11-05T09:48:36.4006940+07:00 0HNGS23MKIQ03:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 150.0587ms. (50a9e262)
+2025-11-05T09:48:36.4009590+07:00 0HNGS23MKIQ03:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T09:48:36.4015580+07:00 0HNGS23MKIQ03:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 549.9927ms (afa2e885)
+2025-11-05T09:48:36.4016160+07:00 0HNGS23MKIQ03:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T09:48:36.4024880+07:00 0HNGS23MKIQ03:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 552.3524ms (791a596a)
+2025-11-05T09:55:21.6607460+07:00  [INF] User profile is available. Using '"/Users/haidang/.aspnet/DataProtection-Keys"' as key repository; keys will not be encrypted at rest. (a162847e)
+2025-11-05T09:55:21.7971350+07:00  [INF] Now listening on: "http://localhost:5001" (d826f4b8)
+2025-11-05T09:55:21.7971880+07:00  [INF] Now listening on: "http://localhost:5000" (d826f4b8)
+2025-11-05T09:55:21.7988590+07:00  [INF] Application started. Press Ctrl+C to shut down. (dcaefe54)
+2025-11-05T09:55:21.7989260+07:00  [INF] Hosting environment: "Development" (c3307c92)
+2025-11-05T09:55:21.7989390+07:00  [INF] Content root path: "/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/" (b5d60022)
+2025-11-05T09:55:22.3165380+07:00 0HNGS2R1H44BQ:00000002 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/index.html - - (ca22a1cb)
+2025-11-05T09:55:22.3704880+07:00 0HNGS2R1H44BQ:00000002 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/index.html - - - 200 - text/html;charset=utf-8 55.6722ms (791a596a)
+2025-11-05T09:55:22.5234910+07:00 0HNGS2R1H44BQ:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - (ca22a1cb)
+2025-11-05T09:55:22.6660690+07:00 0HNGS2R1H44BQ:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - - 200 - application/json;charset=utf-8 142.5334ms (791a596a)
+2025-11-05T09:56:53.0684310+07:00 0HNGS2R1H44BS:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - (ca22a1cb)
+2025-11-05T09:56:53.0684310+07:00 0HNGS2R1H44BR:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-11-05T09:56:53.0786820+07:00 0HNGS2R1H44BR:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:56:53.0786790+07:00 0HNGS2R1H44BS:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:56:53.0820770+07:00 0HNGS2R1H44BR:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - - 204 - - 13.9567ms (791a596a)
+2025-11-05T09:56:53.0820770+07:00 0HNGS2R1H44BS:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - - 204 - - 13.9559ms (791a596a)
+2025-11-05T09:56:53.1312980+07:00 0HNGS2R1H44BR:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - (ca22a1cb)
+2025-11-05T09:56:53.1781900+07:00 0HNGS2R1H44BS:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-11-05T09:56:53.1789160+07:00 0HNGS2R1H44BS:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:56:53.1789160+07:00 0HNGS2R1H44BR:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:56:53.1981540+07:00 0HNGS2R1H44BS:00000003 [WRN] Failed to determine the https port for redirect. (ca76cc21)
+2025-11-05T09:56:53.4352370+07:00 0HNGS2R1H44BS:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T09:56:53.4352380+07:00 0HNGS2R1H44BR:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-11-05T09:56:53.4441680+07:00 0HNGS2R1H44BR:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:56:53.4441700+07:00 0HNGS2R1H44BS:00000003 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:56:54.6948900+07:00 0HNGS2R1H44BS:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T09:56:54.7453460+07:00 0HNGS2R1H44BR:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T09:56:54.8112340+07:00 0HNGS2R1H44BS:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 114.2811ms. (50a9e262)
+2025-11-05T09:56:54.8138540+07:00 0HNGS2R1H44BS:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T09:56:54.8556920+07:00 0HNGS2R1H44BS:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 1409.593ms (afa2e885)
+2025-11-05T09:56:54.8557500+07:00 0HNGS2R1H44BS:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T09:56:54.8572370+07:00 0HNGS2R1H44BS:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 1679.4378ms (791a596a)
+2025-11-05T09:56:54.8840080+07:00 0HNGS2R1H44BR:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-11-05T09:56:54.9064870+07:00 0HNGS2R1H44BR:00000003 [INF] Executed DbCommand ("11"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-11-05T09:56:54.9389460+07:00 0HNGS2R1H44BR:00000003 [INF] Executed DbCommand ("4"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-11-05T09:56:54.9826250+07:00 0HNGS2R1H44BR:00000003 [INF] Executed DbCommand ("26"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-11-05T09:56:55.0113700+07:00 0HNGS2R1H44BR:00000003 [INF] Executed DbCommand ("25"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-11-05T09:56:55.0133950+07:00 0HNGS2R1H44BR:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 268.0068ms. (50a9e262)
+2025-11-05T09:56:55.0146040+07:00 0HNGS2R1H44BR:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T09:56:55.0245370+07:00 0HNGS2R1H44BR:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 1580.2094ms (afa2e885)
+2025-11-05T09:56:55.0249820+07:00 0HNGS2R1H44BR:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-11-05T09:56:55.0296120+07:00 0HNGS2R1H44BR:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - - 200 - application/json;+charset=utf-8 1898.3506ms (791a596a)
+2025-11-05T09:56:57.6018040+07:00 0HNGS2R1H44BR:00000004 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-11-05T09:56:57.6018040+07:00 0HNGS2R1H44BS:00000004 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - (ca22a1cb)
+2025-11-05T09:56:57.6018910+07:00 0HNGS2R1H44BR:00000004 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:56:57.6018980+07:00 0HNGS2R1H44BS:00000004 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:56:57.6128310+07:00 0HNGS2R1H44BS:00000004 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-11-05T09:56:57.6128310+07:00 0HNGS2R1H44BR:00000004 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T09:56:57.6130600+07:00 0HNGS2R1H44BR:00000004 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:56:57.6130600+07:00 0HNGS2R1H44BS:00000004 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:56:57.7524950+07:00 0HNGS2R1H44BR:00000004 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T09:56:57.8356450+07:00 0HNGS2R1H44BR:00000004 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 83.1076ms. (50a9e262)
+2025-11-05T09:56:57.8357480+07:00 0HNGS2R1H44BR:00000004 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T09:56:57.8359230+07:00 0HNGS2R1H44BR:00000004 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 222.8275ms (afa2e885)
+2025-11-05T09:56:57.8359380+07:00 0HNGS2R1H44BR:00000004 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T09:56:57.8359780+07:00 0HNGS2R1H44BR:00000004 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 234.2000ms (791a596a)
+2025-11-05T09:56:57.8380070+07:00 0HNGS2R1H44BS:00000004 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T09:56:57.8384610+07:00 0HNGS2R1H44BS:00000004 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-11-05T09:56:57.8441010+07:00 0HNGS2R1H44BS:00000004 [INF] Executed DbCommand ("5"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-11-05T09:56:57.8669990+07:00 0HNGS2R1H44BS:00000004 [INF] Executed DbCommand ("22"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-11-05T09:56:57.8723980+07:00 0HNGS2R1H44BS:00000004 [INF] Executed DbCommand ("4"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-11-05T09:56:57.8919660+07:00 0HNGS2R1H44BS:00000004 [INF] Executed DbCommand ("19"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-11-05T09:56:57.8922000+07:00 0HNGS2R1H44BS:00000004 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 54.1727ms. (50a9e262)
+2025-11-05T09:56:57.8922760+07:00 0HNGS2R1H44BS:00000004 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T09:56:57.8926070+07:00 0HNGS2R1H44BS:00000004 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 279.5087ms (afa2e885)
+2025-11-05T09:56:57.8926260+07:00 0HNGS2R1H44BS:00000004 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-11-05T09:56:57.8927360+07:00 0HNGS2R1H44BS:00000004 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - - 200 - application/json;+charset=utf-8 290.9148ms (791a596a)
+2025-11-05T09:56:58.5056380+07:00 0HNGS2R1H44BT:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-11-05T09:56:58.5056650+07:00 0HNGS2R1H44BU:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - (ca22a1cb)
+2025-11-05T09:56:58.5057520+07:00 0HNGS2R1H44BU:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:56:58.5057520+07:00 0HNGS2R1H44BT:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:56:58.5059830+07:00 0HNGS2R1H44BT:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - - 204 - - 0.3090ms (791a596a)
+2025-11-05T09:56:58.5060800+07:00 0HNGS2R1H44BU:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - - 204 - - 0.2761ms (791a596a)
+2025-11-05T09:56:58.5092230+07:00 0HNGS2R1H44BU:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - (ca22a1cb)
+2025-11-05T09:56:58.5093130+07:00 0HNGS2R1H44BU:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:56:58.5095160+07:00 0HNGS2R1H44BT:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-11-05T09:56:58.5095390+07:00 0HNGS2R1H44BT:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:56:58.5100680+07:00 0HNGS2R1H44BT:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T09:56:58.5099610+07:00 0HNGS2R1H44BU:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-11-05T09:56:58.5103420+07:00 0HNGS2R1H44BT:00000003 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:56:58.5103600+07:00 0HNGS2R1H44BU:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:56:58.6486380+07:00 0HNGS2R1H44BT:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T09:56:58.6969680+07:00 0HNGS2R1H44BT:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 48.2839ms. (50a9e262)
+2025-11-05T09:56:58.6970630+07:00 0HNGS2R1H44BT:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T09:56:58.6972590+07:00 0HNGS2R1H44BT:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 186.8837ms (afa2e885)
+2025-11-05T09:56:58.6972740+07:00 0HNGS2R1H44BT:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T09:56:58.6973220+07:00 0HNGS2R1H44BT:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 188.1285ms (791a596a)
+2025-11-05T09:56:58.7748420+07:00 0HNGS2R1H44BU:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T09:56:58.7890970+07:00 0HNGS2R1H44BU:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-11-05T09:56:58.7931480+07:00 0HNGS2R1H44BU:00000003 [INF] Executed DbCommand ("3"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-11-05T09:56:58.8026750+07:00 0HNGS2R1H44BU:00000003 [INF] Executed DbCommand ("9"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-11-05T09:56:58.8277710+07:00 0HNGS2R1H44BU:00000003 [INF] Executed DbCommand ("25"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-11-05T09:56:58.8340600+07:00 0HNGS2R1H44BU:00000003 [INF] Executed DbCommand ("6"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-11-05T09:56:58.8342810+07:00 0HNGS2R1H44BU:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 59.3875ms. (50a9e262)
+2025-11-05T09:56:58.8343650+07:00 0HNGS2R1H44BU:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T09:56:58.8345680+07:00 0HNGS2R1H44BU:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 324.0798ms (afa2e885)
+2025-11-05T09:56:58.8345830+07:00 0HNGS2R1H44BU:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-11-05T09:56:58.8346300+07:00 0HNGS2R1H44BU:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - - 200 - application/json;+charset=utf-8 325.4342ms (791a596a)
+2025-11-05T09:56:58.8471140+07:00 0HNGS2R1H44BT:00000004 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-11-05T09:56:58.8697770+07:00 0HNGS2R1H44BT:00000004 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:56:58.8707830+07:00 0HNGS2R1H44BV:00000002 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - (ca22a1cb)
+2025-11-05T09:56:58.8708460+07:00 0HNGS2R1H44BV:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:56:58.8709560+07:00 0HNGS2R1H44BT:00000004 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T09:56:58.8710460+07:00 0HNGS2R1H44BT:00000004 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:56:58.8710220+07:00 0HNGS2R1H44BV:00000002 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-11-05T09:56:58.8729320+07:00 0HNGS2R1H44BV:00000002 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:56:58.9769160+07:00 0HNGS2R1H44BT:00000004 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T09:56:59.1039850+07:00 0HNGS2R1H44BT:00000004 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 127.0092ms. (50a9e262)
+2025-11-05T09:56:59.1041300+07:00 0HNGS2R1H44BT:00000004 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T09:56:59.1044220+07:00 0HNGS2R1H44BT:00000004 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 233.341ms (afa2e885)
+2025-11-05T09:56:59.1044510+07:00 0HNGS2R1H44BT:00000004 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T09:56:59.1045300+07:00 0HNGS2R1H44BT:00000004 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 257.4828ms (791a596a)
+2025-11-05T09:56:59.1616980+07:00 0HNGS2R1H44BV:00000002 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T09:56:59.1619130+07:00 0HNGS2R1H44BV:00000002 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-11-05T09:56:59.1896980+07:00 0HNGS2R1H44BV:00000002 [INF] Executed DbCommand ("28"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-11-05T09:56:59.1959890+07:00 0HNGS2R1H44BV:00000002 [INF] Executed DbCommand ("6"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-11-05T09:56:59.2002810+07:00 0HNGS2R1H44BV:00000002 [INF] Executed DbCommand ("4"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-11-05T09:56:59.2082050+07:00 0HNGS2R1H44BV:00000002 [INF] Executed DbCommand ("8"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-11-05T09:56:59.2083690+07:00 0HNGS2R1H44BV:00000002 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 46.6425ms. (50a9e262)
+2025-11-05T09:56:59.2084760+07:00 0HNGS2R1H44BV:00000002 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T09:56:59.2087340+07:00 0HNGS2R1H44BV:00000002 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 335.7631ms (afa2e885)
+2025-11-05T09:56:59.2087500+07:00 0HNGS2R1H44BV:00000002 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-11-05T09:56:59.2087950+07:00 0HNGS2R1H44BV:00000002 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - - 200 - application/json;+charset=utf-8 338.8415ms (791a596a)
+2025-11-05T09:56:59.4003830+07:00 0HNGS2R1H44BV:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-11-05T09:56:59.4003830+07:00 0HNGS2R1H44BT:00000005 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - (ca22a1cb)
+2025-11-05T09:56:59.4004410+07:00 0HNGS2R1H44BV:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:56:59.4004530+07:00 0HNGS2R1H44BT:00000005 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:56:59.4006930+07:00 0HNGS2R1H44BV:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T09:56:59.4007250+07:00 0HNGS2R1H44BT:00000005 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-11-05T09:56:59.4007350+07:00 0HNGS2R1H44BV:00000003 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:56:59.4007470+07:00 0HNGS2R1H44BT:00000005 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:56:59.4978930+07:00 0HNGS2R1H44BV:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T09:56:59.5569560+07:00 0HNGS2R1H44BV:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 59.0167ms. (50a9e262)
+2025-11-05T09:56:59.5570570+07:00 0HNGS2R1H44BV:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T09:56:59.5572130+07:00 0HNGS2R1H44BV:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 156.4583ms (afa2e885)
+2025-11-05T09:56:59.5572310+07:00 0HNGS2R1H44BV:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T09:56:59.5572810+07:00 0HNGS2R1H44BV:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 156.9019ms (791a596a)
+2025-11-05T09:56:59.6259780+07:00 0HNGS2R1H44BT:00000005 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T09:56:59.6262500+07:00 0HNGS2R1H44BT:00000005 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-11-05T09:56:59.6309320+07:00 0HNGS2R1H44BT:00000005 [INF] Executed DbCommand ("4"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-11-05T09:56:59.6359520+07:00 0HNGS2R1H44BT:00000005 [INF] Executed DbCommand ("5"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-11-05T09:56:59.6419390+07:00 0HNGS2R1H44BT:00000005 [INF] Executed DbCommand ("6"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-11-05T09:56:59.6698620+07:00 0HNGS2R1H44BT:00000005 [INF] Executed DbCommand ("28"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-11-05T09:56:59.6700740+07:00 0HNGS2R1H44BT:00000005 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 44.063ms. (50a9e262)
+2025-11-05T09:56:59.6701590+07:00 0HNGS2R1H44BT:00000005 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T09:56:59.6704830+07:00 0HNGS2R1H44BT:00000005 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 269.7168ms (afa2e885)
+2025-11-05T09:56:59.6705000+07:00 0HNGS2R1H44BT:00000005 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-11-05T09:56:59.6705540+07:00 0HNGS2R1H44BT:00000005 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - - 200 - application/json;+charset=utf-8 270.1742ms (791a596a)
+2025-11-05T09:57:06.1559630+07:00 0HNGS2R1H44C0:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-11-05T09:57:06.1560370+07:00 0HNGS2R1H44C1:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - (ca22a1cb)
+2025-11-05T09:57:06.1560510+07:00 0HNGS2R1H44C0:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:57:06.1560670+07:00 0HNGS2R1H44C1:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:57:06.1561250+07:00 0HNGS2R1H44C1:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - - 204 - - 0.0821ms (791a596a)
+2025-11-05T09:57:06.1562840+07:00 0HNGS2R1H44C0:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - - 204 - - 0.2753ms (791a596a)
+2025-11-05T09:57:06.1576700+07:00 0HNGS2R1H44C0:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - (ca22a1cb)
+2025-11-05T09:57:06.1576890+07:00 0HNGS2R1H44C1:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-11-05T09:57:06.1577190+07:00 0HNGS2R1H44C1:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:57:06.1577220+07:00 0HNGS2R1H44C0:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:57:06.1580230+07:00 0HNGS2R1H44C1:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T09:57:06.1580230+07:00 0HNGS2R1H44C0:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-11-05T09:57:06.1580800+07:00 0HNGS2R1H44C0:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:57:06.1580800+07:00 0HNGS2R1H44C1:00000003 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:57:06.2615610+07:00 0HNGS2R1H44C1:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T09:57:06.3013510+07:00 0HNGS2R1H44C1:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 39.7375ms. (50a9e262)
+2025-11-05T09:57:06.3014440+07:00 0HNGS2R1H44C1:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T09:57:06.3015860+07:00 0HNGS2R1H44C1:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 143.4726ms (afa2e885)
+2025-11-05T09:57:06.3016040+07:00 0HNGS2R1H44C1:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T09:57:06.3016560+07:00 0HNGS2R1H44C1:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 143.9600ms (791a596a)
+2025-11-05T09:57:06.3576780+07:00 0HNGS2R1H44C0:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T09:57:06.3579420+07:00 0HNGS2R1H44C0:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-11-05T09:57:06.4039930+07:00 0HNGS2R1H44C0:00000003 [INF] Executed DbCommand ("46"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-11-05T09:57:06.5329020+07:00 0HNGS2R1H44C0:00000003 [INF] Executed DbCommand ("31"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-11-05T09:57:06.5410830+07:00 0HNGS2R1H44C0:00000003 [INF] Executed DbCommand ("7"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-11-05T09:57:06.5700950+07:00 0HNGS2R1H44C0:00000003 [INF] Executed DbCommand ("28"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-11-05T09:57:06.5704640+07:00 0HNGS2R1H44C0:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 212.74ms. (50a9e262)
+2025-11-05T09:57:06.5706450+07:00 0HNGS2R1H44C0:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T09:57:06.5713480+07:00 0HNGS2R1H44C0:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 413.2309ms (afa2e885)
+2025-11-05T09:57:06.5713840+07:00 0HNGS2R1H44C0:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-11-05T09:57:06.5715120+07:00 0HNGS2R1H44C0:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - - 200 - application/json;+charset=utf-8 413.8140ms (791a596a)
+2025-11-05T09:58:44.2550160+07:00 0HNGS2R1H44C2:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-11-05T09:58:44.2550160+07:00 0HNGS2R1H44C3:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - (ca22a1cb)
+2025-11-05T09:58:44.2570760+07:00 0HNGS2R1H44C3:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:58:44.2570740+07:00 0HNGS2R1H44C2:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:58:44.2583820+07:00 0HNGS2R1H44C3:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - - 204 - - 3.4690ms (791a596a)
+2025-11-05T09:58:44.2583770+07:00 0HNGS2R1H44C2:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - - 204 - - 3.4808ms (791a596a)
+2025-11-05T09:58:44.3349410+07:00 0HNGS2R1H44C2:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - (ca22a1cb)
+2025-11-05T09:58:44.3349480+07:00 0HNGS2R1H44C3:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-11-05T09:58:44.3360280+07:00 0HNGS2R1H44C3:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:58:44.3616210+07:00 0HNGS2R1H44C2:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:58:44.3868010+07:00 0HNGS2R1H44C3:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T09:58:44.3867960+07:00 0HNGS2R1H44C2:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-11-05T09:58:44.3874560+07:00 0HNGS2R1H44C3:00000003 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:58:44.3874550+07:00 0HNGS2R1H44C2:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:58:44.5277990+07:00 0HNGS2R1H44C3:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T09:58:44.5870600+07:00 0HNGS2R1H44C3:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 59.2215ms. (50a9e262)
+2025-11-05T09:58:44.5871690+07:00 0HNGS2R1H44C3:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T09:58:44.5898210+07:00 0HNGS2R1H44C3:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 202.2835ms (afa2e885)
+2025-11-05T09:58:44.5898390+07:00 0HNGS2R1H44C3:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T09:58:44.5898930+07:00 0HNGS2R1H44C3:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 255.0567ms (791a596a)
+2025-11-05T09:58:44.5960090+07:00 0HNGS2R1H44C2:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T09:58:44.5964770+07:00 0HNGS2R1H44C2:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-11-05T09:58:44.6003030+07:00 0HNGS2R1H44C2:00000003 [INF] Executed DbCommand ("3"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-11-05T09:58:44.6295150+07:00 0HNGS2R1H44C2:00000003 [INF] Executed DbCommand ("3"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-11-05T09:58:44.6567950+07:00 0HNGS2R1H44C2:00000003 [INF] Executed DbCommand ("27"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-11-05T09:58:44.6605360+07:00 0HNGS2R1H44C2:00000003 [INF] Executed DbCommand ("3"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-11-05T09:58:44.6609000+07:00 0HNGS2R1H44C2:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 64.8681ms. (50a9e262)
+2025-11-05T09:58:44.6609820+07:00 0HNGS2R1H44C2:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T09:58:44.6614840+07:00 0HNGS2R1H44C2:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 273.9497ms (afa2e885)
+2025-11-05T09:58:44.6615020+07:00 0HNGS2R1H44C2:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-11-05T09:58:44.6616570+07:00 0HNGS2R1H44C2:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - - 200 - application/json;+charset=utf-8 326.7623ms (791a596a)
+2025-11-05T09:59:07.1272050+07:00 0HNGS2R1H44C4:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-11-05T09:59:07.1274290+07:00 0HNGS2R1H44C4:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:59:07.1276260+07:00 0HNGS2R1H44C4:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - - 204 - - 0.4563ms (791a596a)
+2025-11-05T09:59:07.1509900+07:00 0HNGS2R1H44C4:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 85 (ca22a1cb)
+2025-11-05T09:59:07.1510720+07:00 0HNGS2R1H44C4:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:59:07.1520420+07:00 0HNGS2R1H44C4:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T09:59:07.1522280+07:00 0HNGS2R1H44C4:00000003 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:59:07.2796790+07:00 0HNGS2R1H44C4:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T09:59:07.3427430+07:00 0HNGS2R1H44C4:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 63.0194ms. (50a9e262)
+2025-11-05T09:59:07.3428330+07:00 0HNGS2R1H44C4:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T09:59:07.3430320+07:00 0HNGS2R1H44C4:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 190.7347ms (afa2e885)
+2025-11-05T09:59:07.3430500+07:00 0HNGS2R1H44C4:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T09:59:07.3431040+07:00 0HNGS2R1H44C4:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 85 - 200 - application/json;+charset=utf-8 192.1800ms (791a596a)
+2025-11-05T09:59:19.3877910+07:00 0HNGS2R1H44C5:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-11-05T09:59:19.3896100+07:00 0HNGS2R1H44C5:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:59:19.3903470+07:00 0HNGS2R1H44C5:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - - 204 - - 2.9864ms (791a596a)
+2025-11-05T09:59:19.4132670+07:00 0HNGS2R1H44C5:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 85 (ca22a1cb)
+2025-11-05T09:59:19.4142190+07:00 0HNGS2R1H44C5:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:59:19.4184720+07:00 0HNGS2R1H44C5:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T09:59:19.4192450+07:00 0HNGS2R1H44C5:00000003 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:59:19.5746340+07:00 0HNGS2R1H44C5:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T09:59:48.6955380+07:00 0HNGS2R1H44C5:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 29120.4667ms. (50a9e262)
+2025-11-05T09:59:48.6957160+07:00 0HNGS2R1H44C5:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T09:59:48.6962220+07:00 0HNGS2R1H44C5:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 29276.4722ms (afa2e885)
+2025-11-05T09:59:48.6962480+07:00 0HNGS2R1H44C5:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T09:59:48.6963380+07:00 0HNGS2R1H44C5:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 85 - 200 - application/json;+charset=utf-8 29282.9714ms (791a596a)
+2025-11-05T09:59:53.5968700+07:00 0HNGS2R1H44C6:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-11-05T09:59:53.5973100+07:00 0HNGS2R1H44C6:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:59:53.5976180+07:00 0HNGS2R1H44C6:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - - 204 - - 0.9345ms (791a596a)
+2025-11-05T09:59:53.5987610+07:00 0HNGS2R1H44C6:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 87 (ca22a1cb)
+2025-11-05T09:59:53.5988420+07:00 0HNGS2R1H44C6:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T09:59:53.6012420+07:00 0HNGS2R1H44C6:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T09:59:53.6015990+07:00 0HNGS2R1H44C6:00000003 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T09:59:53.7214310+07:00 0HNGS2R1H44C6:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T10:00:00.4330310+07:00 0HNGS2R1H44C6:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 6711.4578ms. (50a9e262)
+2025-11-05T10:00:00.4331270+07:00 0HNGS2R1H44C6:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T10:00:00.4333310+07:00 0HNGS2R1H44C6:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 6831.5697ms (afa2e885)
+2025-11-05T10:00:00.4333460+07:00 0HNGS2R1H44C6:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T10:00:00.4333890+07:00 0HNGS2R1H44C6:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 87 - 200 - application/json;+charset=utf-8 6834.6108ms (791a596a)
+2025-11-05T10:00:07.6204400+07:00 0HNGS2R1H44C7:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-11-05T10:00:07.6206750+07:00 0HNGS2R1H44C7:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:00:07.6208560+07:00 0HNGS2R1H44C7:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - - 204 - - 0.4434ms (791a596a)
+2025-11-05T10:00:07.6221770+07:00 0HNGS2R1H44C7:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 86 (ca22a1cb)
+2025-11-05T10:00:07.6222650+07:00 0HNGS2R1H44C7:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:00:07.6232010+07:00 0HNGS2R1H44C7:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T10:00:07.6233760+07:00 0HNGS2R1H44C7:00000003 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T10:00:07.7395730+07:00 0HNGS2R1H44C7:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T10:00:07.8417460+07:00 0HNGS2R1H44C7:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 102.1137ms. (50a9e262)
+2025-11-05T10:00:07.8419170+07:00 0HNGS2R1H44C7:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T10:00:07.8423600+07:00 0HNGS2R1H44C7:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 218.906ms (afa2e885)
+2025-11-05T10:00:07.8423850+07:00 0HNGS2R1H44C7:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T10:00:07.8424600+07:00 0HNGS2R1H44C7:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 86 - 200 - application/json;+charset=utf-8 220.3130ms (791a596a)
+2025-11-05T10:00:31.3986410+07:00 0HNGS2R1H44C8:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-11-05T10:00:31.3991200+07:00 0HNGS2R1H44C8:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:00:31.3993290+07:00 0HNGS2R1H44C8:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - - 204 - - 0.8180ms (791a596a)
+2025-11-05T10:00:31.4000660+07:00 0HNGS2R1H44C8:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 87 (ca22a1cb)
+2025-11-05T10:00:31.4000870+07:00 0HNGS2R1H44C8:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:00:31.4011330+07:00 0HNGS2R1H44C8:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T10:00:31.4013420+07:00 0HNGS2R1H44C8:00000003 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T10:00:31.4689770+07:00 0HNGS2R1H44C8:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T10:01:11.4156700+07:00  [INF] User profile is available. Using '"/Users/haidang/.aspnet/DataProtection-Keys"' as key repository; keys will not be encrypted at rest. (a162847e)
+2025-11-05T10:01:11.5914000+07:00  [INF] Now listening on: "http://localhost:5001" (d826f4b8)
+2025-11-05T10:01:11.5914410+07:00  [INF] Now listening on: "http://localhost:5000" (d826f4b8)
+2025-11-05T10:01:11.5928090+07:00  [INF] Application started. Press Ctrl+C to shut down. (dcaefe54)
+2025-11-05T10:01:11.5928480+07:00  [INF] Hosting environment: "Development" (c3307c92)
+2025-11-05T10:01:11.5928610+07:00  [INF] Content root path: "/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/" (b5d60022)
+2025-11-05T10:01:12.0931330+07:00 0HNGS2U9PIFH2:00000002 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/index.html - - (ca22a1cb)
+2025-11-05T10:01:12.1802660+07:00 0HNGS2U9PIFH2:00000002 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/index.html - - - 200 - text/html;charset=utf-8 87.8274ms (791a596a)
+2025-11-05T10:01:12.2386840+07:00 0HNGS2U9PIFH2:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - (ca22a1cb)
+2025-11-05T10:01:12.3682470+07:00 0HNGS2U9PIFH2:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - - 200 - application/json;charset=utf-8 129.5349ms (791a596a)
+2025-11-05T10:01:21.0318940+07:00 0HNGS2U9PIFH3:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-11-05T10:01:21.0354960+07:00 0HNGS2U9PIFH3:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:01:21.0366510+07:00 0HNGS2U9PIFH3:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - - 204 - - 4.7553ms (791a596a)
+2025-11-05T10:01:21.0373300+07:00 0HNGS2U9PIFH3:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 87 (ca22a1cb)
+2025-11-05T10:01:21.0374250+07:00 0HNGS2U9PIFH3:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:01:21.0473070+07:00 0HNGS2U9PIFH3:00000003 [WRN] Failed to determine the https port for redirect. (ca76cc21)
+2025-11-05T10:01:21.1804300+07:00 0HNGS2U9PIFH3:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T10:01:21.1878430+07:00 0HNGS2U9PIFH3:00000003 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T10:01:22.2231900+07:00 0HNGS2U9PIFH3:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T10:01:25.1015890+07:00 0HNGS2U9PIFH3:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 2875.5458ms. (50a9e262)
+2025-11-05T10:01:25.1058330+07:00 0HNGS2U9PIFH3:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T10:01:25.1551540+07:00 0HNGS2U9PIFH3:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 3964.9353ms (afa2e885)
+2025-11-05T10:01:25.1560630+07:00 0HNGS2U9PIFH3:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T10:01:25.1594750+07:00 0HNGS2U9PIFH3:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 87 - 200 - application/json;+charset=utf-8 4121.9661ms (791a596a)
+2025-11-05T10:01:28.6418370+07:00 0HNGS2U9PIFH4:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-11-05T10:01:28.6430880+07:00 0HNGS2U9PIFH4:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:01:28.6433980+07:00 0HNGS2U9PIFH4:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - - 204 - - 1.5820ms (791a596a)
+2025-11-05T10:01:28.6470230+07:00 0HNGS2U9PIFH4:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 86 (ca22a1cb)
+2025-11-05T10:01:28.6474680+07:00 0HNGS2U9PIFH4:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:01:28.6637410+07:00 0HNGS2U9PIFH4:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T10:01:28.6642130+07:00 0HNGS2U9PIFH4:00000003 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T10:01:28.7927780+07:00 0HNGS2U9PIFH4:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T10:01:31.9179670+07:00 0HNGS2U9PIFH4:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 3125.0866ms. (50a9e262)
+2025-11-05T10:01:31.9181460+07:00 0HNGS2U9PIFH4:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T10:01:31.9185110+07:00 0HNGS2U9PIFH4:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 3254.2127ms (afa2e885)
+2025-11-05T10:01:31.9185280+07:00 0HNGS2U9PIFH4:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T10:01:31.9186080+07:00 0HNGS2U9PIFH4:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 86 - 200 - application/json;+charset=utf-8 3271.5998ms (791a596a)
+2025-11-05T10:01:34.4550740+07:00 0HNGS2U9PIFH5:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-11-05T10:01:34.4552660+07:00 0HNGS2U9PIFH5:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:01:34.4554140+07:00 0HNGS2U9PIFH5:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - - 204 - - 0.3691ms (791a596a)
+2025-11-05T10:01:34.4562150+07:00 0HNGS2U9PIFH5:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 87 (ca22a1cb)
+2025-11-05T10:01:34.4562800+07:00 0HNGS2U9PIFH5:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:01:34.4606020+07:00 0HNGS2U9PIFH5:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T10:01:34.4607770+07:00 0HNGS2U9PIFH5:00000003 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T10:01:34.6183390+07:00 0HNGS2U9PIFH5:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T10:01:34.7134920+07:00 0HNGS2U9PIFH5:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 95.1023ms. (50a9e262)
+2025-11-05T10:01:34.7136410+07:00 0HNGS2U9PIFH5:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T10:01:34.7140730+07:00 0HNGS2U9PIFH5:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 253.248ms (afa2e885)
+2025-11-05T10:01:34.7141050+07:00 0HNGS2U9PIFH5:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T10:01:34.7141840+07:00 0HNGS2U9PIFH5:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 87 - 200 - application/json;+charset=utf-8 257.9646ms (791a596a)
+2025-11-05T10:04:25.1160900+07:00  [INF] User profile is available. Using '"/Users/haidang/.aspnet/DataProtection-Keys"' as key repository; keys will not be encrypted at rest. (a162847e)
+2025-11-05T10:04:25.2841950+07:00  [INF] Now listening on: "http://localhost:5001" (d826f4b8)
+2025-11-05T10:04:25.2847430+07:00  [INF] Now listening on: "http://localhost:5000" (d826f4b8)
+2025-11-05T10:04:25.3199710+07:00  [INF] Application started. Press Ctrl+C to shut down. (dcaefe54)
+2025-11-05T10:04:25.3200700+07:00  [INF] Hosting environment: "Development" (c3307c92)
+2025-11-05T10:04:25.3200880+07:00  [INF] Content root path: "/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/" (b5d60022)
+2025-11-05T10:04:25.3404510+07:00 0HNGS303DSVLG:00000002 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/index.html - - (ca22a1cb)
+2025-11-05T10:04:25.4261270+07:00 0HNGS303DSVLG:00000002 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/index.html - - - 200 - text/html;charset=utf-8 86.2447ms (791a596a)
+2025-11-05T10:04:25.4644260+07:00 0HNGS303DSVLG:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - (ca22a1cb)
+2025-11-05T10:04:25.5967090+07:00 0HNGS303DSVLG:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - - 200 - application/json;charset=utf-8 132.2660ms (791a596a)
+2025-11-05T10:04:30.5578940+07:00 0HNGS303DSVLI:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - (ca22a1cb)
+2025-11-05T10:04:30.5587620+07:00 0HNGS303DSVLH:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-11-05T10:04:30.5762770+07:00 0HNGS303DSVLI:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:04:30.5762250+07:00 0HNGS303DSVLH:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:04:30.5792940+07:00 0HNGS303DSVLI:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - - 204 - - 21.3921ms (791a596a)
+2025-11-05T10:04:30.5794310+07:00 0HNGS303DSVLH:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - - 204 - - 23.5937ms (791a596a)
+2025-11-05T10:04:30.7009850+07:00 0HNGS303DSVLH:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - (ca22a1cb)
+2025-11-05T10:04:30.7241480+07:00 0HNGS303DSVLI:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-11-05T10:04:30.7247650+07:00 0HNGS303DSVLI:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:04:30.7247650+07:00 0HNGS303DSVLH:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:04:30.7354190+07:00 0HNGS303DSVLI:00000003 [WRN] Failed to determine the https port for redirect. (ca76cc21)
+2025-11-05T10:04:30.9123870+07:00 0HNGS303DSVLI:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T10:04:30.9123880+07:00 0HNGS303DSVLH:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-11-05T10:04:30.9195860+07:00 0HNGS303DSVLH:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-11-05T10:04:30.9195850+07:00 0HNGS303DSVLI:00000003 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T10:04:31.9608370+07:00 0HNGS303DSVLI:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T10:04:31.9787690+07:00 0HNGS303DSVLH:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T10:04:32.0718380+07:00 0HNGS303DSVLI:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 108.3013ms. (50a9e262)
+2025-11-05T10:04:32.0746450+07:00 0HNGS303DSVLI:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T10:04:32.0795350+07:00 0HNGS303DSVLH:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-11-05T10:04:32.1098510+07:00 0HNGS303DSVLH:00000003 [INF] Executed DbCommand ("17"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-11-05T10:04:32.1272490+07:00 0HNGS303DSVLI:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 1205.7413ms (afa2e885)
+2025-11-05T10:04:32.1273100+07:00 0HNGS303DSVLI:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T10:04:32.1290730+07:00 0HNGS303DSVLI:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 1428.0154ms (791a596a)
+2025-11-05T10:04:32.1487950+07:00 0HNGS303DSVLH:00000003 [INF] Executed DbCommand ("4"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-11-05T10:04:32.1836080+07:00 0HNGS303DSVLH:00000003 [INF] Executed DbCommand ("14"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-11-05T10:04:32.2198130+07:00 0HNGS303DSVLH:00000003 [INF] Executed DbCommand ("32"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-11-05T10:04:32.2223380+07:00 0HNGS303DSVLH:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 243.5192ms. (50a9e262)
+2025-11-05T10:04:32.2237050+07:00 0HNGS303DSVLH:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T10:04:32.2347160+07:00 0HNGS303DSVLH:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 1315.0032ms (afa2e885)
+2025-11-05T10:04:32.2351830+07:00 0HNGS303DSVLH:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-11-05T10:04:32.2418500+07:00 0HNGS303DSVLH:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - - 200 - application/json;+charset=utf-8 1540.8730ms (791a596a)
+2025-11-05T10:04:46.3362650+07:00 0HNGS303DSVLJ:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-11-05T10:04:46.3364740+07:00 0HNGS303DSVLJ:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:04:46.3368040+07:00 0HNGS303DSVLJ:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - - 204 - - 0.6524ms (791a596a)
+2025-11-05T10:04:46.3379160+07:00 0HNGS303DSVLJ:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 93 (ca22a1cb)
+2025-11-05T10:04:46.3380000+07:00 0HNGS303DSVLJ:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:04:46.3549520+07:00 0HNGS303DSVLJ:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T10:04:46.3551940+07:00 0HNGS303DSVLJ:00000003 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T10:04:46.4829480+07:00 0HNGS303DSVLJ:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T10:04:46.5390540+07:00 0HNGS303DSVLJ:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 56.0586ms. (50a9e262)
+2025-11-05T10:04:46.5391900+07:00 0HNGS303DSVLJ:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T10:04:46.5393790+07:00 0HNGS303DSVLJ:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 184.1403ms (afa2e885)
+2025-11-05T10:04:46.5393990+07:00 0HNGS303DSVLJ:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T10:04:46.5394770+07:00 0HNGS303DSVLJ:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 93 - 200 - application/json;+charset=utf-8 201.5613ms (791a596a)
+2025-11-05T10:04:55.1184140+07:00 0HNGS303DSVLK:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-11-05T10:04:55.1184820+07:00 0HNGS303DSVLK:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:04:55.1185770+07:00 0HNGS303DSVLK:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - - 204 - - 0.1741ms (791a596a)
+2025-11-05T10:04:55.1189700+07:00 0HNGS303DSVLK:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 85 (ca22a1cb)
+2025-11-05T10:04:55.1190600+07:00 0HNGS303DSVLK:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:04:55.1193790+07:00 0HNGS303DSVLK:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T10:04:55.1194390+07:00 0HNGS303DSVLK:00000003 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T10:04:55.2062010+07:00 0HNGS303DSVLK:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T10:04:55.2511710+07:00 0HNGS303DSVLK:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 44.9203ms. (50a9e262)
+2025-11-05T10:04:55.2512660+07:00 0HNGS303DSVLK:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T10:04:55.2514250+07:00 0HNGS303DSVLK:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 131.9613ms (afa2e885)
+2025-11-05T10:04:55.2514440+07:00 0HNGS303DSVLK:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T10:04:55.2514930+07:00 0HNGS303DSVLK:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 85 - 200 - application/json;+charset=utf-8 132.5165ms (791a596a)
+2025-11-05T10:04:56.7692080+07:00 0HNGS303DSVLK:00000004 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 85 (ca22a1cb)
+2025-11-05T10:04:56.7692800+07:00 0HNGS303DSVLK:00000004 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:04:56.7696310+07:00 0HNGS303DSVLK:00000004 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T10:04:56.7696990+07:00 0HNGS303DSVLK:00000004 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T10:04:56.8800690+07:00 0HNGS303DSVLK:00000004 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T10:04:56.9436410+07:00 0HNGS303DSVLK:00000004 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 63.5297ms. (50a9e262)
+2025-11-05T10:04:56.9437460+07:00 0HNGS303DSVLK:00000004 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T10:04:56.9439250+07:00 0HNGS303DSVLK:00000004 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 174.1912ms (afa2e885)
+2025-11-05T10:04:56.9439490+07:00 0HNGS303DSVLK:00000004 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T10:04:56.9440120+07:00 0HNGS303DSVLK:00000004 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 85 - 200 - application/json;+charset=utf-8 174.8138ms (791a596a)
+2025-11-05T10:04:57.0110120+07:00 0HNGS303DSVLK:00000005 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 85 (ca22a1cb)
+2025-11-05T10:04:57.0111390+07:00 0HNGS303DSVLK:00000005 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:04:57.0115280+07:00 0HNGS303DSVLK:00000005 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T10:04:57.0116240+07:00 0HNGS303DSVLK:00000005 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T10:04:57.1316670+07:00 0HNGS303DSVLK:00000005 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T10:04:57.1577400+07:00 0HNGS303DSVLK:00000005 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 26.0302ms. (50a9e262)
+2025-11-05T10:04:57.1578130+07:00 0HNGS303DSVLK:00000005 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T10:04:57.1580090+07:00 0HNGS303DSVLK:00000005 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 146.3537ms (afa2e885)
+2025-11-05T10:04:57.1580250+07:00 0HNGS303DSVLK:00000005 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T10:04:57.1580720+07:00 0HNGS303DSVLK:00000005 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 85 - 200 - application/json;+charset=utf-8 147.1077ms (791a596a)
+2025-11-05T10:04:57.2583390+07:00 0HNGS303DSVLK:00000006 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 85 (ca22a1cb)
+2025-11-05T10:04:57.2584250+07:00 0HNGS303DSVLK:00000006 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:04:57.2591340+07:00 0HNGS303DSVLK:00000006 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T10:04:57.2592690+07:00 0HNGS303DSVLK:00000006 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T10:04:57.3285120+07:00 0HNGS303DSVLK:00000006 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T10:04:57.3487240+07:00 0HNGS303DSVLK:00000006 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 20.1694ms. (50a9e262)
+2025-11-05T10:04:57.3488110+07:00 0HNGS303DSVLK:00000006 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T10:04:57.3489380+07:00 0HNGS303DSVLK:00000006 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 89.6396ms (afa2e885)
+2025-11-05T10:04:57.3489540+07:00 0HNGS303DSVLK:00000006 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T10:04:57.3490120+07:00 0HNGS303DSVLK:00000006 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 85 - 200 - application/json;+charset=utf-8 90.6920ms (791a596a)
+2025-11-05T10:05:08.2481390+07:00 0HNGS303DSVLL:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-11-05T10:05:08.2498840+07:00 0HNGS303DSVLL:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:05:08.2513620+07:00 0HNGS303DSVLL:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - - 204 - - 3.2766ms (791a596a)
+2025-11-05T10:05:08.3238580+07:00 0HNGS303DSVLL:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 87 (ca22a1cb)
+2025-11-05T10:05:08.3239010+07:00 0HNGS303DSVLL:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:05:08.3248530+07:00 0HNGS303DSVLL:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T10:05:08.3250420+07:00 0HNGS303DSVLL:00000003 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T10:05:08.3990790+07:00 0HNGS303DSVLL:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T10:05:11.6111930+07:00 0HNGS303DSVLL:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 3212.0125ms. (50a9e262)
+2025-11-05T10:05:11.6113880+07:00 0HNGS303DSVLL:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T10:05:11.6120690+07:00 0HNGS303DSVLL:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 3286.9451ms (afa2e885)
+2025-11-05T10:05:11.6121030+07:00 0HNGS303DSVLL:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T10:05:11.6121820+07:00 0HNGS303DSVLL:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 87 - 200 - application/json;+charset=utf-8 3288.3032ms (791a596a)
+2025-11-05T10:05:14.5968500+07:00 0HNGS303DSVLM:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-11-05T10:05:14.5969090+07:00 0HNGS303DSVLM:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:05:14.5969710+07:00 0HNGS303DSVLM:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - - 204 - - 0.1410ms (791a596a)
+2025-11-05T10:05:14.5975500+07:00 0HNGS303DSVLM:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 88 (ca22a1cb)
+2025-11-05T10:05:14.5975770+07:00 0HNGS303DSVLM:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:05:14.5981630+07:00 0HNGS303DSVLM:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T10:05:14.5982210+07:00 0HNGS303DSVLM:00000003 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T10:05:14.7131200+07:00 0HNGS303DSVLM:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T10:05:14.9089980+07:00 0HNGS303DSVLM:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 195.7253ms. (50a9e262)
+2025-11-05T10:05:14.9092690+07:00 0HNGS303DSVLM:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T10:05:14.9098370+07:00 0HNGS303DSVLM:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 311.567ms (afa2e885)
+2025-11-05T10:05:14.9099010+07:00 0HNGS303DSVLM:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T10:05:14.9101100+07:00 0HNGS303DSVLM:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 88 - 200 - application/json;+charset=utf-8 312.5057ms (791a596a)
+2025-11-05T10:05:15.9443480+07:00 0HNGS303DSVLM:00000004 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 87 (ca22a1cb)
+2025-11-05T10:05:15.9444510+07:00 0HNGS303DSVLM:00000004 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:05:15.9453190+07:00 0HNGS303DSVLM:00000004 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T10:05:15.9454560+07:00 0HNGS303DSVLM:00000004 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T10:05:16.1367780+07:00 0HNGS303DSVLM:00000004 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T10:05:16.3355690+07:00 0HNGS303DSVLM:00000004 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 198.6863ms. (50a9e262)
+2025-11-05T10:05:16.3359570+07:00 0HNGS303DSVLM:00000004 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T10:05:16.3367710+07:00 0HNGS303DSVLM:00000004 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 391.2215ms (afa2e885)
+2025-11-05T10:05:16.3368490+07:00 0HNGS303DSVLM:00000004 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T10:05:16.3370370+07:00 0HNGS303DSVLM:00000004 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 87 - 200 - application/json;+charset=utf-8 392.7128ms (791a596a)
+2025-11-05T10:05:17.8749140+07:00 0HNGS303DSVLM:00000005 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 88 (ca22a1cb)
+2025-11-05T10:05:17.8751350+07:00 0HNGS303DSVLM:00000005 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:05:17.8763870+07:00 0HNGS303DSVLM:00000005 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T10:05:17.8765400+07:00 0HNGS303DSVLM:00000005 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T10:05:17.9955070+07:00 0HNGS303DSVLM:00000005 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T10:05:18.1979760+07:00 0HNGS303DSVLM:00000005 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 202.3566ms. (50a9e262)
+2025-11-05T10:05:18.1983060+07:00 0HNGS303DSVLM:00000005 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T10:05:18.1990100+07:00 0HNGS303DSVLM:00000005 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 322.3835ms (afa2e885)
+2025-11-05T10:05:18.1990670+07:00 0HNGS303DSVLM:00000005 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T10:05:18.1992210+07:00 0HNGS303DSVLM:00000005 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 88 - 200 - application/json;+charset=utf-8 324.3394ms (791a596a)
+2025-11-05T10:05:19.6255100+07:00 0HNGS303DSVLN:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-11-05T10:05:19.6255710+07:00 0HNGS303DSVLN:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:05:19.6256450+07:00 0HNGS303DSVLN:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - - 204 - - 0.1592ms (791a596a)
+2025-11-05T10:05:19.6721420+07:00 0HNGS303DSVLN:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 94 (ca22a1cb)
+2025-11-05T10:05:19.6722060+07:00 0HNGS303DSVLN:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:05:19.6726360+07:00 0HNGS303DSVLN:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T10:05:19.6727020+07:00 0HNGS303DSVLN:00000003 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T10:05:19.7491940+07:00 0HNGS303DSVLN:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T10:05:19.8662540+07:00 0HNGS303DSVLN:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 117.0071ms. (50a9e262)
+2025-11-05T10:05:19.8664100+07:00 0HNGS303DSVLN:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T10:05:19.8668290+07:00 0HNGS303DSVLN:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 194.091ms (afa2e885)
+2025-11-05T10:05:19.8668600+07:00 0HNGS303DSVLN:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T10:05:19.8669570+07:00 0HNGS303DSVLN:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 94 - 200 - application/json;+charset=utf-8 194.8017ms (791a596a)
+2025-11-05T10:05:20.1101300+07:00 0HNGS303DSVLN:00000004 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 94 (ca22a1cb)
+2025-11-05T10:05:20.1102890+07:00 0HNGS303DSVLN:00000004 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:05:20.1110960+07:00 0HNGS303DSVLN:00000004 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T10:05:20.1112510+07:00 0HNGS303DSVLN:00000004 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T10:05:20.2588340+07:00 0HNGS303DSVLN:00000004 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T10:05:20.3242250+07:00 0HNGS303DSVLO:00000002 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 94 (ca22a1cb)
+2025-11-05T10:05:20.3242870+07:00 0HNGS303DSVLO:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:05:20.3245940+07:00 0HNGS303DSVLO:00000002 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T10:05:20.3246470+07:00 0HNGS303DSVLO:00000002 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T10:05:20.7357410+07:00 0HNGS303DSVLO:00000002 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T10:05:20.9929310+07:00 0HNGS303DSVLN:00000004 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 734.0144ms. (50a9e262)
+2025-11-05T10:05:20.9932160+07:00 0HNGS303DSVLN:00000004 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T10:05:20.9938040+07:00 0HNGS303DSVLN:00000004 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 882.4342ms (afa2e885)
+2025-11-05T10:05:20.9938850+07:00 0HNGS303DSVLN:00000004 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T10:05:20.9940700+07:00 0HNGS303DSVLN:00000004 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 94 - 200 - application/json;+charset=utf-8 883.9488ms (791a596a)
+2025-11-05T10:05:21.0386450+07:00 0HNGS303DSVLN:00000005 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 97 (ca22a1cb)
+2025-11-05T10:05:21.0387210+07:00 0HNGS303DSVLN:00000005 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:05:21.0392130+07:00 0HNGS303DSVLN:00000005 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T10:05:21.0393460+07:00 0HNGS303DSVLN:00000005 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T10:05:21.0632030+07:00 0HNGS303DSVLO:00000002 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 327.4095ms. (50a9e262)
+2025-11-05T10:05:21.0633670+07:00 0HNGS303DSVLO:00000002 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T10:05:21.0636520+07:00 0HNGS303DSVLO:00000002 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 738.9627ms (afa2e885)
+2025-11-05T10:05:21.0636880+07:00 0HNGS303DSVLO:00000002 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T10:05:21.0637790+07:00 0HNGS303DSVLO:00000002 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 94 - 200 - application/json;+charset=utf-8 739.5503ms (791a596a)
+2025-11-05T10:05:21.2416590+07:00 0HNGS303DSVLO:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 97 (ca22a1cb)
+2025-11-05T10:05:21.2417060+07:00 0HNGS303DSVLO:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:05:21.2419520+07:00 0HNGS303DSVLO:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T10:05:21.2419930+07:00 0HNGS303DSVLO:00000003 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T10:05:21.2783490+07:00 0HNGS303DSVLN:00000005 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T10:05:21.4789610+07:00 0HNGS303DSVLO:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T10:05:21.5178650+07:00 0HNGS303DSVLN:00000005 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 239.463ms. (50a9e262)
+2025-11-05T10:05:21.5180410+07:00 0HNGS303DSVLN:00000005 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T10:05:21.5184110+07:00 0HNGS303DSVLN:00000005 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 478.9953ms (afa2e885)
+2025-11-05T10:05:21.5184430+07:00 0HNGS303DSVLN:00000005 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T10:05:21.5185180+07:00 0HNGS303DSVLN:00000005 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 97 - 200 - application/json;+charset=utf-8 479.8692ms (791a596a)
+2025-11-05T10:05:21.6142240+07:00 0HNGS303DSVLO:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 135.213ms. (50a9e262)
+2025-11-05T10:05:21.6143870+07:00 0HNGS303DSVLO:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T10:05:21.6146940+07:00 0HNGS303DSVLO:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 372.6705ms (afa2e885)
+2025-11-05T10:05:21.6147260+07:00 0HNGS303DSVLO:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T10:05:21.6148090+07:00 0HNGS303DSVLO:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 97 - 200 - application/json;+charset=utf-8 373.1431ms (791a596a)
+2025-11-05T10:05:26.9703380+07:00 0HNGS303DSVLP:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-11-05T10:05:26.9713160+07:00 0HNGS303DSVLP:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:05:26.9716480+07:00 0HNGS303DSVLP:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 - - - 204 - - 1.4242ms (791a596a)
+2025-11-05T10:05:26.9727760+07:00 0HNGS303DSVLQ:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - (ca22a1cb)
+2025-11-05T10:05:26.9750130+07:00 0HNGS303DSVLQ:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:05:26.9752790+07:00 0HNGS303DSVLQ:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - - 204 - - 2.7030ms (791a596a)
+2025-11-05T10:05:26.9947890+07:00 0HNGS303DSVLP:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-11-05T10:05:26.9949420+07:00 0HNGS303DSVLP:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:05:27.0040580+07:00 0HNGS303DSVLQ:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - (ca22a1cb)
+2025-11-05T10:05:27.0042240+07:00 0HNGS303DSVLQ:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-05T10:05:27.0052640+07:00 0HNGS303DSVLQ:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-11-05T10:05:27.0055520+07:00 0HNGS303DSVLQ:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-11-05T10:05:26.9977900+07:00 0HNGS303DSVLP:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (500cc934)
+2025-11-05T10:05:27.0566000+07:00 0HNGS303DSVLP:00000003 [INF] Route matched with "{action = \"GetDataSearch\", controller = \"ProduceTraceability\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.Commons.PaginatedResult`1[System.Object]]]] GetDataSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTraceabilityController" ("WebAPI"). (122b2fdf)
+2025-11-05T10:05:27.1769660+07:00 0HNGS303DSVLP:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T10:05:27.2969110+07:00 0HNGS303DSVLP:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 119.9008ms. (50a9e262)
+2025-11-05T10:05:27.2970190+07:00 0HNGS303DSVLP:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T10:05:27.2972460+07:00 0HNGS303DSVLP:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)" in 240.5293ms (afa2e885)
+2025-11-05T10:05:27.2972680+07:00 0HNGS303DSVLP:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTraceabilityController.GetDataSearch (WebAPI)"' (99874f2b)
+2025-11-05T10:05:27.2976250+07:00 0HNGS303DSVLP:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTraceability/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 302.8501ms (791a596a)
+2025-11-05T10:05:27.3261680+07:00 0HNGS303DSVLQ:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-05T10:05:27.3268810+07:00 0HNGS303DSVLQ:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-11-05T10:05:27.3331860+07:00 0HNGS303DSVLQ:00000003 [INF] Executed DbCommand ("6"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-11-05T10:05:27.3574750+07:00 0HNGS303DSVLQ:00000003 [INF] Executed DbCommand ("23"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-11-05T10:05:27.3877050+07:00 0HNGS303DSVLQ:00000003 [INF] Executed DbCommand ("29"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-11-05T10:05:27.3932490+07:00 0HNGS303DSVLQ:00000003 [INF] Executed DbCommand ("5"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-11-05T10:05:27.3934760+07:00 0HNGS303DSVLQ:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 67.2758ms. (50a9e262)
+2025-11-05T10:05:27.3935800+07:00 0HNGS303DSVLQ:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-05T10:05:27.3939320+07:00 0HNGS303DSVLQ:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 388.3521ms (afa2e885)
+2025-11-05T10:05:27.3939530+07:00 0HNGS303DSVLQ:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-11-05T10:05:27.3943170+07:00 0HNGS303DSVLQ:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTraceability - - - 200 - application/json;+charset=utf-8 390.2671ms (791a596a)

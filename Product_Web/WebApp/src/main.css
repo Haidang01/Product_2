@@ -1,0 +1,37 @@
+/* global style */
+.swal2-container {
+  z-index: 9999 !important;
+}
+.react-toggle-track-check {
+  color: #ffffff;
+  font-size: 13px;
+  top: 12px;
+  left: 5px;
+  font-weight: 500;
+}
+.toggle.react-toggle--checked .react-toggle-track {
+  background-color: #1b82ec;
+}
+.react-toggle--checked .react-toggle-thumb {
+  left: 35px;
+}
+.react-toggle-track {
+  width: 60px;
+  height: 25px;
+  background-color: #dee2e6;
+  border: none;
+}
+.react-toggle-thumb {
+  background-color: #e9ecef;
+  border: none;
+}
+
+:not(:root):fullscreen::backdrop {
+  background-color: rgba(0, 0, 0, 0.8); /* Nền tối mờ */
+  backdrop-filter: blur(5px); /* Hiệu ứng làm mờ */
+}
+.react-toggle-track-x {
+  font-size: 13px;
+  top: 12px;
+  right: 15px;
+}

@@ -1,0 +1,373 @@
+﻿@using System.Globalization
+@using Libs.Constants;
+@using Microsoft.Extensions.Localization
+@using HD_WebComponents.Models;
+@using WebApplication.Helpers
+@using static Libs.Constants.SCREENS
+@using static Libs.Constants.ACTIONS
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer localizer
+@{
+    ViewData["Title"] = "Stock Report";
+    var langHelper = LanguageHelper.GetLanguageComponents();
+
+    //Columns init
+    List<ColumnModel> columns = new List<ColumnModel>
+    {
+        new ColumnModel (name:"ID", header:"#", searchVisible:false),
+        new ColumnModel (name:"Period", header:localizer.GetString("Period")),
+        new ColumnModel (name:"ProductCode", header:localizer.GetString("ProductCode")),
+        new ColumnModel (name:"ProductName", header:localizer.GetString("ProductName")),
+        new ColumnModel (name:"StartQty", header:localizer.GetString("StartQty")),
+        new ColumnModel (name:"Quantity", header:localizer.GetString("Quantity")),
+        new ColumnModel (name:"QuantityNG", header:localizer.GetString("QuantityNG")),
+        new ColumnModel (name:"QuantityShip", header:localizer.GetString("QuantityShip")),
+        new ColumnModel (name:"EndQty", header:localizer.GetString("EndQty")),
+        new ColumnModel (name:"Warehouse", header:localizer.GetString("Warehouse")),
+        new ColumnModel (name:"Factory", header:localizer.GetString("Factory")),
+        new ColumnModel (name:"Department", header:localizer.GetString("Department")),
+    };
+
+    //SearchArea init
+    SearchAreaModel searchArea = new SearchAreaModel(columns: columns);
+    searchArea.AddButton(text: @langHelper.Search, isModalTarget: true, iconClass: "fa fa-search");
+    searchArea.SetOnLoad(requestUrl: $"/StockReportInventory/Search");
+
+    //Table init
+    TableModel tableComponent = new TableModel(columns: columns, searchArea: searchArea);
+    tableComponent.SetOnDelete($"/StockReportInventory/Delete");
+
+    
+}
+@await Component.InvokeAsync("SearchArea", searchArea)
+@await Component.InvokeAsync("Table", tableComponent)
+
+
+@*<div class="row">
+    <div class="col-12">
+        <div class="card m-b-20">
+            <div class="card-body">
+                <form id="searchForm" method="post">
+                    <div class="col-lg-8">
+                        <div class="form-group row">
+                            <div class="col-sm-3">
+                                <select class="form-control" id="ItemCode" name="ItemCode">
+                                    <option value="Period">@localizer["Period"]</option>
+                                    <option value="ProductCode">@localizer["ProductCode"]</option>
+                                    <option value="ProductName">@localizer["ProductName"]</option>
+                                    <option value="StartQty">@localizer["StartQty"]</option>
+                                    <option value="Quantity">@localizer["Quantity"]</option>
+                                    <option value="QuantityNG">@localizer["QuantityNG"]</option>
+                                    <option value="QuantityShip">@localizer["QuantityShip"]</option>
+                                    <option value="EndQty">@localizer["EndQty"]</option>
+                                    <option value="WarehouseName">@localizer["Warehouse"]</option>
+                                </select>
+                            </div>
+
+                            <div class="col-sm-1 form-control" style="border: none;">
+                                <input type="checkbox" id="swNegation" name="Negation" switch="none" />
+                                <label for="swNegation" data-on-label="NOT" data-off-label=""></label>
+                            </div>
+
+                            <div class="col-sm-2">
+                                <select class="form-control" id="Comparison" name="Comparison">
+                                    <option value="Equal">@langHelper.equal</option>
+                                    <option value="StartWith">@langHelper.startWith</option>
+                                    <option value="EndWith">@langHelper.endWith</option>
+                                    <option value="Like">@langHelper.like</option>
+                                    <option value="GreaterOrEqual">@langHelper.greaterOrEqual</option>
+                                    <option value="Greater">@langHelper.greater</option>
+                                    <option value="LessOrEqual">@langHelper.lessOrEqual</option>
+                                    <option value="Less">@langHelper.less</option>
+                                </select>
+                            </div>
+
+                            <div class="col-sm-4">
+                                <input type="text" class="form-control" id="ItemValue" name="ItemValue" required data-parsley-required-message="@langHelper.required" placeholder="@langHelper.searchPlaceholder" autocomplete="off" />
+                            </div>
+
+                            <div class="col-sm-2">
+                                <button type="submit" class="btn btn-primary waves-effect waves-light">
+                                    <i class="fa fa-bolt"></i>&nbsp;@langHelper.quickSearch
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div>
+                            <button type="button" data-toggle="modal" data-target="#searchModal" class="btn btn-primary waves-effect waves-light">
+                                <i class="fa fa-search"></i>&nbsp;@langHelper.Search
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card m-b-20">
+            <div class="card-body">
+                <table id="datatable" class="table table-bordered display nowrap" style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                    <thead>
+                        <tr style="text-align: center;">
+                            <th>#</th>
+                            <th style="text-align: center !important;">@localizer["Period"]</th>
+                            <th>@localizer["ProductCode"]</th>
+                            <th>@localizer["ProductName"]</th>
+                            <th style="text-align: center !important;">@localizer["StartQty"]</th>
+                            <th style="text-align: center !important;">@localizer["Quantity"]</th>
+                            <th style="text-align: center !important;">@localizer["QuantityNG"]</th>
+                            <th style="text-align: center !important;">@localizer["QuantityShip"]</th>
+                            <th style="text-align: center !important;">@localizer["EndQty"]</th>
+                            <th>@localizer["Warehouse"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- search modal content -->
+<div class="modal bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="searchModal" id="searchModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="row modal-title mt-0">
+                    <div class="form-control col-sm-8" style="border: none;">
+                        <label>@langHelper.whereCondition</label>
+                    </div>
+                    <div class="form-control col-sm-2" style="border: none;">
+                        <input type="checkbox" id="switch111" switch="success" checked />
+                        <label for="switch111" data-on-label="AND" data-off-label="OR"></label>
+                    </div>
+                </div>
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+            </div>
+
+            <form id="searchForm" method="post">
+                <div class="modal-body">
+                    <div class="row">
+                        <table id="dtSearch" class="table table-bordered nowrap" style="border-collapse: collapse; border-spacing: 0; width: 100%; text-align: center;">
+                            <thead>
+                                <tr>
+                                    <th>@langHelper.item</th>
+                                    <th>@langHelper.value</th>
+                                    <th>@langHelper.negation</th>
+                                    <th>@langHelper.comparison</th>
+                                    <th>#</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (int i = 1; i < 10; i++)
+                                {
+                                    <tr>
+                                        <td>
+                                            <select class="form-control">
+                                                <option value="Period">@localizer["Period"]</option>
+                                                <option value="ProductCode">@localizer["ProductCode"]</option>
+                                                <option value="ProductName">@localizer["ProductName"]</option>
+                                                <option value="StartQty">@localizer["StartQty"]</option>
+                                                <option value="Quantity">@localizer["Quantity"]</option>
+                                                <option value="QuantityNG">@localizer["QuantityNG"]</option>
+                                                <option value="QuantityShip">@localizer["QuantityShip"]</option>
+                                                <option value="EndQty">@localizer["EndQty"]</option>
+                                                <option value="WarehouseName">@localizer["Warehouse"]</option>
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <input type="text" class="form-control" id="ItemValue+@i" name="ItemValue" placeholder="@langHelper.searchPlaceholder" autocomplete="off" />
+                                        </td>
+                                        <td>
+                                            <div class="form-control" style="border: none;">
+                                                <input type="checkbox" id="switch1 +@i" switch="none" />
+                                                <label for="switch1 +@i" data-on-label="NOT" data-off-label=""></label>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <select class="form-control">
+                                                <option value="Equal">@langHelper.equal</option>
+                                                <option value="StartWith">@langHelper.startWith</option>
+                                                <option value="EndWith">@langHelper.endWith</option>
+                                                <option value="Like">@langHelper.like</option>
+                                                <option value="GreaterOrEqual">@langHelper.greaterOrEqual</option>
+                                                <option value="Greater">@langHelper.greater</option>
+                                                <option value="LessOrEqual">@langHelper.lessOrEqual</option>
+                                                <option value="Less">@langHelper.less</option>
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <a href="javascript:void(0);"> <i class="fa fa-trash"> </i></a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary waves-effect" data-dismiss="modal">@langHelper.Close</button>
+                    <button type="submit" class="btn btn-primary waves-effect waves-light">@langHelper.Search</button>
+                </div>
+            </form>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->*@
+@section Scripts
+    {
+    <script>
+        $(document).ready(function() {
+            QuickSearch();
+
+            $('#searchForm').parsley().on('form:success', function() {
+                QuickSearch();
+            });
+            $("#searchForm").submit(function(e) {
+                e.preventDefault();
+            });
+
+        });
+        function LoadData(dataApi) {
+            var isVisible = true;
+            $('#@tableComponent.Id').DataTable({
+                destroy: true,
+                ordering: false,
+                searching: false,
+                scrollX: true,
+                language: {
+                    lengthMenu: '@langHelper.dt_lang_lengthMenu',
+                    zeroRecords: '@langHelper.dt_lang_zeroRecords',
+                    info: '@langHelper.dt_lang_info',
+                    infoEmpty: '@langHelper.dt_lang_infoEmpty',
+                    infoFiltered: '@langHelper.dt_lang_infoFiltered',
+                    search: '@langHelper.dt_lang_search',
+                    paginate: {
+                        previous: '@langHelper.dt_lang_paginate_previous',
+                        next: '@langHelper.dt_lang_paginate_next',
+                    }
+                },
+                data: dataApi,
+                columns: [
+                    {
+                        data: 'id',
+                        render: function (data) {
+                            var actionDetail = "";
+                            actionDetail += AddButtonDelete('Delete(' + data + ')');
+                            return actionDetail
+                        }
+                    },
+                    { data: 'period' },
+                    { data: 'productCode' },
+                    { data: 'productName' },
+                    { data: 'startQty' },
+                    { data: 'stockInQty' },
+                    { data: 'quantityNG' },
+                    { data: 'stockOutQty' },
+                    { data: 'endQty' },
+                    { data: 'warehouse' },
+                    { data: 'factory' },
+                    { data: 'department' },
+                ],
+                columnDefs: [
+                    { className: "text-right", targets: [1, 4, 5, 6, 7, 8] },
+                    { className: "text-center", targets: [0] },
+                ]
+            });
+        }
+        //function QuickSearch() {
+        //    var searchData = $("#searchForm").serialize();
+        //    const dataRes = CallWebApi('POST', '/StockReportInventory/Search', searchData, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+        //    const dataApi = dataRes.responseJSON.data;
+
+        //    $('#datatable').DataTable({
+        //        destroy: true,
+        //        ordering: false,
+        //        scrollX: true,
+        //        language: {
+        //            lengthMenu: '@langHelper.dt_lang_lengthMenu',
+        //            zeroRecords: '@langHelper.dt_lang_zeroRecords',
+        //            info: '@langHelper.dt_lang_info',
+        //            infoEmpty: '@langHelper.dt_lang_infoEmpty',
+        //            infoFiltered: '@langHelper.dt_lang_infoFiltered',
+        //            search: '@langHelper.dt_lang_search',
+        //            paginate: {
+        //                previous: '@langHelper.dt_lang_paginate_previous',
+        //                next: '@langHelper.dt_lang_paginate_next',
+        //            }
+        //        },
+        //        data: dataApi,
+        //        columns: [
+        //            {
+        //                data: 'id',
+        //                render: function (data) {
+        //                    var actionDetail = "";
+        //                    //actionDetail += AddButtonEdit('ShowEditModal(' + data + ')');
+        //                    actionDetail += AddButtonDelete('Delete(' + data + ')');
+        //                    return actionDetail
+        //                }
+        //            },
+        //            { data: 'period' },
+        //            { data: 'productCode' },
+        //            { data: 'productName' },
+        //            { data: 'startQty' },
+        //            { data: 'stockInQty' },
+        //            { data: 'quantityNG' },
+        //            { data: 'stockOutQty' },
+        //            { data: 'endQty' },
+        //            { data: 'warehouse' },
+        //        ],
+        //        columnDefs: [
+        //            { className: "text-right", targets: [1, 4, 5, 6, 7, 8] },
+        //            { className: "text-center", targets: [0] },
+        //        ]
+        //    });
+        //};
+
+        //function Delete(id) {
+        //    swal({
+        //        title: '@langHelper.swal_msg_delete_confirm_title',
+        //        text: '@langHelper.swal_msg_delete_confirm_text',
+        //        type: '@langHelper.swal_msg_warning_type',
+        //        showCancelButton: true,
+        //        confirmButtonClass: 'btn btn-success',
+        //        cancelButtonClass: 'btn btn-danger m-l-10',
+        //        cancelButtonText: '@langHelper.swal_msg_delete_confirm_cancelButtonText',
+        //        confirmButtonText: '@langHelper.swal_msg_delete_confirm_confirmButtonText',
+        //    }).then(function() {
+        //        const dataRes = CallWebApi('GET', '/StockReportInventory/Delete?id=' + id, null, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+        //        const dataApi = dataRes.responseJSON;
+
+        //        if (dataApi.responseCode == 200) {
+        //            QuickSearch();
+
+        //            swal({
+        //                title: '@langHelper.swal_msg_delete_success_title',
+        //                text: '@langHelper.swal_msg_delete_success_text',
+        //                timer: 2000,
+        //                type: '@langHelper.swal_msg_success_type',
+        //            }).then(
+        //                function() {
+        //                },
+        //                // handling the promise rejection
+        //                function(dismiss) {
+        //                    if (dismiss === 'timer') {
+        //                    }
+        //                }
+        //            );
+        //        } else {
+        //            swal({
+        //                title: '@langHelper.swal_msg_failure_title',
+        //                text: '@langHelper.swal_msg_delete_failure_text',
+        //                type: '@langHelper.swal_exception_type',
+        //            })
+        //        }
+        //    }, function(dismiss) {
+        //    });
+        //};
+    </script>
+    }

@@ -1,0 +1,1 @@
+2025-11-18T13:14:51.2032370+07:00  [WRN] "The application is trying to access the ASP.NET Core developer certificate key. A prompt might appear to ask for permission to access the key. When that happens, select 'Always Allow' to grant 'dotnet' access to the certificate key in the future." (31656512)

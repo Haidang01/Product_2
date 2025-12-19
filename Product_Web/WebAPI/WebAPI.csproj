@@ -1,0 +1,278 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net6.0</TargetFramework>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Compile Remove="Logs\**" />
+        <Compile Remove="Templates\Masters\Export\**" />
+        <Compile Remove="Templates\System\Export\**" />
+        <Content Remove="Logs\**" />
+        <Content Remove="Templates\Masters\Export\**" />
+        <Content Remove="Templates\System\Export\**" />
+        <EmbeddedResource Remove="Logs\**" />
+        <EmbeddedResource Remove="Templates\Masters\Export\**" />
+        <EmbeddedResource Remove="Templates\System\Export\**" />
+        <None Remove="Logs\**" />
+        <None Remove="Templates\Masters\Export\**" />
+        <None Remove="Templates\System\Export\**" />
+        <Compile Remove="Controllers\MasterDepartmentController.cs" />
+        <Compile Remove="Controllers\ProduceInController.cs" />
+        <Compile Remove="Controllers\ProduceInDetailController.cs" />
+        <Compile Remove="Controllers\ProduceInDetailQAController.cs" />
+        <Compile Remove="Controllers\ProduceRetrievalController.cs" />
+        <Compile Remove="Controllers\ProduceRobotController.cs" />
+        <Compile Remove="Controllers\PurchaseInController.cs" />
+        <Compile Remove="Controllers\PurchaseInDetailController.cs" />
+        <Compile Remove="Controllers\PurchaseInQADetailController.cs" />
+        <Compile Remove="Controllers\PurchaseReturnController.cs" />
+        <Compile Remove="Controllers\PurchaseReturnDetailController.cs" />
+        <Compile Remove="Controllers\SaleOutController.cs" />
+        <Compile Remove="Controllers\SaleOutDetailController.cs" />
+        <Compile Remove="Controllers\ServerPublicController.cs" />
+        <Compile Remove="Controllers\StockProductController.cs" />
+        <Compile Remove="Services\MasterDepartmentService.cs" />
+        <Compile Remove="Services\ProduceInDetailQAService.cs" />
+        <Compile Remove="Services\ProduceInDetailService.cs" />
+        <Compile Remove="Services\ProduceInService.cs" />
+        <Compile Remove="Services\ProduceRetrievalServices.cs" />
+        <Compile Remove="Services\ProduceRobotServices.cs" />
+        <Compile Remove="Services\PurchaseInDetailQAServices.cs" />
+        <Compile Remove="Services\PurchaseInDetailService.cs" />
+        <Compile Remove="Services\PurchaseInService.cs" />
+        <Compile Remove="Services\PurchaseReturnDetailService.cs" />
+        <Compile Remove="Services\PurchaseReturnService.cs" />
+        <Compile Remove="Services\SaleOutDetailService.cs" />
+        <Compile Remove="Services\SaleOutService.cs" />
+        <Compile Remove="Services\ServerPublicService.cs" />
+        <Compile Remove="Services\StockProductService.cs" />
+        <Content Include="Templates\User\Import\NhomPhanQuyen.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
+        <Content Include="Templates\User\Import\TaiKhoanHeThong.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
+        <EmbeddedResource Update="Resources\LocalizaMessages.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>LocalizaMessages.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <Compile Update="Resources\LocalizaMessages.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>LocalizaMessages.resx</DependentUpon>
+        </Compile>
+        <EmbeddedResource Update="Resources\LocalizaMessages.ja-JP.resx">
+          <Generator>ResXFileCodeGenerator</Generator>
+          <LastGenOutput>LocalizaMessages.ja-JP.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <Compile Update="Resources\LocalizaMessages.ja-JP.Designer.cs">
+          <DesignTime>True</DesignTime>
+          <AutoGen>True</AutoGen>
+          <DependentUpon>LocalizaMessages.ja-JP.resx</DependentUpon>
+        </Compile>
+        <EmbeddedResource Update="Resources\LocalizaMessages.vi-VN.resx">
+          <Generator>ResXFileCodeGenerator</Generator>
+          <LastGenOutput>LocalizaMessages.vi-VN.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <Compile Update="Resources\LocalizaMessages.vi-VN.Designer.cs">
+          <DesignTime>True</DesignTime>
+          <AutoGen>True</AutoGen>
+          <DependentUpon>LocalizaMessages.vi-VN.resx</DependentUpon>
+        </Compile>
+        <None Update="Templates\BusinessFunction\Export\SaleOrder.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\BusinessFunction\Import\MasterProductProcess.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\BusinessFunction\Import\ProduceInstruction.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\BusinessFunction\Import\ProduceIn.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\BusinessFunction\Import\PurchaseIn.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\BusinessFunction\Import\PurchaseOrder.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\BusinessFunction\Import\SaleOrder.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\BusinessFunction\Import\SaleOut.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\BusinessFunction\Import\StockTransfer.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\Masters\Import\MasterCustomerVendor.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\Masters\Import\MasterLocation.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\Masters\Import\MasterDepartment.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\Masters\Import\MasterItem.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\Masters\Import\MasterMachine.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\Masters\Import\MasterFactory.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\Masters\Import\MasterMold.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\Masters\Import\MasterProcess.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\Masters\Import\MasterProduceTime.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\Masters\Import\MasterProductPrintLabel.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\Masters\Import\MasterProductProcess.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\Masters\Import\MasterProductProcessTemplate.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\Masters\Import\MasterWorkCenter.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\Masters\Import\MasterPurchasePrice.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\Masters\Import\MasterSalePrice.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\Stock\StockFirst.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\System\Import\Export.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\System\Import\SearchArea.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\System\Import\Upload.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\System\Import\Upsert.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\System\Import\View.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\Masters\Import\MasterBom.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\Masters\Import\MasterProductGroup.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\Masters\Import\MasterError.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\Masters\Import\MasterProductType.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\System\Import\SystemMenu.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Dapper" Version="2.1.35" />
+        <PackageReference Include="EPPlus" Version="4.5.3.3" />
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="6.0.25" />
+        <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="6.0.25" />
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.11.0" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="6.0.25" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="6.0.25">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="6.0.25" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="6.0.25">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="PDFsharp" Version="6.1.1" />
+        <PackageReference Include="QRCoder" Version="1.3.9" />
+        <PackageReference Include="QuestPDF" Version="2024.3.0" />
+        <PackageReference Include="Serilog.Extensions.Logging.File" Version="3.0.0" />
+        <PackageReference Include="Swashbuckle.AspNetCore.Annotations" Version="6.5.0" />
+        <PackageReference Include="Swashbuckle.AspNetCore.Swagger" Version="6.5.0" />
+        <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="6.5.0" />
+        <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="6.5.0" />
+        <PackageReference Include="System.Drawing.Common" Version="6.0.0" />
+        <PackageReference Include="System.Management" Version="8.0.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Libs\Libs.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Reference Include="HD_CsvHelper">
+            <HintPath>Libs\HD_CsvHelper.dll</HintPath>
+        </Reference>
+        <Reference Include="HD_ExcelHelper">
+            <HintPath>Libs\HD_ExcelHelper.dll</HintPath>
+        </Reference>
+        <Reference Include="HD_Helpers">
+            <HintPath>Libs\HD_Helpers.dll</HintPath>
+        </Reference>
+        <Reference Include="HD_QRCodeHelper">
+            <HintPath>Libs\HD_QRCodeHelper.dll</HintPath>
+        </Reference>
+        <Reference Include="HD_WebHelper">
+            <HintPath>Libs\HD_WebHelper.dll</HintPath>
+        </Reference>
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Update="Helpers\HD_ExcelHelper.dll">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Helpers\HD_Helpers.dll">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Helpers\HD_QRCodeHelper.dll">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Helpers\HD_WebComponents.dll">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Helpers\HD_WebHelper.dll">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\BusinessFunction\Export\ProduceInstruction.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\BusinessFunction\Export\ProduceInstructionPrint.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\BusinessFunction\Export\PurchaseOrder.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\BusinessFunction\Export\PurchaseOrderPrint.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Templates\System\Import\SystemTranslate.xlsx">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+    </ItemGroup>
+
+    <ProjectExtensions><VisualStudio><UserProperties properties_4launchsettings_1json__JsonSchema="https://api.app-prg1.zerops.io/api/rest/public/settings/import-project-yml-json-schema.json" /></VisualStudio></ProjectExtensions>
+</Project>

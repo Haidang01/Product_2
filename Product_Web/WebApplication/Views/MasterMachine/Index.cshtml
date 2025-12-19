@@ -1,0 +1,266 @@
+﻿@using System.Globalization
+@using Libs.Constants
+@using Microsoft.Extensions.Localization
+@using WebApplication.Helpers
+@using HD_WebComponents.Models
+@using static Libs.Constants.SCREENS
+@using static Libs.Constants.ACTIONS
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer localizer
+@{
+    ViewData["Title"] = "Master Machine";
+    var langHelper = LanguageHelper.GetLanguageComponents();
+    var screenName = MasterMachine;
+
+    //Columns init
+    List<ColumnModel> columns = new List<ColumnModel>
+    {
+        new ColumnModel (name:"ID", header:"#", searchVisible:false),
+        new ColumnModel (name:"MachineCode", header:localizer.GetString("MachineCode")),
+        new ColumnModel (name:"MachineName", header:localizer.GetString("MachineName")),
+        new ColumnModel (name:"Factory", header:localizer.GetString("Factory")),
+        new ColumnModel (name:"Department", header:localizer.GetString("Department")),
+        new ColumnModel (name:"MachineStatusCode", header:localizer.GetString("MachineStatusCode"), searchVisible:false)
+    };
+
+    //SearchArea init
+    SearchAreaModel searchArea = new SearchAreaModel(columns: columns);
+    searchArea.AddButton(text: @langHelper.Search, isModalTarget: true, iconClass: "fa fa-search");
+    searchArea.AddButton(text: @langHelper.Add, onClick: "ShowAddModal()", iconClass: "fa fa-plus");
+    searchArea.AddButton(text: langHelper.DownloadTemplate, onClick: "DownloadTemplate()", iconClass: "fas fa-download", allowAction: SystemPermission.CheckAction(MasterMachine, DownloadTemplate));
+    searchArea.AddButton(text: langHelper.UploadData, onClick: "ShowModalUpload()", iconClass: "fas fa-upload", allowAction: SystemPermission.CheckAction(MasterMachine, UploadData));
+
+    searchArea.SetOnLoad(requestUrl: $"/MasterMachine/Search");
+
+    //Table init
+    TableModel tableComponent = new TableModel(columns: columns, searchArea: searchArea);
+    tableComponent.SetOnDelete($"/MasterMachine/Delete");
+
+    //Controls for Modal Add, Edit
+    var controlMachineCode = new ControlModel(name: "MachineCode", header: localizer.GetString("MachineCode"), isRequired: true);
+    var controlMachineName = new ControlModel(name: "MachineName", header: localizer.GetString("MachineName"), isRequired: true);
+    var controlEMachineCode = new ControlModel(name: "MachineCode", header: localizer.GetString("MachineCode"), isReadonly: true);
+
+    //Modal Add: Init
+    ModalModel modalAdd = new ModalModel(modalName: "Add", type:ModalType.Add, header: @langHelper.Add);
+    modalAdd.AddRow(controlMachineCode, controlMachineName);
+    modalAdd.SetOnSubmit(requestUrl: $"/MasterMachine/Upsert");
+
+    //Modal Edit: Init
+    ModalModel modalEdit = new ModalModel(modalName: "Edit", type:ModalType.Edit, header: @langHelper.Edit, controlPrefixId: "e");
+    modalEdit.AddHiddenControl(name: "Id");
+    modalEdit.AddRow(controlEMachineCode, controlMachineName);
+    modalEdit.SetOnSubmit(requestUrl: $"/MasterMachine/Upsert");
+
+    ModalModel modalUploadData = new ModalModel(modalName: "Upload", type: ModalType.UploadFile, header: @langHelper.UploadData);
+    var controlSelectFile_Upload = new ControlModel(id: "SelectFile_Upload", name: "File", header: @langHelper.FileUpload, type: ControlType.ChooseFile, fileAccept: ".xlsx", isRequired: true);
+    modalUploadData.AddRow(controlSelectFile_Upload);
+    modalUploadData.SetOnSubmit(requestUrl: "/MasterMachine/UploadData");
+}
+@await Component.InvokeAsync("SearchArea", searchArea)
+@await Component.InvokeAsync("Table", tableComponent)
+@await Component.InvokeAsync("Modal", modalAdd)
+@await Component.InvokeAsync("Modal", modalEdit)
+@await Component.InvokeAsync("Modal", modalUploadData)
+
+@section Scripts
+    {
+    <script>
+        function LoadData(dataApi) {
+            $('#@tableComponent.Id').DataTable({
+                destroy: true,
+                searching: false,
+                ordering: false,
+                scrollX: true,
+                language: {
+                    lengthMenu: '@langHelper.dt_lang_lengthMenu',
+                    zeroRecords: '@langHelper.dt_lang_zeroRecords',
+                    info: '@langHelper.dt_lang_info',
+                    infoEmpty: '@langHelper.dt_lang_infoEmpty',
+                    infoFiltered: '@langHelper.dt_lang_infoFiltered',
+                    search: '@langHelper.dt_lang_search',
+                    paginate: {
+                        previous: '@langHelper.dt_lang_paginate_previous',
+                        next: '@langHelper.dt_lang_paginate_next',
+                    }
+                },
+                data: dataApi,
+                columns: [
+                    {
+                        data: 'id',
+                        render: function (data) {
+                            // return '<a href="javascript:void(0);" onclick = "ShowEditModal(' + data + ')" > <i class="fas fa-pencil-alt" > </i></a >'
+                            //     + '<a href="javascript:void(0);" onclick = "Delete(' + data + ')" class="sa-warning" > <i class="fa fa-trash" > </i></a >'
+                            var actionDetail = "";
+                            actionDetail += AddButtonEdit('ShowEditModal(' + data + ')');
+                            actionDetail += AddButtonDelete('Delete(' + data + ')');
+                            return actionDetail
+                        }
+                    },
+                    { data: 'machineCode' },
+                    { data: 'machineName' },
+                    { data: 'factory' },
+                    { data: 'department' },
+                    { data: 'machineStatusCode' },
+                ],
+                columnDefs: [
+                    { className: "text-center", targets: [0] },
+                ]
+            });
+        }
+
+        // function QuickSearch() {
+        //     var searchData = $("#searchForm").serialize();
+        //     const dataRes = CallWebApi('POST', '/MasterMachine/Search', searchData, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+        //     const dataApi = dataRes.responseJSON.data;
+        // };
+
+        function ShowAddModal() {
+            $("#@modalAdd.ModalName").modal('show');
+        };
+
+        function ShowEditModal(id) {
+            const dataRes = CallWebApi('GET', '/MasterMachine/Detail?Id=' + id, null, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+            const data = dataRes.responseJSON.data;
+            if (data != null) {
+
+                $("#eId").val(data.id);
+                $("#eMachineCode").val(data.machineCode);
+                $("#eMachineName").val(data.machineName);
+
+                $("#@modalEdit.ModalName").modal('show');
+            }
+        };
+
+        function ShowModalUpload() {
+            $("#@modalUploadData.ModalName").modal('show');
+        }
+
+        function DownloadTemplate() {
+            const dataRes = CallWebApi('GET', '/@screenName/DownloadTemplate', null, 'application/json;charset=UTF-8', 'json');
+            const dataApi = JSON.parse(dataRes.responseText);
+
+            if (dataApi.responseCode == 200) {
+                const excelBase64Data = dataApi.data;
+                const newFileName = "@FilePaths.MasterMachine";
+                ExportExcel(newFileName, excelBase64Data);
+
+            } else {
+                swal({
+                    title: '@langHelper.swal_msg_failure_title',
+                    text: dataApi.message,
+                    type: '@langHelper.swal_exception_type',
+                });
+            }
+        }
+        // function AddNew() {
+        //     var data = $("#addForm").serialize();
+        //     const dataRes = CallWebApi('POST', '/MasterMachine/Upsert', data, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+        //     const dataApi = dataRes.responseJSON;
+
+        //     if (dataApi.responseCode == 200) {
+        //         QuickSearch();
+
+        //         swal({
+        //             title: '@langHelper.swal_msg_success_title',
+        //             text: '@langHelper.swal_msg_add_success_text',
+        //             timer: 2000,
+        //             type: '@langHelper.swal_msg_success_type',
+        //         }).then(
+        //             function() {
+        //             },
+        //             // handling the promise rejection
+        //             function(dismiss) {
+        //                 if (dismiss === 'timer') {
+        //                 }
+        //             }
+        //         );
+
+        //         $("#addModal").modal('hide');
+        //     } else {
+        //         swal({
+        //             title: '@langHelper.swal_msg_failure_title',
+        //             //text: '@langHelper.swal_msg_add_failure_text',
+        //             text: dataApi.message,
+        //             type: '@langHelper.swal_exception_type',
+        //         })
+        //     }
+        // };
+
+        // function Edit() {
+        //     var data = $("#editForm").serialize();
+        //     const dataRes = CallWebApi('POST', '/MasterMachine/Upsert', data, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+        //     const dataApi = dataRes.responseJSON;
+
+        //     if (dataApi.responseCode == 200) {
+        //         QuickSearch();
+
+        //         swal({
+        //             title: '@langHelper.swal_msg_success_title',
+        //             text: '@langHelper.swal_msg_edit_success_text',
+        //             timer: 2000,
+        //             type: '@langHelper.swal_msg_success_type',
+        //         }).then(
+        //             function() {
+        //             },
+        //             // handling the promise rejection
+        //             function(dismiss) {
+        //                 if (dismiss === 'timer') {
+        //                 }
+        //             }
+        //         );
+
+        //         $("#editModal").modal('hide');
+        //     } else {
+        //         swal({
+        //             title: '@langHelper.swal_msg_failure_title',
+        //             //text: '@langHelper.swal_msg_edit_failure_text',
+        //             text: dataApi.message,
+        //             type: '@langHelper.swal_exception_type',
+        //         });
+        //     }
+        // };
+
+        // function Delete(id) {
+        //     swal({
+        //         title: '@langHelper.swal_msg_delete_confirm_title',
+        //         text: '@langHelper.swal_msg_delete_confirm_text',
+        //         type: '@langHelper.swal_msg_warning_type',
+        //         showCancelButton: true,
+        //         confirmButtonClass: 'btn btn-success',
+        //         cancelButtonClass: 'btn btn-danger m-l-10',
+        //         cancelButtonText: '@langHelper.swal_msg_delete_confirm_cancelButtonText',
+        //         confirmButtonText: '@langHelper.swal_msg_delete_confirm_confirmButtonText',
+        //     }).then(function() {
+        //         const dataRes = CallWebApi('GET', '/MasterMachine/Delete?Id=' + id, null, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+        //         const dataApi = dataRes.responseJSON;
+
+        //         if (dataApi.responseCode == 200) {
+        //             QuickSearch();
+
+        //             swal({
+        //                 title: '@langHelper.swal_msg_delete_success_title',
+        //                 text: '@langHelper.swal_msg_delete_success_text',
+        //                 timer: 2000,
+        //                 type: '@langHelper.swal_msg_success_type',
+        //             }).then(
+        //                 function() {
+        //                 },
+        //                 // handling the promise rejection
+        //                 function(dismiss) {
+        //                     if (dismiss === 'timer') {
+        //                     }
+        //                 }
+        //             );
+        //         } else {
+        //             swal({
+        //                 title: '@langHelper.swal_msg_failure_title',
+        //                 //text: '@langHelper.swal_msg_delete_failure_text',
+        //                 text: dataApi.message,
+        //                 type: '@langHelper.swal_exception_type',
+        //             })
+        //         }
+        //     }, function(dismiss) {
+        //     });
+        // };
+    </script>
+    }

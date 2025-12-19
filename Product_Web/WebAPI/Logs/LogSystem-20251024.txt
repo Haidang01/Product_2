@@ -1,0 +1,577 @@
+2025-10-24T11:05:51.9086690+07:00  [INF] User profile is available. Using '"/Users/haidang/.aspnet/DataProtection-Keys"' as key repository; keys will not be encrypted at rest. (a162847e)
+2025-10-24T11:05:52.0095230+07:00  [INF] Now listening on: "http://localhost:5222" (d826f4b8)
+2025-10-24T11:05:52.0115440+07:00  [INF] Application started. Press Ctrl+C to shut down. (dcaefe54)
+2025-10-24T11:05:52.0116080+07:00  [INF] Hosting environment: "Development" (c3307c92)
+2025-10-24T11:05:52.0116220+07:00  [INF] Content root path: "/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/" (b5d60022)
+2025-10-24T11:05:52.1219490+07:00 0HNGIMAFLSFH4:00000002 [INF] Request starting HTTP/1.1 GET http://localhost:5222/swagger/index.html - - (ca22a1cb)
+2025-10-24T11:05:52.1879640+07:00 0HNGIMAFLSFH4:00000002 [INF] Request finished HTTP/1.1 GET http://localhost:5222/swagger/index.html - - - 200 - text/html;charset=utf-8 66.9180ms (791a596a)
+2025-10-24T11:05:52.2944840+07:00 0HNGIMAFLSFH5:00000002 [INF] Request starting HTTP/1.1 GET http://localhost:5222/swagger/swagger-ui-standalone-preset.js - - (ca22a1cb)
+2025-10-24T11:05:52.2981270+07:00 0HNGIMAFLSFH4:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/swagger/swagger-ui-bundle.js - - (ca22a1cb)
+2025-10-24T11:05:52.5850420+07:00 0HNGIMAFLSFH5:00000002 [INF] Sending file. Request path: '"/swagger-ui-standalone-preset.js"'. Physical path: '"N/A"' (27b0a520)
+2025-10-24T11:05:52.5850480+07:00 0HNGIMAFLSFH4:00000003 [INF] Sending file. Request path: '"/swagger-ui-bundle.js"'. Physical path: '"N/A"' (27b0a520)
+2025-10-24T11:05:52.5866180+07:00 0HNGIMAFLSFH4:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/swagger/swagger-ui-bundle.js - - - 200 1061536 application/javascript 288.4494ms (791a596a)
+2025-10-24T11:05:52.5866180+07:00 0HNGIMAFLSFH5:00000002 [INF] Request finished HTTP/1.1 GET http://localhost:5222/swagger/swagger-ui-standalone-preset.js - - - 200 312163 application/javascript 292.1108ms (791a596a)
+2025-10-24T11:05:52.6430770+07:00 0HNGIMAFLSFH4:00000004 [INF] Request starting HTTP/1.1 GET http://localhost:5222/swagger/v1/swagger.json - - (ca22a1cb)
+2025-10-24T11:05:52.8298440+07:00 0HNGIMAFLSFH4:00000004 [INF] Request finished HTTP/1.1 GET http://localhost:5222/swagger/v1/swagger.json - - - 200 - application/json;charset=utf-8 186.7173ms (791a596a)
+2025-10-24T11:25:40.6311930+07:00 0HNGIMAFLSFH6:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/dashboard/search - - (ca22a1cb)
+2025-10-24T11:25:40.6388920+07:00 0HNGIMAFLSFH6:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T11:25:40.6412650+07:00 0HNGIMAFLSFH6:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/dashboard/search - - - 204 - - 10.3307ms (791a596a)
+2025-10-24T11:25:40.6426600+07:00 0HNGIMAFLSFH6:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/dashboard/search application/json 15 (ca22a1cb)
+2025-10-24T11:25:40.6428150+07:00 0HNGIMAFLSFH6:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T11:25:40.6554430+07:00 0HNGIMAFLSFH6:00000003 [WRN] Failed to determine the https port for redirect. (ca76cc21)
+2025-10-24T11:25:40.9667050+07:00 0HNGIMAFLSFH6:00000003 [INF] Executing endpoint '"WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)"' (500cc934)
+2025-10-24T11:25:40.9796150+07:00 0HNGIMAFLSFH6:00000003 [INF] Route matched with "{action = \"GetDashboardData\", controller = \"Dashboard\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetDashboardData(Libs.Models.Dashboard.DashboardSearchDto)" on controller "WebAPI.Controllers.DashboardController" ("WebAPI"). (122b2fdf)
+2025-10-24T11:25:42.2308690+07:00 0HNGIMAFLSFH6:00000003 [INF] Executing action method "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T11:25:42.3263390+07:00 0HNGIMAFLSFH6:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-24T11:25:42.4327080+07:00 0HNGIMAFLSFH6:00000003 [INF] Executed DbCommand ("64"ms) [Parameters=["@__effectiveStartYear_0='?' (DbType = Int32), @__8__locals1_currentYear_1='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT DATEPART(year, [s].[DeliveryDate]) AS [Year], COALESCE(SUM([s].[Price]), 0.0) AS [Revenue]
+FROM [SaleOut] AS [s]
+WHERE (DATEPART(year, [s].[DeliveryDate]) >= @__effectiveStartYear_0) AND (DATEPART(year, [s].[DeliveryDate]) <= @__8__locals1_currentYear_1)
+GROUP BY DATEPART(year, [s].[DeliveryDate])" (0723d8ff)
+2025-10-24T11:25:42.6193340+07:00 0HNGIMAFLSFH6:00000003 [INF] Executed DbCommand ("122"ms) [Parameters=["@__p_3='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT TOP(@__p_3) [s].[ProductCode], (
+    SELECT TOP(1) [s0].[ProductCode]
+    FROM [SaleOut] AS [s0]
+    WHERE (DATEPART(year, [s0].[DeliveryDate]) = COALESCE(NULL, DATEPART(year, GETDATE()))) AND ([s].[ProductCode] = [s0].[ProductCode])), COALESCE(SUM([s].[Price]), 0.0)
+FROM [SaleOut] AS [s]
+WHERE DATEPART(year, [s].[DeliveryDate]) = COALESCE(NULL, DATEPART(year, GETDATE()))
+GROUP BY [s].[ProductCode]
+HAVING COALESCE(SUM([s].[Price]), 0.0) > 0.0
+ORDER BY COALESCE(SUM([s].[Price]), 0.0) DESC" (0723d8ff)
+2025-10-24T11:25:42.6763310+07:00 0HNGIMAFLSFH6:00000003 [INF] Executed DbCommand ("3"ms) [Parameters=["@__year_0='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[CustomerCode], CASE
+    WHEN [m].[ID] IS NOT NULL THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END, [m].[ItemName], [s].[Price], [s].[DeliveryDate]
+FROM [SaleOut] AS [s]
+LEFT JOIN [MasterCustomerVendor] AS [m] ON [s].[CustomerCode] = [m].[ItemCode]
+WHERE DATEPART(year, [s].[DeliveryDate]) = @__year_0" (0723d8ff)
+2025-10-24T11:25:42.7585270+07:00 0HNGIMAFLSFH6:00000003 [INF] Executed DbCommand ("76"ms) [Parameters=["@__8__locals1_year_0='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [p].[ID], [p].[AddDateTime], [p].[BatchNoTotal], [p].[BranchCode], [p].[CartonPerPallet], [p].[Classification], [p].[CreateBy], [p].[DepartmentCode], [p].[ErrorDescription], [p].[ErrorList], [p].[FactoryCode], [p].[ListBatchNo], [p].[ListPalletNo], [p].[LocationCode], [p].[LotNo], [p].[MachineCode], [p].[ModDateTime], [p].[NumOfPlan], [p].[NumberInput], [p].[NumberProcess], [p].[PalletNo], [p].[Price], [p].[ProcessCode], [p].[ProductCode], [p].[Quantity], [p].[QuantityNG], [p].[QuantityPallet], [p].[QuantityPrinted], [p].[QuantityUnprinted], [p].[Remaining], [p].[ScanDate], [p].[So], [p].[Status], [p].[UnitPrice], [p].[UpdVesionNo], [p].[UpdateBy], [p].[UpdateDescription], [p].[WarehouseCode], [p].[WoDate], [p].[WoNo]
+FROM [ProduceIn] AS [p]
+WHERE DATEPART(year, [p].[WoDate]) = @__8__locals1_year_0" (0723d8ff)
+2025-10-24T11:25:42.7837130+07:00 0HNGIMAFLSFH6:00000003 [INF] Executed action method "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 550.6311ms. (50a9e262)
+2025-10-24T11:25:42.7871340+07:00 0HNGIMAFLSFH6:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T11:25:43.2398010+07:00 0HNGIMAFLSFH6:00000003 [INF] Executed action "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)" in 2256.8259ms (afa2e885)
+2025-10-24T11:25:43.2404790+07:00 0HNGIMAFLSFH6:00000003 [INF] Executed endpoint '"WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)"' (99874f2b)
+2025-10-24T11:25:43.2518980+07:00 0HNGIMAFLSFH6:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/dashboard/search application/json 15 - 200 - application/json;+charset=utf-8 2609.3678ms (791a596a)
+2025-10-24T11:25:59.7117650+07:00 0HNGIMAFLSFH6:00000004 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/stockInventory/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-24T11:25:59.7121880+07:00 0HNGIMAFLSFH7:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=StockInventory - - (ca22a1cb)
+2025-10-24T11:25:59.7129200+07:00 0HNGIMAFLSFH6:00000004 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T11:25:59.7129210+07:00 0HNGIMAFLSFH7:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T11:25:59.7132110+07:00 0HNGIMAFLSFH6:00000004 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/stockInventory/search?pageIndex=0&pageSize=10 - - - 204 - - 22.1635ms (791a596a)
+2025-10-24T11:25:59.7132170+07:00 0HNGIMAFLSFH7:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=StockInventory - - - 204 - - 1.0956ms (791a596a)
+2025-10-24T11:25:59.7373550+07:00 0HNGIMAFLSFH7:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/stockInventory/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-24T11:25:59.7375250+07:00 0HNGIMAFLSFH7:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T11:25:59.7376060+07:00 0HNGIMAFLSFH6:00000005 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=StockInventory - - (ca22a1cb)
+2025-10-24T11:25:59.7379930+07:00 0HNGIMAFLSFH6:00000005 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T11:25:59.7523060+07:00 0HNGIMAFLSFH6:00000005 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-24T11:25:59.7565990+07:00 0HNGIMAFLSFH6:00000005 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-24T11:25:59.8289590+07:00 0HNGIMAFLSFH7:00000003 [INF] Executing endpoint '"WebAPI.Controllers.StockInventoryController.GetInventorySearch (WebAPI)"' (500cc934)
+2025-10-24T11:25:59.8303730+07:00 0HNGIMAFLSFH7:00000003 [INF] Route matched with "{action = \"GetInventorySearch\", controller = \"StockInventory\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.StockInventory.StockInventoryViewDto]]]] GetInventorySearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.StockInventoryController" ("WebAPI"). (122b2fdf)
+2025-10-24T11:25:59.9344290+07:00 0HNGIMAFLSFH6:00000005 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T11:25:59.9378780+07:00 0HNGIMAFLSFH6:00000005 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-24T11:25:59.9425950+07:00 0HNGIMAFLSFH6:00000005 [INF] Executed DbCommand ("3"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-24T11:25:59.9524090+07:00 0HNGIMAFLSFH6:00000005 [INF] Executed DbCommand ("3"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-24T11:25:59.9851610+07:00 0HNGIMAFLSFH6:00000005 [INF] Executed DbCommand ("28"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-24T11:26:00.0192840+07:00 0HNGIMAFLSFH6:00000005 [INF] Executed DbCommand ("28"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-24T11:26:00.0207150+07:00 0HNGIMAFLSFH6:00000005 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 86.2443ms. (50a9e262)
+2025-10-24T11:26:00.0208800+07:00 0HNGIMAFLSFH6:00000005 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T11:26:00.0315870+07:00 0HNGIMAFLSFH6:00000005 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 274.9212ms (afa2e885)
+2025-10-24T11:26:00.0316140+07:00 0HNGIMAFLSFH6:00000005 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-24T11:26:00.0316870+07:00 0HNGIMAFLSFH6:00000005 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=StockInventory - - - 200 - application/json;+charset=utf-8 294.1071ms (791a596a)
+2025-10-24T11:26:00.0341100+07:00 0HNGIMAFLSFH7:00000003 [INF] Executing action method "WebAPI.Controllers.StockInventoryController.GetInventorySearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T11:26:00.1503280+07:00 0HNGIMAFLSFH7:00000003 [INF] Executed action method "WebAPI.Controllers.StockInventoryController.GetInventorySearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 116.1767ms. (50a9e262)
+2025-10-24T11:26:00.1504650+07:00 0HNGIMAFLSFH7:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T11:26:00.1547820+07:00 0HNGIMAFLSFH7:00000003 [INF] Executed action "WebAPI.Controllers.StockInventoryController.GetInventorySearch (WebAPI)" in 324.3777ms (afa2e885)
+2025-10-24T11:26:00.1548090+07:00 0HNGIMAFLSFH7:00000003 [INF] Executed endpoint '"WebAPI.Controllers.StockInventoryController.GetInventorySearch (WebAPI)"' (99874f2b)
+2025-10-24T11:26:00.1548620+07:00 0HNGIMAFLSFH7:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/stockInventory/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 417.5950ms (791a596a)
+2025-10-24T11:28:15.6299790+07:00 0HNGIMAFLSFH6:00000006 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - (ca22a1cb)
+2025-10-24T11:28:15.6796880+07:00 0HNGIMAFLSFH6:00000006 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T11:28:15.6798360+07:00 0HNGIMAFLSFH7:00000004 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-24T11:28:15.6799500+07:00 0HNGIMAFLSFH7:00000004 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T11:28:15.6799660+07:00 0HNGIMAFLSFH6:00000006 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - - 204 - - 52.5504ms (791a596a)
+2025-10-24T11:28:15.6800220+07:00 0HNGIMAFLSFH7:00000004 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 - - - 204 - - 0.2351ms (791a596a)
+2025-10-24T11:28:15.7831090+07:00 0HNGIMAFLSFH6:00000007 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-24T11:28:15.7831850+07:00 0HNGIMAFLSFH7:00000005 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - (ca22a1cb)
+2025-10-24T11:28:15.8092710+07:00 0HNGIMAFLSFH6:00000007 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T11:28:15.8361720+07:00 0HNGIMAFLSFH7:00000005 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T11:28:15.8369070+07:00 0HNGIMAFLSFH7:00000005 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-24T11:28:15.8371740+07:00 0HNGIMAFLSFH7:00000005 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-24T11:28:15.9265280+07:00 0HNGIMAFLSFH6:00000007 [INF] Executing endpoint '"WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)"' (500cc934)
+2025-10-24T11:28:15.9277770+07:00 0HNGIMAFLSFH6:00000007 [INF] Route matched with "{action = \"GetWarehouseTransferSearch\", controller = \"StockTransfer\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.StockTransfer.StockTransferViewDto]]] GetWarehouseTransferSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.StockTransferController" ("WebAPI"). (122b2fdf)
+2025-10-24T11:28:16.0835740+07:00 0HNGIMAFLSFH6:00000007 [INF] Executing action method "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T11:28:16.1811560+07:00 0HNGIMAFLSFH7:00000005 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T11:28:16.1937610+07:00 0HNGIMAFLSFH7:00000005 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-24T11:28:16.3054220+07:00 0HNGIMAFLSFH7:00000005 [INF] Executed DbCommand ("111"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-24T11:28:16.3068800+07:00 0HNGIMAFLSFH6:00000007 [INF] Executed action method "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 223.2725ms. (50a9e262)
+2025-10-24T11:28:16.3069540+07:00 0HNGIMAFLSFH6:00000007 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T11:28:16.3071110+07:00 0HNGIMAFLSFH6:00000007 [INF] Executed action "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)" in 379.2668ms (afa2e885)
+2025-10-24T11:28:16.3071270+07:00 0HNGIMAFLSFH6:00000007 [INF] Executed endpoint '"WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)"' (99874f2b)
+2025-10-24T11:28:16.3071730+07:00 0HNGIMAFLSFH6:00000007 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 524.1297ms (791a596a)
+2025-10-24T11:28:16.3541070+07:00 0HNGIMAFLSFH7:00000005 [INF] Executed DbCommand ("48"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-24T11:28:16.3815380+07:00 0HNGIMAFLSFH7:00000005 [INF] Executed DbCommand ("26"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-24T11:28:16.3983640+07:00 0HNGIMAFLSFH7:00000005 [INF] Executed DbCommand ("16"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-24T11:28:16.4179620+07:00 0HNGIMAFLSFH7:00000005 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 236.7004ms. (50a9e262)
+2025-10-24T11:28:16.4181070+07:00 0HNGIMAFLSFH7:00000005 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T11:28:16.4186800+07:00 0HNGIMAFLSFH7:00000005 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 581.4724ms (afa2e885)
+2025-10-24T11:28:16.4187030+07:00 0HNGIMAFLSFH7:00000005 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-24T11:28:16.4188670+07:00 0HNGIMAFLSFH7:00000005 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - - 200 - application/json;+charset=utf-8 635.6816ms (791a596a)
+2025-10-24T11:45:14.4662160+07:00 0HNGIMAFLSFH8:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-24T11:45:14.4663550+07:00 0HNGIMAFLSFH9:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - (ca22a1cb)
+2025-10-24T11:45:14.4675470+07:00 0HNGIMAFLSFH8:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T11:45:14.4675470+07:00 0HNGIMAFLSFH9:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T11:45:14.4692110+07:00 0HNGIMAFLSFH8:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 - - - 204 - - 3.1537ms (791a596a)
+2025-10-24T11:45:14.4692110+07:00 0HNGIMAFLSFH9:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - - 204 - - 3.1358ms (791a596a)
+2025-10-24T11:45:14.4701370+07:00 0HNGIMAFLSFH8:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - (ca22a1cb)
+2025-10-24T11:45:14.4704060+07:00 0HNGIMAFLSFH9:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-24T11:45:14.4703940+07:00 0HNGIMAFLSFH8:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T11:45:14.4704260+07:00 0HNGIMAFLSFH9:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T11:45:14.5450850+07:00 0HNGIMAFLSFH8:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-24T11:45:14.5454270+07:00 0HNGIMAFLSFH8:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-24T11:45:14.6458740+07:00 0HNGIMAFLSFH9:00000003 [INF] Executing endpoint '"WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)"' (500cc934)
+2025-10-24T11:45:14.6460000+07:00 0HNGIMAFLSFH9:00000003 [INF] Route matched with "{action = \"GetWarehouseTransferSearch\", controller = \"StockTransfer\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.StockTransfer.StockTransferViewDto]]] GetWarehouseTransferSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.StockTransferController" ("WebAPI"). (122b2fdf)
+2025-10-24T11:45:15.3389620+07:00 0HNGIMAFLSFH8:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T11:45:15.3400840+07:00 0HNGIMAFLSFH8:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-24T11:45:15.4173190+07:00 0HNGIMAFLSFH8:00000003 [INF] Executed DbCommand ("50"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-24T11:45:15.4868520+07:00 0HNGIMAFLSFH8:00000003 [INF] Executed DbCommand ("66"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-24T11:45:15.6753650+07:00 0HNGIMAFLSFH8:00000003 [INF] Executed DbCommand ("187"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-24T11:45:15.7421300+07:00 0HNGIMAFLSFH8:00000003 [INF] Executed DbCommand ("30"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-24T11:45:15.7446280+07:00 0HNGIMAFLSFH9:00000003 [INF] Executing action method "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T11:45:15.7448000+07:00 0HNGIMAFLSFH8:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 405.7663ms. (50a9e262)
+2025-10-24T11:45:15.7450220+07:00 0HNGIMAFLSFH8:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T11:45:15.7468980+07:00 0HNGIMAFLSFH8:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 1201.1164ms (afa2e885)
+2025-10-24T11:45:15.7469240+07:00 0HNGIMAFLSFH8:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-24T11:45:15.7469820+07:00 0HNGIMAFLSFH8:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - - 200 - application/json;+charset=utf-8 1276.8654ms (791a596a)
+2025-10-24T11:45:15.7908960+07:00 0HNGIMAFLSFH9:00000003 [INF] Executed action method "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 46.2041ms. (50a9e262)
+2025-10-24T11:45:15.7910410+07:00 0HNGIMAFLSFH9:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T11:45:15.7913730+07:00 0HNGIMAFLSFH9:00000003 [INF] Executed action "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)" in 1145.3287ms (afa2e885)
+2025-10-24T11:45:15.7913990+07:00 0HNGIMAFLSFH9:00000003 [INF] Executed endpoint '"WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)"' (99874f2b)
+2025-10-24T11:45:15.7914620+07:00 0HNGIMAFLSFH9:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 1321.3491ms (791a596a)
+2025-10-24T15:17:05.8942090+07:00 0HNGIMAFLSFHA:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-24T15:17:05.8942090+07:00 0HNGIMAFLSFHB:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - (ca22a1cb)
+2025-10-24T15:17:05.8958650+07:00 0HNGIMAFLSFHA:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:17:05.8958650+07:00 0HNGIMAFLSFHB:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:17:05.8964090+07:00 0HNGIMAFLSFHA:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 - - - 204 - - 2.7210ms (791a596a)
+2025-10-24T15:17:05.9414790+07:00 0HNGIMAFLSFHB:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - - 204 - - 2.7074ms (791a596a)
+2025-10-24T15:17:05.9860710+07:00 0HNGIMAFLSFHB:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-24T15:17:05.9861700+07:00 0HNGIMAFLSFHB:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:17:06.0877660+07:00 0HNGIMAFLSFHA:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - (ca22a1cb)
+2025-10-24T15:17:06.0883260+07:00 0HNGIMAFLSFHA:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:17:06.0899940+07:00 0HNGIMAFLSFHA:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-24T15:17:06.0906580+07:00 0HNGIMAFLSFHA:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-24T15:17:06.1921620+07:00 0HNGIMAFLSFHB:00000003 [INF] Executing endpoint '"WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)"' (500cc934)
+2025-10-24T15:17:06.1922270+07:00 0HNGIMAFLSFHB:00000003 [INF] Route matched with "{action = \"GetWarehouseTransferSearch\", controller = \"StockTransfer\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.StockTransfer.StockTransferViewDto]]] GetWarehouseTransferSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.StockTransferController" ("WebAPI"). (122b2fdf)
+2025-10-24T15:17:06.3720210+07:00 0HNGIMAFLSFHA:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T15:17:06.3740160+07:00 0HNGIMAFLSFHA:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-24T15:17:06.4010890+07:00 0HNGIMAFLSFHA:00000003 [INF] Executed DbCommand ("26"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-24T15:17:06.6088130+07:00 0HNGIMAFLSFHA:00000003 [INF] Executed DbCommand ("42"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-24T15:17:06.6166400+07:00 0HNGIMAFLSFHA:00000003 [INF] Executed DbCommand ("6"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-24T15:17:06.6219590+07:00 0HNGIMAFLSFHA:00000003 [INF] Executed DbCommand ("4"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-24T15:17:06.6244900+07:00 0HNGIMAFLSFHA:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 252.2867ms. (50a9e262)
+2025-10-24T15:17:06.6252740+07:00 0HNGIMAFLSFHA:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T15:17:06.6281300+07:00 0HNGIMAFLSFHA:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 537.3381ms (afa2e885)
+2025-10-24T15:17:06.6281860+07:00 0HNGIMAFLSFHA:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-24T15:17:06.6283030+07:00 0HNGIMAFLSFHA:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - - 200 - application/json;+charset=utf-8 565.7486ms (791a596a)
+2025-10-24T15:17:06.7026540+07:00 0HNGIMAFLSFHB:00000003 [INF] Executing action method "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T15:17:06.7605510+07:00 0HNGIMAFLSFHB:00000003 [INF] Executed action method "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 57.7622ms. (50a9e262)
+2025-10-24T15:17:06.7609890+07:00 0HNGIMAFLSFHB:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T15:17:06.7617700+07:00 0HNGIMAFLSFHB:00000003 [INF] Executed action "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)" in 569.4894ms (afa2e885)
+2025-10-24T15:17:06.7618860+07:00 0HNGIMAFLSFHB:00000003 [INF] Executed endpoint '"WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)"' (99874f2b)
+2025-10-24T15:17:06.7620320+07:00 0HNGIMAFLSFHB:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 776.0768ms (791a596a)
+2025-10-24T15:21:12.7207030+07:00 0HNGIMAFLSFHB:00000004 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-24T15:21:12.7207820+07:00 0HNGIMAFLSFHB:00000004 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:21:12.7210490+07:00 0HNGIMAFLSFHA:00000004 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - (ca22a1cb)
+2025-10-24T15:21:12.7210720+07:00 0HNGIMAFLSFHB:00000004 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 - - - 204 - - 0.2492ms (791a596a)
+2025-10-24T15:21:12.7211110+07:00 0HNGIMAFLSFHA:00000004 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:21:12.7214140+07:00 0HNGIMAFLSFHA:00000004 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - - 204 - - 0.1289ms (791a596a)
+2025-10-24T15:21:12.7491470+07:00 0HNGIMAFLSFHA:00000005 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-24T15:21:12.7492640+07:00 0HNGIMAFLSFHA:00000005 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:21:12.8257120+07:00 0HNGIMAFLSFHB:00000005 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - (ca22a1cb)
+2025-10-24T15:21:12.8258660+07:00 0HNGIMAFLSFHB:00000005 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:21:12.8291830+07:00 0HNGIMAFLSFHB:00000005 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-24T15:21:12.8293410+07:00 0HNGIMAFLSFHB:00000005 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-24T15:21:12.9795490+07:00 0HNGIMAFLSFHA:00000005 [INF] Executing endpoint '"WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)"' (500cc934)
+2025-10-24T15:21:12.9796260+07:00 0HNGIMAFLSFHA:00000005 [INF] Route matched with "{action = \"GetWarehouseTransferSearch\", controller = \"StockTransfer\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.StockTransfer.StockTransferViewDto]]] GetWarehouseTransferSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.StockTransferController" ("WebAPI"). (122b2fdf)
+2025-10-24T15:21:13.1685290+07:00 0HNGIMAFLSFHB:00000005 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T15:21:13.1688490+07:00 0HNGIMAFLSFHB:00000005 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-24T15:21:13.2624010+07:00 0HNGIMAFLSFHB:00000005 [INF] Executed DbCommand ("72"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-24T15:21:13.3659670+07:00 0HNGIMAFLSFHB:00000005 [INF] Executed DbCommand ("25"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-24T15:21:13.3672420+07:00 0HNGIMAFLSFHA:00000005 [INF] Executing action method "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T15:21:13.3723210+07:00 0HNGIMAFLSFHB:00000005 [INF] Executed DbCommand ("4"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-24T15:21:13.4057260+07:00 0HNGIMAFLSFHB:00000005 [INF] Executed DbCommand ("32"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-24T15:21:13.4069380+07:00 0HNGIMAFLSFHB:00000005 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 238.3591ms. (50a9e262)
+2025-10-24T15:21:13.4071380+07:00 0HNGIMAFLSFHB:00000005 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T15:21:13.4083170+07:00 0HNGIMAFLSFHB:00000005 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 578.8957ms (afa2e885)
+2025-10-24T15:21:13.4083650+07:00 0HNGIMAFLSFHB:00000005 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-24T15:21:13.4085200+07:00 0HNGIMAFLSFHB:00000005 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - - 200 - application/json;+charset=utf-8 582.9297ms (791a596a)
+2025-10-24T15:21:13.5471380+07:00 0HNGIMAFLSFHA:00000005 [INF] Executed action method "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 179.822ms. (50a9e262)
+2025-10-24T15:21:13.5472350+07:00 0HNGIMAFLSFHA:00000005 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T15:21:13.5474130+07:00 0HNGIMAFLSFHA:00000005 [INF] Executed action "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)" in 567.7662ms (afa2e885)
+2025-10-24T15:21:13.5474290+07:00 0HNGIMAFLSFHA:00000005 [INF] Executed endpoint '"WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)"' (99874f2b)
+2025-10-24T15:21:13.5474720+07:00 0HNGIMAFLSFHA:00000005 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 798.3628ms (791a596a)
+2025-10-24T15:22:21.0821470+07:00 0HNGIMAFLSFHB:00000006 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - (ca22a1cb)
+2025-10-24T15:22:21.0821470+07:00 0HNGIMAFLSFHA:00000006 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-24T15:22:21.0823510+07:00 0HNGIMAFLSFHA:00000006 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:22:21.0823690+07:00 0HNGIMAFLSFHB:00000006 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:22:21.0824740+07:00 0HNGIMAFLSFHB:00000006 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - - 204 - - 0.4028ms (791a596a)
+2025-10-24T15:22:21.0824740+07:00 0HNGIMAFLSFHA:00000006 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 - - - 204 - - 0.4115ms (791a596a)
+2025-10-24T15:22:21.0832560+07:00 0HNGIMAFLSFHA:00000007 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - (ca22a1cb)
+2025-10-24T15:22:21.0832720+07:00 0HNGIMAFLSFHB:00000007 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-24T15:22:21.0833110+07:00 0HNGIMAFLSFHA:00000007 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:22:21.0833150+07:00 0HNGIMAFLSFHB:00000007 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:22:21.0837910+07:00 0HNGIMAFLSFHA:00000007 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-24T15:22:21.0839250+07:00 0HNGIMAFLSFHA:00000007 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-24T15:22:21.1766440+07:00 0HNGIMAFLSFHB:00000007 [INF] Executing endpoint '"WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)"' (500cc934)
+2025-10-24T15:22:21.1767980+07:00 0HNGIMAFLSFHB:00000007 [INF] Route matched with "{action = \"GetWarehouseTransferSearch\", controller = \"StockTransfer\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.StockTransfer.StockTransferViewDto]]] GetWarehouseTransferSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.StockTransferController" ("WebAPI"). (122b2fdf)
+2025-10-24T15:22:21.3221720+07:00 0HNGIMAFLSFHA:00000007 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T15:22:21.3225810+07:00 0HNGIMAFLSFHA:00000007 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-24T15:22:21.3268410+07:00 0HNGIMAFLSFHA:00000007 [INF] Executed DbCommand ("4"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-24T15:22:21.3300250+07:00 0HNGIMAFLSFHA:00000007 [INF] Executed DbCommand ("3"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-24T15:22:21.3336270+07:00 0HNGIMAFLSFHA:00000007 [INF] Executed DbCommand ("3"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-24T15:22:21.3638470+07:00 0HNGIMAFLSFHA:00000007 [INF] Executed DbCommand ("30"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-24T15:22:21.3643070+07:00 0HNGIMAFLSFHA:00000007 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 42.1011ms. (50a9e262)
+2025-10-24T15:22:21.3643930+07:00 0HNGIMAFLSFHA:00000007 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T15:22:21.3649660+07:00 0HNGIMAFLSFHA:00000007 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 281.0132ms (afa2e885)
+2025-10-24T15:22:21.3649860+07:00 0HNGIMAFLSFHA:00000007 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-24T15:22:21.3650340+07:00 0HNGIMAFLSFHA:00000007 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - - 200 - application/json;+charset=utf-8 281.7866ms (791a596a)
+2025-10-24T15:22:21.3657610+07:00 0HNGIMAFLSFHB:00000007 [INF] Executing action method "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T15:22:21.4107870+07:00 0HNGIMAFLSFHB:00000007 [INF] Executed action method "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 44.9842ms. (50a9e262)
+2025-10-24T15:22:21.4108920+07:00 0HNGIMAFLSFHB:00000007 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T15:22:21.4110830+07:00 0HNGIMAFLSFHB:00000007 [INF] Executed action "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)" in 234.265ms (afa2e885)
+2025-10-24T15:22:21.4111050+07:00 0HNGIMAFLSFHB:00000007 [INF] Executed endpoint '"WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)"' (99874f2b)
+2025-10-24T15:22:21.4111630+07:00 0HNGIMAFLSFHB:00000007 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 327.9134ms (791a596a)
+2025-10-24T15:22:42.2870880+07:00 0HNGIMAFLSFHB:00000008 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-24T15:22:42.2871420+07:00 0HNGIMAFLSFHA:00000008 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - (ca22a1cb)
+2025-10-24T15:22:42.2872220+07:00 0HNGIMAFLSFHA:00000008 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:22:42.2872230+07:00 0HNGIMAFLSFHB:00000008 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:22:42.3153560+07:00 0HNGIMAFLSFHA:00000008 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - - 204 - - 28.1992ms (791a596a)
+2025-10-24T15:22:42.3153560+07:00 0HNGIMAFLSFHB:00000008 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 - - - 204 - - 28.4128ms (791a596a)
+2025-10-24T15:22:42.3161230+07:00 0HNGIMAFLSFHB:00000009 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - (ca22a1cb)
+2025-10-24T15:22:42.3161260+07:00 0HNGIMAFLSFHA:00000009 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-24T15:22:42.3161940+07:00 0HNGIMAFLSFHA:00000009 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:22:42.3162000+07:00 0HNGIMAFLSFHB:00000009 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:22:42.3166000+07:00 0HNGIMAFLSFHB:00000009 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-24T15:22:42.3166730+07:00 0HNGIMAFLSFHB:00000009 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-24T15:22:42.4732740+07:00 0HNGIMAFLSFHA:00000009 [INF] Executing endpoint '"WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)"' (500cc934)
+2025-10-24T15:22:42.4733500+07:00 0HNGIMAFLSFHA:00000009 [INF] Route matched with "{action = \"GetWarehouseTransferSearch\", controller = \"StockTransfer\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.StockTransfer.StockTransferViewDto]]] GetWarehouseTransferSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.StockTransferController" ("WebAPI"). (122b2fdf)
+2025-10-24T15:22:42.5500460+07:00 0HNGIMAFLSFHB:00000009 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T15:22:42.5504030+07:00 0HNGIMAFLSFHB:00000009 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-24T15:22:42.5747620+07:00 0HNGIMAFLSFHB:00000009 [INF] Executed DbCommand ("24"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-24T15:22:42.7778960+07:00 0HNGIMAFLSFHB:00000009 [INF] Executed DbCommand ("35"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-24T15:22:42.8862270+07:00 0HNGIMAFLSFHB:00000009 [INF] Executed DbCommand ("7"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-24T15:22:42.8945690+07:00 0HNGIMAFLSFHB:00000009 [INF] Executed DbCommand ("6"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-24T15:22:42.8955870+07:00 0HNGIMAFLSFHB:00000009 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 345.4887ms. (50a9e262)
+2025-10-24T15:22:42.8958300+07:00 0HNGIMAFLSFHB:00000009 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T15:22:42.9517800+07:00 0HNGIMAFLSFHB:00000009 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 635.0376ms (afa2e885)
+2025-10-24T15:22:42.9531800+07:00 0HNGIMAFLSFHB:00000009 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-24T15:22:42.9533360+07:00 0HNGIMAFLSFHB:00000009 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - - 200 - application/json;+charset=utf-8 637.1874ms (791a596a)
+2025-10-24T15:22:43.0581770+07:00 0HNGIMAFLSFHA:00000009 [INF] Executing action method "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T15:22:43.1146090+07:00 0HNGIMAFLSFHA:00000009 [INF] Executed action method "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 56.3472ms. (50a9e262)
+2025-10-24T15:22:43.1149010+07:00 0HNGIMAFLSFHA:00000009 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T15:22:43.1152040+07:00 0HNGIMAFLSFHA:00000009 [INF] Executed action "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)" in 641.8289ms (afa2e885)
+2025-10-24T15:22:43.1152520+07:00 0HNGIMAFLSFHA:00000009 [INF] Executed endpoint '"WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)"' (99874f2b)
+2025-10-24T15:22:43.1153830+07:00 0HNGIMAFLSFHA:00000009 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 799.2442ms (791a596a)
+2025-10-24T15:23:01.4267570+07:00 0HNGIMAFLSFHA:0000000A [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-24T15:23:01.4267350+07:00 0HNGIMAFLSFHB:0000000A [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - (ca22a1cb)
+2025-10-24T15:23:01.4268260+07:00 0HNGIMAFLSFHA:0000000A [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:23:01.4268410+07:00 0HNGIMAFLSFHB:0000000A [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:23:01.4268950+07:00 0HNGIMAFLSFHB:0000000A [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - - 204 - - 0.1735ms (791a596a)
+2025-10-24T15:23:01.4269480+07:00 0HNGIMAFLSFHA:0000000A [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 - - - 204 - - 0.1736ms (791a596a)
+2025-10-24T15:23:01.4274350+07:00 0HNGIMAFLSFHA:0000000B [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - (ca22a1cb)
+2025-10-24T15:23:01.4274900+07:00 0HNGIMAFLSFHA:0000000B [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:23:01.4274340+07:00 0HNGIMAFLSFHB:0000000B [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-24T15:23:01.4275660+07:00 0HNGIMAFLSFHB:0000000B [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:23:01.4278190+07:00 0HNGIMAFLSFHA:0000000B [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-24T15:23:01.4278800+07:00 0HNGIMAFLSFHA:0000000B [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-24T15:23:01.5581660+07:00 0HNGIMAFLSFHB:0000000B [INF] Executing endpoint '"WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)"' (500cc934)
+2025-10-24T15:23:01.5582290+07:00 0HNGIMAFLSFHB:0000000B [INF] Route matched with "{action = \"GetWarehouseTransferSearch\", controller = \"StockTransfer\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.StockTransfer.StockTransferViewDto]]] GetWarehouseTransferSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.StockTransferController" ("WebAPI"). (122b2fdf)
+2025-10-24T15:23:01.6907870+07:00 0HNGIMAFLSFHA:0000000B [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T15:23:01.6911010+07:00 0HNGIMAFLSFHA:0000000B [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-24T15:23:01.7164150+07:00 0HNGIMAFLSFHA:0000000B [INF] Executed DbCommand ("25"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-24T15:23:01.7415140+07:00 0HNGIMAFLSFHA:0000000B [INF] Executed DbCommand ("24"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-24T15:23:01.7453680+07:00 0HNGIMAFLSFHA:0000000B [INF] Executed DbCommand ("3"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-24T15:23:01.7493630+07:00 0HNGIMAFLSFHA:0000000B [INF] Executed DbCommand ("4"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-24T15:23:01.7497600+07:00 0HNGIMAFLSFHA:0000000B [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 58.9432ms. (50a9e262)
+2025-10-24T15:23:01.7498470+07:00 0HNGIMAFLSFHA:0000000B [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T15:23:01.7503890+07:00 0HNGIMAFLSFHA:0000000B [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 322.4794ms (afa2e885)
+2025-10-24T15:23:01.7504070+07:00 0HNGIMAFLSFHA:0000000B [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-24T15:23:01.7504710+07:00 0HNGIMAFLSFHA:0000000B [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - - 200 - application/json;+charset=utf-8 323.0441ms (791a596a)
+2025-10-24T15:23:01.7775960+07:00 0HNGIMAFLSFHB:0000000B [INF] Executing action method "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T15:23:01.7991070+07:00 0HNGIMAFLSFHB:0000000B [INF] Executed action method "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 21.4629ms. (50a9e262)
+2025-10-24T15:23:01.7991990+07:00 0HNGIMAFLSFHB:0000000B [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T15:23:01.7993690+07:00 0HNGIMAFLSFHB:0000000B [INF] Executed action "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)" in 241.1216ms (afa2e885)
+2025-10-24T15:23:01.7993980+07:00 0HNGIMAFLSFHB:0000000B [INF] Executed endpoint '"WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)"' (99874f2b)
+2025-10-24T15:23:01.7994520+07:00 0HNGIMAFLSFHB:0000000B [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 372.0255ms (791a596a)
+2025-10-24T15:23:26.7612760+07:00 0HNGIMAFLSFHB:0000000C [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-24T15:23:26.7612760+07:00 0HNGIMAFLSFHA:0000000C [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - (ca22a1cb)
+2025-10-24T15:23:26.8109240+07:00 0HNGIMAFLSFHB:0000000C [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:23:26.8109240+07:00 0HNGIMAFLSFHA:0000000C [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:23:26.8111080+07:00 0HNGIMAFLSFHB:0000000C [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 - - - 204 - - 71.9559ms (791a596a)
+2025-10-24T15:23:26.8111090+07:00 0HNGIMAFLSFHA:0000000C [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - - 204 - - 71.9558ms (791a596a)
+2025-10-24T15:23:26.8120850+07:00 0HNGIMAFLSFHA:0000000D [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-24T15:23:26.8120870+07:00 0HNGIMAFLSFHB:0000000D [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - (ca22a1cb)
+2025-10-24T15:23:26.8121420+07:00 0HNGIMAFLSFHA:0000000D [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:23:26.8121640+07:00 0HNGIMAFLSFHB:0000000D [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:23:26.8127140+07:00 0HNGIMAFLSFHB:0000000D [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-24T15:23:26.8128460+07:00 0HNGIMAFLSFHB:0000000D [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-24T15:23:26.9837940+07:00 0HNGIMAFLSFHA:0000000D [INF] Executing endpoint '"WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)"' (500cc934)
+2025-10-24T15:23:26.9838750+07:00 0HNGIMAFLSFHA:0000000D [INF] Route matched with "{action = \"GetWarehouseTransferSearch\", controller = \"StockTransfer\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.StockTransfer.StockTransferViewDto]]] GetWarehouseTransferSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.StockTransferController" ("WebAPI"). (122b2fdf)
+2025-10-24T15:23:27.0589740+07:00 0HNGIMAFLSFHB:0000000D [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T15:23:27.0593090+07:00 0HNGIMAFLSFHB:0000000D [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-24T15:23:27.0670000+07:00 0HNGIMAFLSFHB:0000000D [INF] Executed DbCommand ("7"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-24T15:23:27.0715480+07:00 0HNGIMAFLSFHB:0000000D [INF] Executed DbCommand ("4"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-24T15:23:27.1159530+07:00 0HNGIMAFLSFHB:0000000D [INF] Executed DbCommand ("44"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-24T15:23:27.2161430+07:00 0HNGIMAFLSFHB:0000000D [INF] Executed DbCommand ("100"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-24T15:23:27.2174420+07:00 0HNGIMAFLSFHB:0000000D [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 158.3732ms. (50a9e262)
+2025-10-24T15:23:27.2175900+07:00 0HNGIMAFLSFHB:0000000D [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T15:23:27.2184290+07:00 0HNGIMAFLSFHB:0000000D [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 405.4042ms (afa2e885)
+2025-10-24T15:23:27.2184770+07:00 0HNGIMAFLSFHB:0000000D [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-24T15:23:27.2187930+07:00 0HNGIMAFLSFHB:0000000D [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - - 200 - application/json;+charset=utf-8 406.5115ms (791a596a)
+2025-10-24T15:23:27.3953250+07:00 0HNGIMAFLSFHA:0000000D [INF] Executing action method "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T15:23:27.4953010+07:00 0HNGIMAFLSFHA:0000000D [INF] Executed action method "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 99.8968ms. (50a9e262)
+2025-10-24T15:23:27.4954200+07:00 0HNGIMAFLSFHA:0000000D [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T15:23:27.4956410+07:00 0HNGIMAFLSFHA:0000000D [INF] Executed action "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)" in 511.5846ms (afa2e885)
+2025-10-24T15:23:27.4956620+07:00 0HNGIMAFLSFHA:0000000D [INF] Executed endpoint '"WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)"' (99874f2b)
+2025-10-24T15:23:27.4957310+07:00 0HNGIMAFLSFHA:0000000D [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 683.4542ms (791a596a)
+2025-10-24T15:55:14.6229640+07:00 0HNGIMAFLSFHC:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/stocktransfer/0 - - (ca22a1cb)
+2025-10-24T15:55:14.6244560+07:00 0HNGIMAFLSFHC:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:55:14.6253240+07:00 0HNGIMAFLSFHC:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/stocktransfer/0 - - - 204 - - 2.7390ms (791a596a)
+2025-10-24T15:55:14.6270960+07:00 0HNGIMAFLSFHC:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/stocktransfer/0 - - (ca22a1cb)
+2025-10-24T15:55:14.6277140+07:00 0HNGIMAFLSFHC:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:55:14.7401880+07:00 0HNGIMAFLSFHC:00000003 [INF] Executing endpoint '"WebAPI.Controllers.StockTransferController.GetWarehouseTransferDetail (WebAPI)"' (500cc934)
+2025-10-24T15:55:14.7432750+07:00 0HNGIMAFLSFHC:00000003 [INF] Route matched with "{action = \"GetWarehouseTransferDetail\", controller = \"StockTransfer\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.StockTransfer.StockTransferViewModel]]] GetWarehouseTransferDetail(Int32)" on controller "WebAPI.Controllers.StockTransferController" ("WebAPI"). (122b2fdf)
+2025-10-24T15:55:15.2217040+07:00 0HNGIMAFLSFHC:00000003 [INF] Executing action method "WebAPI.Controllers.StockTransferController.GetWarehouseTransferDetail (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T15:55:17.1375940+07:00 0HNGIMAFLSFHC:00000003 [INF] Executed action method "WebAPI.Controllers.StockTransferController.GetWarehouseTransferDetail (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 1915.8156ms. (50a9e262)
+2025-10-24T15:55:17.1377450+07:00 0HNGIMAFLSFHC:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T15:55:17.1435230+07:00 0HNGIMAFLSFHC:00000003 [INF] Executed action "WebAPI.Controllers.StockTransferController.GetWarehouseTransferDetail (WebAPI)" in 2400.189ms (afa2e885)
+2025-10-24T15:55:17.1435490+07:00 0HNGIMAFLSFHC:00000003 [INF] Executed endpoint '"WebAPI.Controllers.StockTransferController.GetWarehouseTransferDetail (WebAPI)"' (99874f2b)
+2025-10-24T15:55:17.1436090+07:00 0HNGIMAFLSFHC:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/stocktransfer/0 - - - 200 - application/json;+charset=utf-8 2516.5509ms (791a596a)
+2025-10-24T15:55:17.1496140+07:00 0HNGIMAFLSFHC:00000004 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/masterLocation/GetLocationCombobox?warehouseCode=undefined - - (ca22a1cb)
+2025-10-24T15:55:17.1496570+07:00 0HNGIMAFLSFHC:00000004 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:55:17.1496910+07:00 0HNGIMAFLSFHC:00000004 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/masterLocation/GetLocationCombobox?warehouseCode=undefined - - - 204 - - 0.0935ms (791a596a)
+2025-10-24T15:55:17.1502180+07:00 0HNGIMAFLSFHC:00000005 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/masterLocation/GetLocationCombobox?warehouseCode=undefined - - (ca22a1cb)
+2025-10-24T15:55:17.1502540+07:00 0HNGIMAFLSFHC:00000005 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:55:17.2629100+07:00 0HNGIMAFLSFHC:00000005 [INF] Executing endpoint '"WebAPI.Controllers.MasterLocationController.GetWarehouseCombobox (WebAPI)"' (500cc934)
+2025-10-24T15:55:17.2641070+07:00 0HNGIMAFLSFHC:00000005 [INF] Route matched with "{action = \"GetWarehouseCombobox\", controller = \"MasterLocation\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.Commons.ComboboxModel]]]] GetWarehouseCombobox(System.String)" on controller "WebAPI.Controllers.MasterLocationController" ("WebAPI"). (122b2fdf)
+2025-10-24T15:55:17.3344040+07:00 0HNGIMAFLSFHC:00000005 [INF] Executing action method "WebAPI.Controllers.MasterLocationController.GetWarehouseCombobox (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T15:55:17.3924180+07:00 0HNGIMAFLSFHC:00000005 [INF] Executed action method "WebAPI.Controllers.MasterLocationController.GetWarehouseCombobox (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 57.9687ms. (50a9e262)
+2025-10-24T15:55:17.3925200+07:00 0HNGIMAFLSFHC:00000005 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T15:55:17.3927150+07:00 0HNGIMAFLSFHC:00000005 [INF] Executed action "WebAPI.Controllers.MasterLocationController.GetWarehouseCombobox (WebAPI)" in 128.5879ms (afa2e885)
+2025-10-24T15:55:17.3927330+07:00 0HNGIMAFLSFHC:00000005 [INF] Executed endpoint '"WebAPI.Controllers.MasterLocationController.GetWarehouseCombobox (WebAPI)"' (99874f2b)
+2025-10-24T15:55:17.3927870+07:00 0HNGIMAFLSFHC:00000005 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/masterLocation/GetLocationCombobox?warehouseCode=undefined - - - 200 - application/json;+charset=utf-8 242.5585ms (791a596a)
+2025-10-24T15:55:17.3950930+07:00 0HNGIMAFLSFHC:00000006 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/masterLocation/GetLocationCombobox?warehouseCode=undefined - - (ca22a1cb)
+2025-10-24T15:55:17.3951460+07:00 0HNGIMAFLSFHC:00000006 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:55:17.6096750+07:00 0HNGIMAFLSFHC:00000006 [INF] Executing endpoint '"WebAPI.Controllers.MasterLocationController.GetWarehouseCombobox (WebAPI)"' (500cc934)
+2025-10-24T15:55:17.6097470+07:00 0HNGIMAFLSFHC:00000006 [INF] Route matched with "{action = \"GetWarehouseCombobox\", controller = \"MasterLocation\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.Commons.ComboboxModel]]]] GetWarehouseCombobox(System.String)" on controller "WebAPI.Controllers.MasterLocationController" ("WebAPI"). (122b2fdf)
+2025-10-24T15:55:17.6930270+07:00 0HNGIMAFLSFHC:00000006 [INF] Executing action method "WebAPI.Controllers.MasterLocationController.GetWarehouseCombobox (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T15:55:17.7295920+07:00 0HNGIMAFLSFHC:00000006 [INF] Executed action method "WebAPI.Controllers.MasterLocationController.GetWarehouseCombobox (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 36.5167ms. (50a9e262)
+2025-10-24T15:55:17.7296850+07:00 0HNGIMAFLSFHC:00000006 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T15:55:17.7298340+07:00 0HNGIMAFLSFHC:00000006 [INF] Executed action "WebAPI.Controllers.MasterLocationController.GetWarehouseCombobox (WebAPI)" in 120.0656ms (afa2e885)
+2025-10-24T15:55:17.7298570+07:00 0HNGIMAFLSFHC:00000006 [INF] Executed endpoint '"WebAPI.Controllers.MasterLocationController.GetWarehouseCombobox (WebAPI)"' (99874f2b)
+2025-10-24T15:55:17.7299080+07:00 0HNGIMAFLSFHC:00000006 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/masterLocation/GetLocationCombobox?warehouseCode=undefined - - - 200 - application/json;+charset=utf-8 334.8061ms (791a596a)
+2025-10-24T15:59:16.1443380+07:00 0HNGIMAFLSFHD:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - (ca22a1cb)
+2025-10-24T15:59:16.1443180+07:00 0HNGIMAFLSFHC:00000007 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-24T15:59:16.1481390+07:00 0HNGIMAFLSFHD:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:59:16.1481390+07:00 0HNGIMAFLSFHC:00000007 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:59:16.1499910+07:00 0HNGIMAFLSFHC:00000007 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 - - - 204 - - 55.7964ms (791a596a)
+2025-10-24T15:59:16.1499910+07:00 0HNGIMAFLSFHD:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - - 204 - - 5.6415ms (791a596a)
+2025-10-24T15:59:16.1522150+07:00 0HNGIMAFLSFHC:00000008 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - (ca22a1cb)
+2025-10-24T15:59:16.1523850+07:00 0HNGIMAFLSFHD:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-24T15:59:16.1524590+07:00 0HNGIMAFLSFHD:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:59:16.1530100+07:00 0HNGIMAFLSFHC:00000008 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T15:59:16.1559870+07:00 0HNGIMAFLSFHC:00000008 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-24T15:59:16.1569040+07:00 0HNGIMAFLSFHC:00000008 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-24T15:59:16.3212310+07:00 0HNGIMAFLSFHD:00000003 [INF] Executing endpoint '"WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)"' (500cc934)
+2025-10-24T15:59:16.3213410+07:00 0HNGIMAFLSFHD:00000003 [INF] Route matched with "{action = \"GetWarehouseTransferSearch\", controller = \"StockTransfer\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.StockTransfer.StockTransferViewDto]]] GetWarehouseTransferSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.StockTransferController" ("WebAPI"). (122b2fdf)
+2025-10-24T15:59:16.4171270+07:00 0HNGIMAFLSFHC:00000008 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T15:59:16.4175900+07:00 0HNGIMAFLSFHC:00000008 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-24T15:59:16.6202350+07:00 0HNGIMAFLSFHD:00000003 [INF] Executing action method "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T15:59:16.6270060+07:00 0HNGIMAFLSFHC:00000008 [INF] Executed DbCommand ("6"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-24T15:59:16.6343930+07:00 0HNGIMAFLSFHC:00000008 [INF] Executed DbCommand ("6"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-24T15:59:16.6409580+07:00 0HNGIMAFLSFHC:00000008 [INF] Executed DbCommand ("6"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-24T15:59:16.6459450+07:00 0HNGIMAFLSFHD:00000003 [INF] Executed action method "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 25.6431ms. (50a9e262)
+2025-10-24T15:59:16.6460730+07:00 0HNGIMAFLSFHD:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T15:59:16.6465130+07:00 0HNGIMAFLSFHD:00000003 [INF] Executed action "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)" in 325.1451ms (afa2e885)
+2025-10-24T15:59:16.6465360+07:00 0HNGIMAFLSFHD:00000003 [INF] Executed endpoint '"WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)"' (99874f2b)
+2025-10-24T15:59:16.6466100+07:00 0HNGIMAFLSFHD:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 494.3727ms (791a596a)
+2025-10-24T15:59:16.6740050+07:00 0HNGIMAFLSFHC:00000008 [INF] Executed DbCommand ("32"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-24T15:59:16.6748960+07:00 0HNGIMAFLSFHC:00000008 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 257.7177ms. (50a9e262)
+2025-10-24T15:59:16.6750370+07:00 0HNGIMAFLSFHC:00000008 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T15:59:16.6758860+07:00 0HNGIMAFLSFHC:00000008 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 518.867ms (afa2e885)
+2025-10-24T15:59:16.6759130+07:00 0HNGIMAFLSFHC:00000008 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-24T15:59:16.6760600+07:00 0HNGIMAFLSFHC:00000008 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - - 200 - application/json;+charset=utf-8 523.8364ms (791a596a)
+2025-10-24T16:33:58.6794650+07:00 0HNGIMAFLSFHF:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - (ca22a1cb)
+2025-10-24T16:33:58.6794650+07:00 0HNGIMAFLSFHE:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-10-24T16:33:58.6812120+07:00 0HNGIMAFLSFHE:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T16:33:58.6812120+07:00 0HNGIMAFLSFHF:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T16:33:58.6818340+07:00 0HNGIMAFLSFHF:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - - 204 - - 2.8434ms (791a596a)
+2025-10-24T16:33:58.6818340+07:00 0HNGIMAFLSFHE:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 - - - 204 - - 2.8447ms (791a596a)
+2025-10-24T16:33:58.8610350+07:00 0HNGIMAFLSFHE:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - (ca22a1cb)
+2025-10-24T16:33:58.8611420+07:00 0HNGIMAFLSFHF:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-10-24T16:33:58.8612520+07:00 0HNGIMAFLSFHF:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T16:33:58.8617740+07:00 0HNGIMAFLSFHE:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-10-24T16:33:58.8657010+07:00 0HNGIMAFLSFHE:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-10-24T16:33:58.8666760+07:00 0HNGIMAFLSFHE:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-10-24T16:33:58.9818860+07:00 0HNGIMAFLSFHF:00000003 [INF] Executing endpoint '"WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)"' (500cc934)
+2025-10-24T16:33:58.9819520+07:00 0HNGIMAFLSFHF:00000003 [INF] Route matched with "{action = \"GetWarehouseTransferSearch\", controller = \"StockTransfer\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[Libs.Models.StockTransfer.StockTransferViewDto]]] GetWarehouseTransferSearch(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.StockTransferController" ("WebAPI"). (122b2fdf)
+2025-10-24T16:34:00.0114350+07:00 0HNGIMAFLSFHE:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T16:34:00.0119170+07:00 0HNGIMAFLSFHE:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-10-24T16:34:00.1554260+07:00 0HNGIMAFLSFHE:00000003 [INF] Executed DbCommand ("143"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-10-24T16:34:00.1635520+07:00 0HNGIMAFLSFHE:00000003 [INF] Executed DbCommand ("7"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-10-24T16:34:00.1698880+07:00 0HNGIMAFLSFHE:00000003 [INF] Executed DbCommand ("5"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-10-24T16:34:00.1980810+07:00 0HNGIMAFLSFHE:00000003 [INF] Executed DbCommand ("27"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-10-24T16:34:00.1992270+07:00 0HNGIMAFLSFHE:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 187.7343ms. (50a9e262)
+2025-10-24T16:34:00.1995030+07:00 0HNGIMAFLSFHE:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T16:34:00.2014200+07:00 0HNGIMAFLSFHE:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 1334.6405ms (afa2e885)
+2025-10-24T16:34:00.2014640+07:00 0HNGIMAFLSFHE:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-10-24T16:34:00.2016130+07:00 0HNGIMAFLSFHE:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5222/api/systemControl/getControl?screenCode=StockTransferDetail - - - 200 - application/json;+charset=utf-8 1376.1110ms (791a596a)
+2025-10-24T16:34:00.2440570+07:00 0HNGIMAFLSFHF:00000003 [INF] Executing action method "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)" - Validation state: Valid (dad538d7)
+2025-10-24T16:34:00.3119140+07:00 0HNGIMAFLSFHF:00000003 [INF] Executed action method "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 67.7205ms. (50a9e262)
+2025-10-24T16:34:00.3123490+07:00 0HNGIMAFLSFHF:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-10-24T16:34:00.3132960+07:00 0HNGIMAFLSFHF:00000003 [INF] Executed action "WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)" in 1331.3037ms (afa2e885)
+2025-10-24T16:34:00.3133850+07:00 0HNGIMAFLSFHF:00000003 [INF] Executed endpoint '"WebAPI.Controllers.StockTransferController.GetWarehouseTransferSearch (WebAPI)"' (99874f2b)
+2025-10-24T16:34:00.3135670+07:00 0HNGIMAFLSFHF:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5222/api/stocktransfer/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 1488.0542ms (791a596a)

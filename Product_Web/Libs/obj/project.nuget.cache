@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "dgSpecHash": "q+yAtdh0cnc=",
+  "success": true,
+  "projectFilePath": "/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/Libs/Libs.csproj",
+  "expectedPackageFiles": [
+    "/Users/haidang/.nuget/packages/microsoft.aspnetcore.http.abstractions/2.2.0/microsoft.aspnetcore.http.abstractions.2.2.0.nupkg.sha512",
+    "/Users/haidang/.nuget/packages/microsoft.aspnetcore.http.features/6.0.0-preview.4.21253.5/microsoft.aspnetcore.http.features.6.0.0-preview.4.21253.5.nupkg.sha512",
+    "/Users/haidang/.nuget/packages/microsoft.extensions.localization.abstractions/9.0.0/microsoft.extensions.localization.abstractions.9.0.0.nupkg.sha512",
+    "/Users/haidang/.nuget/packages/microsoft.extensions.primitives/6.0.0-preview.4.21253.7/microsoft.extensions.primitives.6.0.0-preview.4.21253.7.nupkg.sha512",
+    "/Users/haidang/.nuget/packages/system.io.pipelines/6.0.0-preview.4.21253.7/system.io.pipelines.6.0.0-preview.4.21253.7.nupkg.sha512",
+    "/Users/haidang/.nuget/packages/system.runtime.compilerservices.unsafe/6.0.0-preview.4.21253.7/system.runtime.compilerservices.unsafe.6.0.0-preview.4.21253.7.nupkg.sha512",
+    "/Users/haidang/.nuget/packages/system.text.encodings.web/4.5.0/system.text.encodings.web.4.5.0.nupkg.sha512"
+  ],
+  "logs": []
+}

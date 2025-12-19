@@ -1,0 +1,112 @@
+﻿@using Microsoft.AspNetCore.Builder
+@using Microsoft.Extensions.Options
+@using System.IO
+@using System.Web;
+@using static Libs.Constants.SCREENS
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer localizer
+@{
+    ViewData["Title"] = "Log in";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+    <title>@ViewData["Title"] - Web Application</title>
+    <partial name="_Styles" />
+</head>
+<body>
+    <!-- Background -->
+    <div class="account-pages">
+        <div class="navbar-right d-flex list-inline float-right mb-0">
+            @await Html.PartialAsync("_CulturePartial")
+        </div>
+    </div>
+    <!-- Begin page -->
+    <div class="wrapper-page">
+
+        <div class="card">
+            <div class="card-body">
+                <h3 class="text-center m-0">
+                    <img src="~/images/logo_hds.png" alt="" height="100" width="110" />
+                    @* <img src="~/images/THH_HDS.jpg" alt="" height="65" width="220" /> *@
+                </h3>
+                <div class="p-3">
+                    <h4 class="text-muted font-18 m-b-5 text-center">@localizer["Welcome"]</h4>
+                    <p class="text-muted text-center">@localizer["SignIn"]</p>
+
+                    @if (ViewBag.Message != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                            @ViewBag.Message
+                        </div>
+                    }
+
+                    <form class="form-horizontal m-t-30" asp-controller="@SystemLogin" asp-action="Index" method="post">
+                        <div class="form-group">
+                            <label for="username">@localizer["Username"]</label>
+                            <input type="text" class="form-control" id="username" name="username" placeholder="@localizer["Place-UserName"]" autocomplete="off">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userpassword">@localizer["Password"]</label>
+                            <input type="password" class="form-control" id="password" name="password" placeholder="@localizer["Place-Password"]" autocomplete="off">
+                        </div>
+
+                        <div class="form-group row m-t-20">
+                            <div class="col-8">
+                                @* <a href="@Url.Action("RecoverPassword", "Account")" class="text-muted"><i class="mdi mdi-lock"></i>@localizer["Forgot"]</a> *@
+                            </div>
+                            <div class="col-4 text-right">
+                                <button class="btn btn-primary w-md waves-effect waves-light" type="submit">@localizer["Login"]</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="m-t-40 text-center">
+            <p class="text-white-50">@localizer["Question"]<a href="@Url.Action("Register", "Account")" class="text-white"> @localizer["Signup"]</a> </p>
+            <p class="text-muted">Copyright &copy; 2022 <span class="d-none d-sm-inline-block">- Software company. All rights reserved.</span>
+        </div>
+
+    </div>
+    <!-- END wrapper -->
+
+    <partial name="_Scripts" />
+    @if (ViewBag.Message == "License")
+    {
+        <script>
+            $(document).ready(function() {
+                @* swal({
+                    title: "Hết hạn dùng thử",
+                    text: "Hệ thống của bạn đã hết hạn dùng thử!",
+                    type: "warning",
+                    confirmButtonClass: 'btn btn-success', 
+                }) *@
+
+                swal({
+                    title: "Xác thực",
+                    text: "Bạn muốn Xác thực không?",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonClass: 'btn btn-success',
+                    cancelButtonClass: 'btn btn-danger m-l-10',
+                    cancelButtonText: 'Đóng',
+                    confirmButtonText: "Xác nhận",
+                }).then(function () {
+                    window.location.href = "@Url.Action("DownloadMachineInfoFile", "License")";
+                });
+            });
+        </script>
+    }
+</body>
+</html>

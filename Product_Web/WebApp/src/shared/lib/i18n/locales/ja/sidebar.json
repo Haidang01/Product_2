@@ -1,0 +1,59 @@
+{
+  "menu": {
+    "dashboard": "ダッシュボード",
+    "sale_order": "顧客注文管理",
+    "purchase_order": "材料購入管理",
+    "produce_instruction": "生産指示管理",
+    "produce_withdrawal": "材料引き出し",
+    "produce_transfer": "指示に基づく倉庫移動",
+    "produce_in": "生産実績倉庫入庫",
+    "produce_withdrawal_detail": "実際の材料引き出し",
+    "stock_transfer": "倉庫間移動",
+    "traceability": "トレーサビリティ",
+    "warehouse-diagram": "倉庫図",
+    "stock_inventory": "在庫棚卸",
+    "stock_report": "在庫レポート",
+    "master_management": "マスタ管理",
+    "label_print_history": "パレットラベル印刷履歴",
+    "stock_group": "在庫管理",
+    "produce_group": "生産管理",
+    "sale_group": "販売管理",
+    "purchase_group": "原材料管理",
+    "report_group": "レポート",
+    "stock_first": "初回在庫",
+    "stock_in": "入庫",
+    "stock_out": "出庫",
+    "master": {
+      "product": "製品",
+      "bom": "部品表 (BOM)",
+      "process": "工程",
+      "mold": "型",
+      "customer_vendor": "顧客 / サプライヤー",
+      "factory": "工場",
+      "product_type": "製品タイプ",
+      "product_group": "製品グループ",
+      "error": "エラー",
+      "location": "倉庫",
+      "produce_time": "生産時間",
+      "machine": "機械",
+      "work_center": "作業センター",
+      "purchase_price": "購入価格",
+      "sale_price": "販売価格",
+      "product_process": "製品工程図"
+    },
+    "user_management": "システム管理",
+    "user": {
+      "user_account": "アカウント管理",
+      "user_group": "権限管理",
+      "user_config": "システム設定"
+    },
+    "system_management": "System Management",
+    "system": {
+      "system_menu": "メニュー管理",
+      "system_screen": "機能管理",
+      "system_dictionary": "辞書管理",
+      "system_constant": "定数管理",
+      "system_translate": "多言語管理"
+    }
+  }
+}

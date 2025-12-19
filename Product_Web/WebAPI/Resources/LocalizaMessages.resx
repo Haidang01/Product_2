@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <!-- Error -->
+    <data name="errors.access_denied" xml:space="preserve">
+        <value>Access denied</value>
+    </data>
+    <data name="errors.bad_request" xml:space="preserve">
+        <value>Bad request</value>
+    </data>
+    <data name="errors.code_is_duplicated" xml:space="preserve">
+        <value>Code is duplicated</value>
+    </data>
+    <data name="errors.conflict" xml:space="preserve">
+        <value>Conflict</value>
+    </data>
+    <data name="errors.entity_not_found" xml:space="preserve">
+        <value>Not found {0} with id = {1}</value>
+    </data>
+    <data name="errors.invalid_account" xml:space="preserve">
+        <value>The account or password is incorrect.</value>
+    </data>
+    <data name="errors.exists_by_code" xml:space="preserve">
+        <value>Exists by code = {0}</value>
+    </data>
+    <data name="errors.exists_by_name" xml:space="preserve">
+        <value>Exists by name = {0}</value>
+    </data>
+    <data name="errors.internal_server_error" xml:space="preserve">
+        <value>Internal server error</value>
+    </data>
+    <data name="errors.invalid_value" xml:space="preserve">
+        <value>Invalid value</value>
+    </data>
+    <data name="errors.existed_account" xml:space="preserve">
+        <value>The account already exists.</value>
+    </data>
+    <data name="errors.name_is_duplicated" xml:space="preserve">
+        <value>Name is duplicated</value>
+    </data>
+    <data name="errors.not_authentication" xml:space="preserve">
+        <value>Not authentication</value>
+    </data>
+    <data name="errors.not_found" xml:space="preserve">
+        <value>Not found</value>
+    </data>
+    <data name="errors.unauthorized" xml:space="preserve">
+        <value>Unauthorized</value>
+    </data>
+
+    <!-- Not_found -->
+    <data name="errors.not_found.mold" xml:space="preserve">
+        <value>Mold does not exist on the system. Please check again!</value>
+    </data>
+    <data name="errors.not_found.account" xml:space="preserve">
+        <value>Account does not exist on the system. Please check again!</value>
+    </data>
+    <data name="errors.not_found.product" xml:space="preserve">
+        <value>Product does not exist on the system. Please check again!</value>
+    </data>
+
+    <!-- Message -->
+    <data name="messages.created" xml:space="preserve">
+        <value>Created</value>
+    </data>
+    <data name="messages.deleted" xml:space="preserve">
+        <value>Deleted</value>
+    </data>
+    <data name="messages.no_content" xml:space="preserve">
+        <value>No content</value>
+    </data>
+    <data name="messages.ok" xml:space="preserve">
+        <value>Success</value>
+    </data>
+    <data name="messages.updated" xml:space="preserve">
+        <value>Updated</value>
+    </data>
+    <data name="entity.mold" xml:space="preserve">
+        <value>Mold</value>
+    </data>
+</root>

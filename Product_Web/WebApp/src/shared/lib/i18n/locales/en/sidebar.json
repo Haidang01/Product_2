@@ -1,0 +1,59 @@
+{
+  "menu": {
+    "dashboard": "Dashboard",
+    "sale_order": "Customer Order Management",
+    "purchase_order": "Material Purchase Management",
+    "produce_instruction": "Production Instruction Management",
+    "produce_instruction_progress": "Production Progress Management",
+    "produce_withdrawal": "Material Withdrawal",
+    "produce_withdrawal_detail": "Actual Material Withdrawal",
+    "produce_transfer": "Production order transfer",
+    "stock_transfer": "Warehouse Transfer",
+    "traceability": "Traceability",
+    "stock_inventory": "Stock Inventory",
+    "warehouse-diagram": "Warehouse Diagram",
+    "stock_report": "Stock Report",
+    "master_management": "Master Management",
+    "label_print_history": "Label Print History",
+    "stock_group": "Stock Management",
+    "produce_group": "Production Management",
+    "sale_group": "Sales Management",
+    "purchase_group": "Material Management",
+    "report_group": "Report",
+    "stock_first": "First Stock",
+    "stock_in": "Stock In",
+    "stock_out": "Stock Out",
+    "master": {
+      "product": "Product",
+      "bom": "Bill of Materials (BOM)",
+      "process": "Process",
+      "mold": "Mold Master",
+      "customer_vendor": "Customer / Supplier",
+      "factory": "Factory",
+      "product_type": "Product Type",
+      "product_group": "Product Group",
+      "error": "Error",
+      "location": "Location",
+      "produce_time": "Production Time",
+      "machine": "Production Machine Master",
+      "work_center": "Work Center",
+      "purchase_price": "Purchase Price",
+      "sale_price": "Sale Price",
+      "product_process": "Product Process Flow"
+    },
+    "user_management": "System Management",
+    "user": {
+      "user_account": "Account Management",
+      "user_group": "Permission Management",
+      "user_config": "Configuration Management"
+    },
+    "system_management": "System Management",
+    "system": {
+      "system_menu": "Menu Management",
+      "system_screen": "Function Management",
+      "system_dictionary": "Dictionary Management",
+      "system_constant": "Constant Configuration",
+      "system_translate": "Multilanguage Configuration"
+    }
+  }
+}

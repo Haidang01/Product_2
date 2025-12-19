@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <!-- Error -->
+    <data name="errors.access_denied" xml:space="preserve">
+    <value>アクセス拒否</value>
+</data>
+    <data name="errors.bad_request" xml:space="preserve">
+    <value>不正なリクエスト</value>
+</data>
+    <data name="errors.code_is_duplicated" xml:space="preserve">
+    <value>コードが重複しています</value>
+</data>
+    <data name="errors.conflict" xml:space="preserve">
+    <value>競合</value>
+</data>
+    <data name="errors.entity_not_found" xml:space="preserve">
+    <value>{0}がID = {1}で見つかりません</value>
+</data>
+    <data name="errors.invalid_account" xml:space="preserve">
+    <value>アカウントまたはパスワードが間違っています</value>
+</data>
+    <data name="errors.exists_by_code" xml:space="preserve">
+    <value>コード = {0}で既に存在します</value>
+</data>
+    <data name="errors.exists_by_name" xml:space="preserve">
+    <value>名前 = {0}で既に存在します</value>
+</data>
+    <data name="errors.internal_server_error" xml:space="preserve">
+    <value>内部サーバーエラー</value>
+</data>
+    <data name="errors.invalid_value" xml:space="preserve">
+    <value>無効な値</value>
+</data>
+    <data name="errors.existed_account" xml:space="preserve">
+    <value>アカウントは既に存在します</value>
+</data>
+    <data name="errors.name_is_duplicated" xml:space="preserve">
+    <value>名前が重複しています</value>
+</data>
+    <data name="errors.not_authentication" xml:space="preserve">
+    <value>認証されていません</value>
+</data>
+    <data name="errors.not_found" xml:space="preserve">
+    <value>見つかりません</value>
+</data>
+    <data name="errors.unauthorized" xml:space="preserve">
+    <value>認証されていません</value>
+</data>
+
+    <!-- Not_found -->
+    <data name="errors.not_found.mold" xml:space="preserve">
+    <value>システムに金型が存在しません。もう一度確認してください！</value>
+</data>
+    <data name="errors.not_found.account" xml:space="preserve">
+    <value>システムにアカウントが存在しません。もう一度確認してください！</value>
+</data>
+    <data name="errors.not_found.product" xml:space="preserve">
+    <value>システムに製品が存在しません。もう一度確認してください！</value>
+</data>
+
+    <!-- Message -->
+    <data name="messages.created" xml:space="preserve">
+    <value>作成しました</value>
+</data>
+    <data name="messages.deleted" xml:space="preserve">
+    <value>削除しました</value>
+</data>
+    <data name="messages.no_content" xml:space="preserve">
+    <value>コンテンツなし</value>
+</data>
+    <data name="messages.ok" xml:space="preserve">
+    <value>成功</value>
+</data>
+    <data name="messages.updated" xml:space="preserve">
+    <value>更新されました</value>
+</data>
+    <data name="entity.mold" xml:space="preserve">
+        <value>金型</value>
+    </data>
+</root>

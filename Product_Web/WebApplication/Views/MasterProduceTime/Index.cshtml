@@ -1,0 +1,223 @@
+﻿@using System.Globalization
+@using Libs.Constants
+@using Microsoft.Extensions.Localization
+@using WebApplication.Helpers
+@using HD_WebComponents.Models;
+@using static Libs.Constants.SCREENS
+@using static Libs.Constants.ACTIONS
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer localizer
+@{
+    ViewData["Title"] = "Produce Time Master";
+    var langHelper = LanguageHelper.GetLanguageComponents();
+    var screenName = MasterProduceTime;
+
+    Dictionary<string, string> columnTranslate = new Dictionary<string, string>();
+    columnTranslate.Add("ProductCode", localizer.GetString("ProductCode"));
+
+    //Columns init
+    List<ColumnModel> columns = new List<ColumnModel>
+    {
+        new ColumnModel (name:"ID", header:"#", searchVisible:false),
+        new ColumnModel (name:"ProductCode", header:localizer.GetString("ProductCode")),
+        new ColumnModel (name:"ProductName", header:localizer.GetString("ProductName")),
+        new ColumnModel (name:"SetupHour", header:localizer.GetString("SetupHour")),
+        new ColumnModel (name:"StandardProduceTimeHour", header:localizer.GetString("StandardProduceTimeHour")),
+        new ColumnModel (name:"Factory", header:localizer.GetString("Factory")),
+        new ColumnModel (name:"Department", header:localizer.GetString("Department")),
+    };
+
+    //SearchArea init
+    SearchAreaModel searchArea = new SearchAreaModel(columns: columns);
+    searchArea.AddButton(text: @langHelper.Search, isModalTarget: true, iconClass: "fa fa-search");
+    searchArea.AddButton(text: @langHelper.Add, onClick: "ShowAddModal()", iconClass: "fa fa-plus");
+    searchArea.AddButton(text: langHelper.DownloadTemplate, onClick: "DownloadTemplate()", iconClass: "fas fa-download", allowAction: SystemPermission.CheckAction(MasterProduceTime, DownloadTemplate));
+    searchArea.AddButton(text: langHelper.UploadData, onClick: "ShowModalUpload()", iconClass: "fas fa-upload", allowAction: SystemPermission.CheckAction(MasterProduceTime, UploadData));
+
+    searchArea.SetOnLoad(requestUrl: $"/MasterProduceTime/Search");
+
+    //Table init
+    TableModel tableComponent = new TableModel(columns: columns, searchArea: searchArea);
+    tableComponent.SetOnDelete($"/MasterProduceTime/Delete");
+
+    //Controls for Modal Add, Edit
+    var controlProductCode = new ControlModel(name: "ProductCode", header: localizer.GetString("ProductCode"), type: ControlType.Select, isRequired: true);
+    var controlSetupHour = new ControlModel(name: "SetupHour", header: localizer.GetString("SetupHour"), isRequired: true);
+    var controlStandardProduceTimeHour = new ControlModel(name: "StandardProduceTimeHour", header: localizer.GetString("StandardProduceTimeHour"), isRequired: true);
+    var controlEProductCode = new ControlModel(name: "ProductCode", header: localizer.GetString("ProductCode"), isReadonly: true);
+
+    //Modal Add: Init
+    ModalModel modalAdd = new ModalModel(modalName: "Add", type: ModalType.Add, header: @langHelper.Add);
+    modalAdd.AddRow(controlProductCode);
+    modalAdd.AddRow(controlSetupHour);
+    modalAdd.AddRow(controlStandardProduceTimeHour);
+    modalAdd.SetOnSubmit(requestUrl: $"/MasterProduceTime/Upsert");
+
+    //Modal Edit: Init
+    ModalModel modalEdit = new ModalModel(modalName: "Edit", type: ModalType.Edit, header: @langHelper.Edit, controlPrefixId: "e");
+    modalEdit.AddHiddenControl(name: "Id");
+    modalEdit.AddRow(controlEProductCode);
+    modalEdit.AddRow(controlSetupHour);
+    modalEdit.AddRow(controlStandardProduceTimeHour);
+    modalEdit.SetOnSubmit(requestUrl: $"/MasterProduceTime/Upsert");
+
+    //Modal Upload
+    ModalModel modalUploadData = new ModalModel(modalName: "Upload", type: ModalType.UploadFile, header: @langHelper.UploadData);
+    var controlSelectFile_Upload = new ControlModel(id: "SelectFile_Upload", name: "File", header: @langHelper.FileUpload, type: ControlType.ChooseFile, fileAccept: ".xlsx", isRequired: true);
+    modalUploadData.AddRow(controlSelectFile_Upload);
+    modalUploadData.SetOnSubmit(requestUrl: "/MasterProduceTime/UploadData");
+}
+@await Component.InvokeAsync("SearchArea", searchArea)
+@await Component.InvokeAsync("Table", tableComponent)
+@await Component.InvokeAsync("Modal", modalAdd)
+@await Component.InvokeAsync("Modal", modalEdit)
+@await Component.InvokeAsync("Modal", modalUploadData)
+
+@section Scripts
+{
+    <script>
+        $(document).ready(function () {
+
+        });
+
+        function LoadData(dataApi) {
+            $('#@tableComponent.Id').DataTable({
+                destroy: true,
+                searching: false,
+                ordering: false,
+                scrollX: true,
+                language: {
+                    lengthMenu: '@langHelper.dt_lang_lengthMenu',
+                    zeroRecords: '@langHelper.dt_lang_zeroRecords',
+                    info: '@langHelper.dt_lang_info',
+                    infoEmpty: '@langHelper.dt_lang_infoEmpty',
+                    infoFiltered: '@langHelper.dt_lang_infoFiltered',
+                    search: '@langHelper.dt_lang_search',
+                    paginate: {
+                        previous: '@langHelper.dt_lang_paginate_previous',
+                        next: '@langHelper.dt_lang_paginate_next',
+                    }
+                },
+                data: dataApi,
+                columns: [
+                    {
+                        data: 'id',
+                        render: function (data) {
+                            // return '<a href="javascript:void(0);" onclick = "ShowEditModal(' + data + ')" > <i class="fas fa-pencil-alt" > </i></a >'
+                            //     + '<a href="javascript:void(0);" onclick = "Delete(' + data + ')" class="sa-warning" > <i class="fa fa-trash" > </i></a >'
+                            var actionDetail = "";
+                            actionDetail += AddButtonEdit('ShowEditModal(' + data + ')');
+                            actionDetail += AddButtonDelete('Delete(' + data + ')');
+                            return actionDetail
+                        }
+                    },
+                    { data: 'productCode' },
+                    { data: 'productName' },
+                    { data: 'setupHour' },
+                    { data: 'standardProduceTimeHour' },
+                    { data: 'factory' },
+                    { data: 'department' },
+                ],
+                columnDefs: [
+                    { className: "text-center", targets: [0] },
+                    { className: "text-right", targets: [3, 4] }
+                ]
+            });
+        }
+
+        // function QuickSearch() {
+        //     var searchData = $("#@searchArea.QuickSearchForm").serialize();
+        //     const dataRes = CallWebApi('POST', '/MasterProduceTime/Search', searchData, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+        //     const dataApi = dataRes.responseJSON.data;
+        //     LoadData(dataApi);
+        // };
+
+        // function AdvancedSearch() {
+        //     var searchData = $("#@searchArea.AdvancedSearchForm").serialize();
+        //     const dataRes = CallWebApi('POST', '/MasterProduceTime/Search', searchData, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+        //     const dataApi = dataRes.responseJSON.data;
+        //     LoadData(dataApi);
+        // };
+
+        function ShowAddModal() {
+            const dataRes = CallWebApi('GET', '/MasterProduceTime/GetModalData?Id=0', null, 'application/json;charset=UTF-8', 'json');
+            const data = dataRes.responseJSON.data;
+            if (data != null) {
+                $("#ProductCode").html(LoadOptions(data.products));
+
+                $("#SetupHour").val(data.setupHour);
+                $("#StandardProduceTimeHour").val(data.standardProduceTimeHour);
+
+                $("#@modalAdd.ModalName").modal('show');
+            }
+        };
+
+        // function AddNew() {
+        //     var data = $("#addForm").serialize();
+        //     const dataRes = CallWebApi('POST', '/MasterProduceTime/Upsert', data, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+        //     const dataApi = dataRes.responseJSON;
+
+        //     if (dataApi.responseCode == 200) {
+        //         QuickSearch();
+
+        //         swal({
+        //             title: '@langHelper.swal_msg_success_title',
+        //             text: '@langHelper.swal_msg_add_success_text',
+        //             timer: 2000,
+        //             type: '@langHelper.swal_msg_success_type',
+        //         }).then(
+        //             function () {
+        //             },
+        //             // handling the promise rejection
+        //             function (dismiss) {
+        //                 if (dismiss === 'timer') {
+        //                 }
+        //             }
+        //         );
+
+        //         $("#addModal").modal('hide');
+        //     } else {
+        //         swal({
+        //             title: '@langHelper.swal_msg_failure_title',
+        //             //text: '@langHelper.swal_msg_add_failure_text',
+        //             text: dataApi.message,
+        //             type: '@langHelper.swal_exception_type',
+        //         })
+        //     }
+        // };
+
+        function ShowEditModal(id) {
+            const dataRes = CallWebApi('GET', '/MasterProduceTime/GetModalData?Id=' + id, null, 'application/json;charset=UTF-8', 'json');
+            const data = dataRes.responseJSON.data;
+            if (data != null) {
+                $("#eId").val(data.id);
+                $("#eProductCode").val(data.product);
+                $("#eSetupHour").val(data.setupHour);
+                $("#eStandardProduceTimeHour").val(data.standardProduceTimeHour);
+
+                $("#@modalEdit.ModalName").modal('show');
+            }
+        };
+
+        function ShowModalUpload() {
+            $("#@modalUploadData.ModalName").modal('show');
+        }
+
+        function DownloadTemplate() {
+            const dataRes = CallWebApi('GET', '/@screenName/DownloadTemplate', null, 'application/json;charset=UTF-8', 'json');
+            const dataApi = JSON.parse(dataRes.responseText);
+
+            if (dataApi.responseCode == 200) {
+                const excelBase64Data = dataApi.data;
+                const newFileName = "@FilePaths.MasterProduceTime";
+                ExportExcel(newFileName, excelBase64Data);
+
+            } else {
+                swal({
+                    title: '@langHelper.swal_msg_failure_title',
+                    text: dataApi.message,
+                    type: '@langHelper.swal_exception_type',
+                });
+            }
+        }
+    </script>
+}

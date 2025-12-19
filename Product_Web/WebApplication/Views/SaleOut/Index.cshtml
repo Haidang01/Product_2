@@ -1,0 +1,916 @@
+﻿@using System.Globalization
+@using HD_WebComponents.Models;
+@using Libs.Constants
+@using Microsoft.Extensions.Localization
+@using static Libs.Constants.SCREENS
+@using static Libs.Constants.ACTIONS
+@using WebApplication.Helpers
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer localizer
+@{
+    ViewData["Title"] = "Stock out";
+    var langHelper = LanguageHelper.GetLanguageComponents();
+    string screenName = SaleOut;
+
+    //Columns init
+    List<ColumnModel> columns = new List<ColumnModel>
+    {
+        new ColumnModel (name:"ID", header:"#", searchVisible:false),
+        new ColumnModel (name:"Pono", header:localizer.GetString("SoNo")),
+        new ColumnModel (name:"BranchCode", header:localizer.GetString("BranchCode")),
+        new ColumnModel (name:"ProductCode", header:localizer.GetString("ProductCode")),
+        new ColumnModel (name:"ProductName", header:localizer.GetString("ProductName")),
+        new ColumnModel (name:"NumOfPlan", header:localizer.GetString("NumOfPlan")),
+        new ColumnModel (name:"Quantity", header:localizer.GetString("Quantity")),
+        new ColumnModel (name:"Remaining", header:localizer.GetString("RemainingQty")),
+        new ColumnModel (name:"NumberOutputed", header:localizer.GetString("NumberOutputed")),
+        new ColumnModel (name:"LotNo", header:localizer.GetString("LotNo")),
+        new ColumnModel (name:"Warehouse", header:localizer.GetString("Warehouse")),
+        new ColumnModel (name:"DeliveryDate", header:localizer.GetString("DeliveryDate")),
+        new ColumnModel (name:"Customer", header:localizer.GetString("Customer")),
+        new ColumnModel (name:"DeliveryPlace", header:localizer.GetString("DeliveryPlace")),
+        new ColumnModel (name:"Factory", header:localizer.GetString("Factory")),
+        new ColumnModel (name:"Department", header:localizer.GetString("Department")),
+    };
+
+    //SearchArea init
+    SearchAreaModel searchArea = new SearchAreaModel(columns: columns);
+    searchArea.AddButton(text: @langHelper.Search, isModalTarget: true, iconClass: "fa fa-search");
+    searchArea.AddButton(text: @langHelper.Add, onClick: "ShowAddModal()", iconClass: "fa fa-plus", allowAction: SystemPermission.CheckAction(screenName, Add));
+    searchArea.AddButton(text: langHelper.DownloadTemplate, onClick: "DownloadTemplate()", iconClass: "fas fa-download", allowAction: SystemPermission.CheckAction(screenName, DownloadTemplate));
+    searchArea.AddButton(text: langHelper.UploadData, onClick: "ShowModalUpload()", iconClass: "fas fa-upload", allowAction: SystemPermission.CheckAction(screenName, UploadData));
+    searchArea.AddButton(text: langHelper.ViewDetail, onClick: "GetDetail()", iconClass: "fa fa-arrow-right", allowAction: SystemPermission.CheckAction(screenName, ViewDetail));
+    searchArea.SetOnLoad(requestUrl: $"/{screenName}/Search");
+
+    //Table init
+    TableModel tableComponent = new TableModel(columns: columns, searchArea: searchArea);
+    tableComponent.SetOnDelete($"/{screenName}/Delete");
+
+    //Control for Modal Add, Edit
+    var controlSoNo = new ControlModel(name: "SoNo", header: localizer.GetString("SoNo"), isRequired: true);
+    var controlBranchCode = new ControlModel(name: "BranchCode", header: localizer.GetString("BranchCode"), isRequired: true);
+    var controlProductCode = new ControlModel(name: "ProductCode", header: localizer.GetString("ProductCode"), type: ControlType.SelectSearch, isRequired: true);
+    var controlCustomerCode = new ControlModel(name: "CustomerCode", header: localizer.GetString("Customer"), type: ControlType.SelectSearch, onChange: "GetAddress(true)", isRequired: true);
+    var controlNumOfPlan = new ControlModel(name: "NumOfPlan", header: localizer.GetString("NumOfPlan"), type: ControlType.Numeric, onInput: "RemainingFill()", isRequired: true);
+    var controlQuantity = new ControlModel(name: "Quantity", header: localizer.GetString("Quantity"), type: ControlType.Numeric, onInput: "CalculatePrice()", isRequired: true);
+    var controlUnitPrice = new ControlModel(name: "UnitPrice", header: localizer.GetString("UnitPrice"), type: ControlType.Numeric, onInput: "CalculatePrice()", isRequired: true);
+    var controlPrice = new ControlModel(name: "Price", header: localizer.GetString("Price"), type: ControlType.Numeric, isReadonly: true);
+    var controlDeliveryDate = new ControlModel(name: "DeliveryDate", header: localizer.GetString("DeliveryDate"), type: ControlType.Date, isRequired: true);
+    var controlStockOutDate = new ControlModel(name: "StockOutDate", header: localizer.GetString("StockOutDate"), type: ControlType.Date, isRequired: true);
+    var controlWarehouseCode = new ControlModel(name: "WarehouseCode", header: localizer.GetString("Warehouse"), type: ControlType.SelectSearch, isRequired: true);
+    var controlLotNo = new ControlModel(name: "LotNo", header: localizer.GetString("LotNo"));
+    var controlRemaining = new ControlModel(name: "Remaining", header: localizer.GetString("Remaining"), isHidden: true);
+    var controlDeliveryPlace = new ControlModel(name: "DeliveryPlace", header: localizer.GetString("DeliveryPlace"), type: ControlType.TextArea, isRequired: true, rows: 3, maxLength: 255);
+    var controlESoNo = new ControlModel(name: "SoNo", header: localizer.GetString("SoNo"), isReadonly: true);
+    var controlEBranchCode = new ControlModel(name: "BranchCode", header: localizer.GetString("BranchCode"), isReadonly: true);
+    var controlEProductCode = new ControlModel(name: "ProductCode", header: localizer.GetString("ProductCode"), isReadonly: true);
+    var controlECustomerCode = new ControlModel(name: "CustomerCode", header: localizer.GetString("Customer"), type: ControlType.SelectSearch, onChange: "GetAddress(false)", isRequired: true);
+    var controlEQuantity = new ControlModel(name: "Quantity", header: localizer.GetString("Quantity"), type: ControlType.Numeric, onInput: "CalculateEPrice()", isRequired: true);
+    var controlEUnitPrice = new ControlModel(name: "UnitPrice", header: localizer.GetString("UnitPrice"), type: ControlType.Numeric, onInput: "CalculateEPrice()", isRequired: true);
+    var controlEDeliveryDate = new ControlModel(name: "DeliveryDate", header: localizer.GetString("DeliveryDate"), type: ControlType.Date, isReadonly: true);
+    var controlEStockOutDate = new ControlModel(name: "StockOutDate", header: localizer.GetString("StockOutDate"), type: ControlType.Date, isReadonly: true);
+
+    //Modal Add: Init
+    ModalModel modalAdd = new ModalModel(modalName: "Add", type: ModalType.Add, header: @langHelper.Add);
+    // modalAdd.AddHiddenControl("Remaining");
+    modalAdd.AddRow(controlSoNo, controlBranchCode);
+    modalAdd.AddRow(controlProductCode, controlCustomerCode);
+    modalAdd.AddRow(controlNumOfPlan, controlQuantity);
+    modalAdd.AddRow(controlUnitPrice, controlPrice);
+    modalAdd.AddRow(controlDeliveryDate, controlStockOutDate);
+    modalAdd.AddRow(controlWarehouseCode, controlLotNo);
+    modalAdd.AddRow(controlRemaining);
+    modalAdd.AddRowOneControl(controlDeliveryPlace);
+    modalAdd.SetOnSubmit(requestUrl: $"/{screenName}/Upsert");
+
+    //Modal Edit: Init
+    ModalModel modalEdit = new ModalModel(modalName: "Edit", type: ModalType.Edit, controlPrefixId: "e", header: @langHelper.Edit);
+    modalEdit.AddHiddenControl(name: "Id");
+    modalEdit.AddRow(controlESoNo, controlEBranchCode);
+    modalEdit.AddRow(controlEProductCode, controlECustomerCode);
+    modalEdit.AddRow(controlNumOfPlan, controlEQuantity);
+    modalEdit.AddRow(controlEUnitPrice, controlPrice);
+    modalEdit.AddRow(controlEDeliveryDate, controlEStockOutDate);
+    modalEdit.AddRow(controlWarehouseCode, controlLotNo);
+    modalEdit.AddRow(controlRemaining);
+    modalEdit.AddRowOneControl(controlDeliveryPlace);
+    modalEdit.SetOnSubmit(requestUrl: $"/{screenName}/Upsert");
+
+    ModalModel modalUploadData = new ModalModel(modalName: "Upload", type: ModalType.UploadFile, header: @langHelper.UploadData);
+    var controlSelectFile_Upload = new ControlModel(id: "SelectFile_Upload", name: "File", header: @langHelper.FileUpload, type: ControlType.ChooseFile, fileAccept: ".xlsx", isRequired: true);
+    modalUploadData.AddRow(controlSelectFile_Upload);
+    modalUploadData.SetOnSubmit(requestUrl: $"/{screenName}/UploadData");
+}
+@await Component.InvokeAsync("SearchArea", searchArea)
+@await Component.InvokeAsync("Table", tableComponent)
+@await Component.InvokeAsync("Modal", modalAdd)
+@await Component.InvokeAsync("Modal", modalEdit)
+@await Component.InvokeAsync("Modal", modalUploadData)
+
+@section Scripts
+    {
+    <script>
+        $(document).ready(function() {
+            // QuickSearch();
+
+            // $('#addForm').parsley().on('form:success', function() {
+            //     AddNew();
+            // });
+            // $("#addForm").submit(function(e) {
+            //     e.preventDefault();
+            // });
+
+            // $('#editForm').parsley().on('form:success', function() {
+            //     Edit();
+            // });
+            // $("#editForm").submit(function(e) {
+            //     e.preventDefault();
+            // });
+
+            // $('#searchForm').parsley().on('form:success', function() {
+            //     QuickSearch();
+            // });
+            // $("#searchForm").submit(function(e) {
+            //     e.preventDefault();
+            // });
+
+            $('#ProductCode').on('change', function(e) {
+                getMasterPrice();
+            });
+
+            $('#CustomerCode').on('change', function (e) {
+                getMasterPrice();
+            });
+
+            $('#eCustomerCode').on('change', function (e) {
+                getMasterEPrice();
+            });
+
+        });
+
+        function RemainingFill() {
+            var qtyPlan = document.getElementById("NumOfPlan").value.replaceAll(",", "");
+            document.getElementById("Remaining").value = qtyPlan;
+        }
+
+        function CalculatePrice() {
+            var qty = document.getElementById("Quantity").value.replaceAll(",", "");
+            var unitPrice = document.getElementById("UnitPrice").value.replaceAll(",", "");
+            var qtyRemaining = document.getElementById("Remaining").value.replaceAll(",", "");
+
+            if (qty - qtyRemaining > 0) {
+                qty = qtyRemaining;
+                document.getElementById("Quantity").value = qtyRemaining;
+            }
+            var total = qty * unitPrice;
+            document.getElementById("Price").value = total.toLocaleString('en-US', { currency: 'VND' });
+        }
+
+        function CalculateEPrice() {
+            var qty = document.getElementById("eQuantity").value.replaceAll(",", "");
+            var unitPrice = document.getElementById("eUnitPrice").value.replaceAll(",", "");
+            var qtyRemaining = document.getElementById("eRemaining").value.replaceAll(",", "");
+
+            if (qty - qtyRemaining > 0) {
+                qty = qtyRemaining;
+                document.getElementById("eQuantity").value = qtyRemaining;
+            }
+            var total = qty * unitPrice;
+            document.getElementById("ePrice").value = total.toLocaleString('en-US', { currency: 'VND' });
+        }
+
+        function getMasterPrice() {
+            var data = $("#addForm").serialize();
+
+            const dataRes = CallWebApi('POST', '/@screenName/GetUnitPrice', data, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+            const dataApi = dataRes.responseJSON.data;
+            if (dataApi != null) {
+                document.getElementById("UnitPrice").value = dataApi;
+                CalculatePrice();
+            }
+        };
+
+        function getMasterEPrice() {
+            var data = $("#editForm").serialize();
+
+            const dataRes = CallWebApi('POST', '/@screenName/GetUnitPrice', data, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+            const dataApi = dataRes.responseJSON.data;
+            if (dataApi != null) {
+                document.getElementById("eUnitPrice").value = dataApi;
+                CalculatePrice();
+            }
+        };
+
+        function LoadData(dataApi) {
+            // var searchData = $("#searchForm").serialize();
+            // const dataRes = CallWebApi('POST', '/SaleOut/Search', searchData, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+            // const dataApi = dataRes.responseJSON.data;
+
+            $('#@tableComponent.Id').DataTable({
+                destroy: true,
+                searching: false,
+                ordering: false,
+                scrollX: true,
+                language: {
+                    lengthMenu: '@langHelper.dt_lang_lengthMenu',
+                    zeroRecords: '@langHelper.dt_lang_zeroRecords',
+                    info: '@langHelper.dt_lang_info',
+                    infoEmpty: '@langHelper.dt_lang_infoEmpty',
+                    infoFiltered: '@langHelper.dt_lang_infoFiltered',
+                    search: '@langHelper.dt_lang_search',
+                    paginate: {
+                        previous: '@langHelper.dt_lang_paginate_previous',
+                        next: '@langHelper.dt_lang_paginate_next',
+                    }
+                },
+                data: dataApi,
+                columns: [
+                    {
+                        data: 'id',
+                        render: function(data) {
+                            // return '<a href="javascript:void(0);" onclick = "ShowEditModal(' + data + ')" > <i class="fas fa-pencil-alt" > </i></a >'
+                            //     + '<a href="javascript:void(0);" onclick = "Delete(' + data + ')" class="sa-warning" > <i class="fa fa-trash" > </i></a >'
+                            var actionDetail = "";
+                            actionDetail += AddButtonEdit('ShowEditModal(' + data + ')');
+                            actionDetail += AddButtonDelete('Delete(' + data + ')');
+                            return actionDetail
+                        }
+                    },
+                    { data: 'pono' },
+                    { data: 'branchCode' },
+                    { data: 'productCode' },
+                    { data: 'productName' },
+                    { data: 'numOfPlan' },
+                    { data: 'quantity' },
+                    { data: 'remaining' },
+                    { data: 'numberOutputed' },
+                    { data: 'lotNo' },
+                    { data: 'warehouse' },
+                    { data: 'deliveryDate' },
+                    { data: 'customer' },
+                    { data: 'deliveryPlace' },
+                    { data: 'factory' },
+                    { data: 'department' },
+                ],
+                columnDefs: [
+                    { className: "text-right", targets: [5, 6, 7, 8] },
+                    { className: "text-center", targets: [0] },
+                ]
+            });
+        };
+
+        //Get data address
+        function GetAddress(check) {
+            if (check == true)
+                var data = document.getElementById("SoNo").value;
+            else
+                var data = document.getElementById("eSoNo").value;
+
+            const dataRes = CallWebApi('GET', '/@screenName/GetAddress?soNo=' + data, null, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+            const dataApi = dataRes.responseJSON.data;
+
+            if (dataApi != null) {
+                $("#CustomerCode").val(dataApi.customer);
+                if (check == true)
+                    $("#DeliveryPlace").val(dataApi.deliveryPlace);
+                else
+                    $("#eDeliveryPlace").val(dataApi.deliveryPlace);
+            }
+        };
+
+
+        function ShowAddModal() {
+            const dataRes = CallWebApi('GET', '/@screenName/Detail?Id=0', null, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+            const data = dataRes.responseJSON.data;
+            if (data != null) {
+
+                $("#SoNo").val(data.soNo);
+                $("#UnitPrice").val(data.unitPrice);
+                $("#Price").val(data.price);
+                $("#BranchCode").val(data.branch);
+                $("#NumOfPlan").val(data.numOfPlan);
+                $("#Quantity").val(data.quantity);
+                $("#DeliveryDate").val(data.deliveryDate);
+                $("#DeliveryPlace").val(data.deliveryPlace);
+                $("#LotNo").val(data.lotNo);
+
+                // var ProductCodeLs = "";
+                // $.each(data.products, function(i, item) {
+                //     ProductCodeLs += "<option value='" + item.key + "'>" + (item.value) + "</option>";
+                // });
+                // $("#ProductCode").html(ProductCodeLs);
+                $("#ProductCode").html(LoadOptions(data.products));
+
+                // var CustomerLs = "";
+                // $.each(data.customers, function(i, item) {
+                //     CustomerLs += "<option value='" + item.key + "'>" + (item.value) + "</option>";
+                // });
+                // $("#CustomerCode").html(CustomerLs);
+                $("#CustomerCode").html(LoadOptions(data.customers));
+
+                // var Warehouses = "";
+                // $.each(data.warehouses, function(i, item) {
+                //     Warehouses += "<option value='" + item.key + "'>" + (item.value) + "</option>";
+                // });
+                // $("#Warehouse").html(Warehouses);
+                $("#WarehouseCode").html(LoadOptions(data.warehouses));
+
+                $("#DeliveryPlace").html(data.deliveryPlace);
+
+                $("#@modalAdd.ModalName").modal('show');
+            }
+        };
+
+
+        function ShowEditModal(id) {
+            const dataRes = CallWebApi('GET', '/@screenName/Detail?Id=' + id, null, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+            const data = dataRes.responseJSON.data;
+            if (data != null) {
+                $("#eId").val(data.id);
+                $("#eSoNo").val(data.soNo);
+                $("#eBranchCode").val(data.branchCode);
+                $("#eNumOfPlan").val(data.numOfPlan);
+                $("#eQuantity").val(data.remaining);
+                $("#eRemaining").val(data.remaining);
+                $("#eDeliveryDate").val(data.deliveryDate);
+                $("#eDeliveryPlace").val(data.deliveryPlace);
+                $("#eStockOutDate").val(data.stockOutDate);
+                $("#eLotNo").val(data.lotNo);
+                $("#eProductCode").val(data.productCode);
+                $("#eUnitPrice").val(data.unitPrice);
+                $("#ePrice").val(data.price);
+
+                // var CustomerLs = "";
+                // $.each(data.customers, function(i, item) {
+                //     CustomerLs += "<option value='" + item.key + "'>" + (item.value) + "</option>";
+                // });
+                // $("#eCustomerCode").html(CustomerLs);
+                $("#eCustomerCode").html(LoadOptions(data.customers));
+                $("#eCustomerCode").val(data.customer);
+
+                // var Warehouses = "";
+                // $.each(data.warehouses, function(i, item) {
+                //     Warehouses += "<option value='" + item.key + "'>" + (item.value) + "</option>";
+                // });
+                // $("#eWarehouse").html(Warehouses);
+                $("#eWarehouseCode").html(LoadOptions(data.warehouses));
+                $("#eWarehouseCode").val(data.warehouse);
+
+                CalculateEPrice();
+
+                $("#@modalEdit.ModalName").modal('show');
+            }
+        };
+
+        function GetDetail() {
+            window.location.href = '/SaleOutDetail';
+        }
+
+        function ShowModalUpload() {
+            $("#@modalUploadData.ModalName").modal('show');
+        }
+
+        function DownloadTemplate() {
+            const dataRes = CallWebApi('GET', '/@screenName/DownloadTemplate', null, 'application/json;charset=UTF-8', 'json');
+            const dataApi = JSON.parse(dataRes.responseText);
+
+            if (dataApi.responseCode == 200) {
+                const excelBase64Data = dataApi.data;
+                const newFileName = "@FilePaths.SaleOut";
+                ExportExcel(newFileName, excelBase64Data);
+
+            } else {
+                swal({
+                    title: '@langHelper.swal_msg_failure_title',
+                    text: dataApi.message,
+                    type: '@langHelper.swal_exception_type',
+                });
+            }
+        }
+        @*
+        function AddNew() {
+            var data = $("#addForm").serialize();
+            const dataRes = CallWebApi('POST', '/SaleOut/Upsert', data, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+            const dataApi = dataRes.responseJSON;
+
+            if (dataApi.responseCode == 200) {
+                QuickSearch();
+
+                swal({
+                    title: '@langHelper.swal_msg_success_title',
+                    text: '@langHelper.swal_msg_add_success_text',
+                    timer: 2000,
+                    type: '@langHelper.swal_msg_success_type',
+                }).then(
+                    function() {
+                    },
+                    // handling the promise rejection
+                    function(dismiss) {
+                        if (dismiss === 'timer') {
+                        }
+                    }
+                );
+
+                $("#addModal").modal('hide');
+            } else {
+                swal({
+                    title: '@langHelper.swal_msg_failure_title',
+                    //text: '@langHelper.swal_msg_add_failure_text',
+                    text: dataApi.message,
+                    type: '@langHelper.swal_exception_type',
+                })
+            }
+        };
+
+        function Edit() {
+            var data = $("#editForm").serialize();
+            const dataRes = CallWebApi('POST', '/SaleOut/Upsert', data, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+            const dataApi = dataRes.responseJSON;
+
+            if (dataApi.responseCode == 200) {
+                QuickSearch();
+
+                swal({
+                    title: '@langHelper.swal_msg_success_title',
+                    text: '@langHelper.swal_msg_edit_success_text',
+                    timer: 2000,
+                    type: '@langHelper.swal_msg_success_type',
+                }).then(
+                    function() {
+                    },
+                    // handling the promise rejection
+                    function(dismiss) {
+                        if (dismiss === 'timer') {
+                        }
+                    }
+                );
+
+                $("#editModal").modal('hide');
+            } else {
+                swal({
+                    title: '@langHelper.swal_msg_failure_title',
+                    //text: '@langHelper.swal_msg_edit_failure_text',
+                    text: dataApi.message,
+                    type: '@langHelper.swal_exception_type',
+                });
+            }
+        };
+
+        function Delete(id) {
+            swal({
+                title: '@langHelper.swal_msg_delete_confirm_title',
+                text: '@langHelper.swal_msg_delete_confirm_text',
+                type: '@langHelper.swal_msg_warning_type',
+                showCancelButton: true,
+                confirmButtonClass: 'btn btn-success',
+                cancelButtonClass: 'btn btn-danger m-l-10',
+                cancelButtonText: '@langHelper.swal_msg_delete_confirm_cancelButtonText',
+                confirmButtonText: '@langHelper.swal_msg_delete_confirm_confirmButtonText',
+            }).then(function() {
+                const dataRes = CallWebApi('GET', '/SaleOut/Delete?Id=' + id, null, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+                const dataApi = dataRes.responseJSON;
+
+                if (dataApi.responseCode == 200) {
+                    QuickSearch();
+
+                    swal({
+                        title: '@langHelper.swal_msg_delete_success_title',
+                        text: '@langHelper.swal_msg_delete_success_text',
+                        timer: 2000,
+                        type: '@langHelper.swal_msg_success_type',
+                    }).then(
+                        function() {
+                        },
+                        // handling the promise rejection
+                        function(dismiss) {
+                            if (dismiss === 'timer') {
+                            }
+                        }
+                    );
+                } else {
+                    swal({
+                        title: '@langHelper.swal_msg_failure_title',
+                        //text: '@langHelper.swal_msg_delete_failure_text',
+                        text: dataApi.message,
+                        type: '@langHelper.swal_exception_type',
+                    })
+                }
+            }, function(dismiss) {
+            });
+        };
+        *@
+        
+    </script>
+    }
+
+
+@*
+<div class="row">
+    <div class="col-12">
+        <div class="card m-b-20">
+            <div class="card-body">
+                <form id="searchForm" method="post">
+                    <div class="col-lg-8">
+                        <div class="form-group row">
+                            <div class="col-sm-3">
+                                <select class="form-control" id="ItemCode" name="ItemCode">
+                                    <option value="PONo">@localizer["PoNo"]</option>
+                                    <option value="BranchCode">@localizer["BranchCode"]</option>
+                                    <option value="ProductCode">@localizer["ProductCode"]</option>
+                                    <option value="ProductName">@localizer["ProductName"]</option>
+                                    <option value="NumOfPlan">@localizer["NumOfPlan"]</option>
+                                    <option value="Quantity">@localizer["Quantity"]</option>
+                                    <option value="Remaining">@localizer["RemainingQty"]</option>
+                                    <option value="NumberOutput">@localizer["NumberOutputed"]</option>
+                                    <option value="LotNo">@localizer["LotNo"]</option>
+                                    <option value="WarehouseName">@localizer["Warehouse"]</option>
+                                    <option value="DeliveryDate">@localizer["DeliveryDate"]</option>
+                                    <option value="DestinationName">@localizer["Customer"]</option>
+                                    <option value="DeliveryPlace">@localizer["DeliveryPlace"]</option>
+                                </select>
+                            </div>
+
+                            <div class="col-sm-1 form-control" style="border: none;">
+                                <input type="checkbox" id="swNegation" name="Negation" switch="none" />
+                                <label for="swNegation" data-on-label="NOT" data-off-label=""></label>
+                            </div>
+
+                            <div class="col-sm-2">
+                                <select class="form-control" id="Comparison" name="Comparison">
+                                    <option value="Equal">@langHelper.equal</option>
+                                    <option value="StartWith">@langHelper.startWith</option>
+                                    <option value="EndWith">@langHelper.endWith</option>
+                                    <option value="Like">@langHelper.like</option>
+                                    <option value="GreaterOrEqual">@langHelper.greaterOrEqual</option>
+                                    <option value="Greater">@langHelper.greater</option>
+                                    <option value="LessOrEqual">@langHelper.lessOrEqual</option>
+                                    <option value="Less">@langHelper.less</option>
+                                </select>
+                            </div>
+
+                            <div class="col-sm-4">
+                                <input type="text" class="form-control" id="ItemValue" name="ItemValue" required data-parsley-required-message="@langHelper.required" placeholder="@langHelper.searchPlaceholder" autocomplete="off" />
+                            </div>
+
+                            <div class="col-sm-2">
+                                <button type="submit" class="btn btn-primary waves-effect waves-light">
+                                    <i class="fa fa-bolt"></i>&nbsp;@langHelper.quickSearch
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div>
+                            <button type="button" data-toggle="modal" data-target="#searchModal" class="btn btn-primary waves-effect waves-light">
+                                <i class="fa fa-search"></i>&nbsp;@langHelper.Search
+                            </button>
+
+                            <button type="button" onclick="ShowAddModal()" class="btn btn-primary waves-effect waves-light">
+                                <i class="fa fa-plus"></i>&nbsp;@langHelper.Add
+                            </button>
+
+                            <button type="button" onclick="GetDetail()" class="btn btn-primary waves-effect waves-light">
+                                <i class="fa fa-arrow-right"></i>&nbsp;@langHelper.ViewDetail
+                            </button>
+                            <a href="/Excels/SaleOut.xlsx" class="btn btn-primary waves-effect waves-light">
+                                <i class="fas fa-download"></i>&nbsp;@langHelper.DownloadTemplate
+                            </a>
+                            <button type="button" onclick="ShowModalUpload()" class="btn btn-primary waves-effect waves-light">
+                                <i class="fas fa-upload"></i>&nbsp;@langHelper.UploadData
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+*@
+@*
+<div class="row">
+    <div class="col-12">
+        <div class="card m-b-20">
+            <div class="card-body">
+                <table id="datatable" class="table table-bordered display nowrap" style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                    <thead>
+                        <tr style="text-align: center;">
+                            <th>#</th>
+                            <th>@localizer["PoNo"]</th>
+                            <th>@localizer["BranchCode"]</th>
+                            <th>@localizer["ProductCode"]</th>
+                            <th>@localizer["ProductName"]</th>
+                            <th style="text-align: center !important;">@localizer["NumOfPlan"]</th>
+                            <th style="text-align: center !important;">@localizer["Quantity"]</th>
+                            <th style="text-align: center !important;">@localizer["RemainingQty"]</th>
+                            <th style="text-align: center !important;">@localizer["NumberOutputed"]</th>
+                            <th>@localizer["LotNo"]</th>
+                            <th>@localizer["Warehouse"]</th>
+                            <th style="text-align: center !important;">@localizer["DeliveryDate"]</th>
+                            <th>@localizer["Customer"]</th>
+                            <th>@localizer["DeliveryPlace"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+*@
+
+@*
+<!-- add new modal content -->
+<div class="modal bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="addModal" id="addModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title mt-0" id="myLargeModalLabel">@langHelper.Add</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+            </div>
+
+            <form id="addForm" method="post">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <label>@localizer["PoNo"]<span style="color:red"> *</span></label>
+                                <input type="text" class="form-control" id="SoNo" name="SoNo" placeholder="@localizer["PoNo"]" autocomplete="off" required data-parsley-required-message="@langHelper.required" tabindex="1" />
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["ProductCode"]<span style="color:red"> *</span></label>
+                                <select class="form-control" id="ProductCode" name="ProductCode" required data-parsley-required-message="@langHelper.required" tabindex="3"></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["NumOfPlan"]<span style="color:red"> *</span></label>
+                                <input type="text" class="form-control" id="NumOfPlan" name="NumOfPlan" oninput="RemainingFill()" placeholder="@localizer["NumOfPlan"]" autocomplete="off" data-type="currency" required data-parsley-required-message="@langHelper.required" tabindex="5" />
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["UnitPrice"]<span style="color:red"> *</span></label>
+                                <input type="text" class="form-control" id="UnitPrice" name="UnitPrice" placeholder="@localizer["UnitPrice"]" oninput="CalculatePrice()" autocomplete="off" data-type="currency" required data-parsley-required-message="@langHelper.required" tabindex="7" />
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["DeliveryDate"]<span style="color:red"> *</span></label>
+                                <input class="form-control" type="date" id="DeliveryDate" name="DeliveryDate" required data-parsley-required-message="@langHelper.required" tabindex="9">
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["Warehouse"]<span style="color:red"> *</span></label>
+                                <select class="form-control" id="Warehouse" name="WarehouseCode" required data-parsley-required-message="@langHelper.required" tabindex="11"></select>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <label>@localizer["BranchCode"]</label>
+                                <input type="text" class="form-control" id="BranchCode" name="BranchCode" placeholder="@localizer["BranchCode"]" autocomplete="off" tabindex="2" />
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["Customer"]<span style="color:red"> *</span></label>
+                                <select class="form-control" onchange="GetAddress(true)" id="CustomerCode" name="CustomerCode" required data-parsley-required-message="@langHelper.required" tabindex="4"></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["Quantity"]<span style="color:red"> *</span></label>
+                                <input type="text" class="form-control" id="Quantity" name="Quantity" placeholder="@localizer["Quantity"]" oninput="CalculatePrice()" autocomplete="off" data-type="currency" required data-parsley-required-message="@langHelper.required" tabindex="6" />
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["Price"]<span style="color:red"> *</span></label>
+                                <input type="text" class="form-control" id="Price" name="Price" placeholder="@localizer["Price"]" autocomplete="off" data-type="currency" required data-parsley-required-message="@langHelper.required" tabindex="8" />
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["StockOutDate"]<span style="color:red"> *</span></label>
+                                <input class="form-control" type="date" id="StockOutDate" name="StockOutDate" required data-parsley-required-message="@langHelper.required" tabindex="10">
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["LotNo"]</label>
+                                <input class="form-control" type="text" id="LotNo" name="LotNo" autocomplete="off" tabindex="12" />
+                            </div>
+
+                            <div class="form-group" hidden>
+                                <label>@localizer["Remaining"]</label>
+                                <input class="form-control" type="text" id="Remaining" name="Remaining" autocomplete="off" tabindex="14" />
+                            </div>
+                        </div>
+
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label>@localizer["DeliveryPlace"]<span style="color:red"> *</span></label>
+                                <textarea id="DeliveryPlace" name="DeliveryPlace" class="form-control" maxlength="225" rows="3" placeholder="@localizer["DeliveryPlace"]" autocomplete="off" required data-parsley-required-message="@langHelper.required" tabindex="15"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary waves-effect" data-dismiss="modal">@langHelper.Close</button>
+                    <button type="submit" class="btn btn-primary waves-effect waves-light">@langHelper.Save</button>
+                </div>
+            </form>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal --> 
+*@
+
+@*
+<!-- edit modal content -->
+<div class="modal bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="editModal" id="editModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title mt-0" id="myLargeModalLabel">@langHelper.Edit</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+            </div>
+
+            <form id="editForm" method="post">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <input type="hidden" name="Id" id="eId">
+                            <div class="form-group">
+                                <label>@localizer["PoNo"]<span style="color:red"> *</span></label>
+                                <input type="text" readonly class="form-control" id="eSoNo" name="SoNo" required data-parsley-required-message="@langHelper.required" tabindex="1" />
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["ProductCode"]<span style="color:red"> *</span></label>
+                                <input type="text" class="form-control" id="eProductCode" name="ProductCode" readonly required data-parsley-required-message="@langHelper.required" tabindex="3" />
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["NumOfPlan"]<span style="color:red"> *</span></label>
+                                <input type="text" class="form-control" id="eNumOfPlan" name="NumOfPlan" placeholder="@localizer["NumOfPlan"]" readonly autocomplete="off" data-type="currency" required data-parsley-required-message="@langHelper.required" tabindex="5" />
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["UnitPrice"]<span style="color:red"> *</span></label>
+                                <input type="text" class="form-control" id="eUnitPrice" name="UnitPrice" placeholder="@localizer["UnitPrice"]" oninput="CalculateEPrice()" autocomplete="off" data-type="currency" required data-parsley-required-message="@langHelper.required" tabindex="7" />
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["DeliveryDate"]<span style="color:red"> *</span></label>
+                                <input class="form-control" type="date" id="eDeliveryDate" readonly name="DeliveryDate" required data-parsley-required-message="@langHelper.required" tabindex="9">
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["Warehouse"]<span style="color:red"> *</span></label>
+                                <select class="form-control" id="eWarehouse" name="WarehouseCode" required data-parsley-required-message="@langHelper.required" tabindex="11"></select>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <label>@localizer["BranchCode"]</label>
+                                <input type="text" class="form-control" readonly id="eBranchCode" name="BranchCode" placeholder="@localizer["BranchCode"]" tabindex="2" />
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["Customer"]<span style="color:red"> *</span></label>
+                                <select onchange="GetAddress(false)" class="form-control" id="eCustomerCode" name="CustomerCode" required data-parsley-required-message="@langHelper.required" tabindex="4"></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["Quantity"]<span style="color:red"> *</span></label>
+                                <input type="text" class="form-control" id="eQuantity" name="Quantity" readonly placeholder="@localizer["Quantity"]" oninput="CalculateEPrice()" autocomplete="off" data-type="currency" required data-parsley-required-message="@langHelper.required" tabindex="6" />
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["Price"]<span style="color:red"> *</span></label>
+                                <input type="text" class="form-control" id="ePrice" name="Price" placeholder="@localizer["Price"]" autocomplete="off" data-type="currency" required data-parsley-required-message="@langHelper.required" tabindex="8" />
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["StockOutDate"]<span style="color:red"> *</span></label>
+                                <input class="form-control" type="date" id="eStockOutDate" readonly name="StockOutDate" required data-parsley-required-message="@langHelper.required" tabindex="10">
+                            </div>
+
+                            <div class="form-group">
+                                <label>@localizer["LotNo"]</label>
+                                <input class="form-control" type="text" id="eLotNo" name="LotNo" autocomplete="off" tabindex="12" />
+                            </div>
+
+                            <div class="form-group" hidden>
+                                <label>@localizer["Remaining"]</label>
+                                <input class="form-control" type="text" id="eRemaining" name="Remaining" autocomplete="off" tabindex="14" />
+                            </div>
+                        </div>
+
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label>@localizer["DeliveryPlace"]<span style="color:red"> *</span></label>
+                                <textarea id="eDeliveryPlace" name="DeliveryPlace" class="form-control" maxlength="225" rows="3" placeholder="@localizer["DeliveryPlace"]" autocomplete="off" required data-parsley-required-message="@langHelper.required" tabindex="15"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary waves-effect" data-dismiss="modal">@langHelper.Close</button>
+                    <button type="submit" class="btn btn-primary waves-effect waves-light">@langHelper.Save</button>
+                </div>
+            </form>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+*@
+
+@*
+<!-- search modal content -->
+<div class="modal bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="searchModal" id="searchModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="row modal-title mt-0">
+                    <div class="form-control col-sm-8" style="border: none;">
+                        <label>@langHelper.whereCondition</label>
+                    </div>
+                    <div class="form-control col-sm-2" style="border: none;">
+                        <input type="checkbox" id="switch111" switch="success" checked />
+                        <label for="switch111" data-on-label="AND" data-off-label="OR"></label>
+                    </div>
+                </div>
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+            </div>
+
+            <form id="searchForm" method="post">
+                <div class="modal-body">
+                    <div class="row">
+                        <table id="dtSearch" class="table table-bordered nowrap" style="border-collapse: collapse; border-spacing: 0; width: 100%; text-align: center;">
+                            <thead>
+                                <tr>
+                                    <th>@langHelper.item</th>
+                                    <th>@langHelper.value</th>
+                                    <th>@langHelper.negation</th>
+                                    <th>@langHelper.comparison</th>
+                                    <th>#</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (int i = 1; i < 10; i++)
+                                {
+                                    <tr>
+                                        <td>
+                                            <select class="form-control">
+                                                <option value="PONo">@localizer["PoNo"]</option>
+                                                <option value="BranchCode">@localizer["BranchCode"]</option>
+                                                <option value="ProductCode">@localizer["ProductCode"]</option>
+                                                <option value="ProductName">@localizer["ProductName"]</option>
+                                                <option value="NumOfPlan">@localizer["NumOfPlan"]</option>
+                                                <option value="Quantity">@localizer["Quantity"]</option>
+                                                <option value="Remaining">@localizer["RemainingQty"]</option>
+                                                <option value="NumberOutput">@localizer["NumberOutputed"]</option>
+                                                <option value="LotNo">@localizer["LotNo"]</option>
+                                                <option value="WarehouseName">@localizer["Warehouse"]</option>
+                                                <option value="DeliveryDate">@localizer["DeliveryDate"]</option>
+                                                <option value="DestinationName">@localizer["Customer"]</option>
+                                                <option value="DeliveryPlace">@localizer["DeliveryPlace"]</option>
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <input type="text" class="form-control" id="ItemValue+@i" name="ItemValue" placeholder="@langHelper.searchPlaceholder" autocomplete="off" />
+                                        </td>
+                                        <td>
+                                            <div class="form-control" style="border: none;">
+                                                <input type="checkbox" id="switch1 +@i" switch="none" />
+                                                <label for="switch1 +@i" data-on-label="NOT" data-off-label=""></label>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <select class="form-control">
+                                                <option value="Equal">@langHelper.equal</option>
+                                                <option value="StartWith">@langHelper.startWith</option>
+                                                <option value="EndWith">@langHelper.endWith</option>
+                                                <option value="Like">@langHelper.like</option>
+                                                <option value="GreaterOrEqual">@langHelper.greaterOrEqual</option>
+                                                <option value="Greater">@langHelper.greater</option>
+                                                <option value="LessOrEqual">@langHelper.lessOrEqual</option>
+                                                <option value="Less">@langHelper.less</option>
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <a href="javascript:void(0);"> <i class="fa fa-trash"> </i></a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary waves-effect" data-dismiss="modal">@langHelper.Close</button>
+                    <button type="submit" class="btn btn-primary waves-effect waves-light">@langHelper.Search</button>
+                </div>
+            </form>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+*@

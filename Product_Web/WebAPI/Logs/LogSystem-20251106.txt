@@ -1,0 +1,536 @@
+2025-11-06T14:32:01.7914830+07:00  [INF] User profile is available. Using '"/Users/haidang/.aspnet/DataProtection-Keys"' as key repository; keys will not be encrypted at rest. (a162847e)
+2025-11-06T14:32:02.0191360+07:00  [INF] Now listening on: "http://localhost:5001" (d826f4b8)
+2025-11-06T14:32:02.0192620+07:00  [INF] Now listening on: "http://localhost:5000" (d826f4b8)
+2025-11-06T14:32:02.0204300+07:00  [INF] Application started. Press Ctrl+C to shut down. (dcaefe54)
+2025-11-06T14:32:02.0204700+07:00  [INF] Hosting environment: "Development" (c3307c92)
+2025-11-06T14:32:02.0204900+07:00  [INF] Content root path: "/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/" (b5d60022)
+2025-11-06T14:32:02.3149270+07:00 0HNGT0Q9TTAM6:00000002 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/index.html - - (ca22a1cb)
+2025-11-06T14:32:02.4385450+07:00 0HNGT0Q9TTAM6:00000002 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/index.html - - - 200 - text/html;charset=utf-8 125.6670ms (791a596a)
+2025-11-06T14:32:02.5097290+07:00 0HNGT0Q9TTAM7:00000002 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/swagger-ui-standalone-preset.js - - (ca22a1cb)
+2025-11-06T14:32:02.5100440+07:00 0HNGT0Q9TTAM6:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/swagger-ui-bundle.js - - (ca22a1cb)
+2025-11-06T14:32:02.8427670+07:00 0HNGT0Q9TTAM7:00000002 [INF] Sending file. Request path: '"/swagger-ui-standalone-preset.js"'. Physical path: '"N/A"' (27b0a520)
+2025-11-06T14:32:02.8453790+07:00 0HNGT0Q9TTAM7:00000002 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/swagger-ui-standalone-preset.js - - - 200 312163 application/javascript 336.9979ms (791a596a)
+2025-11-06T14:32:02.8465310+07:00 0HNGT0Q9TTAM6:00000003 [INF] Sending file. Request path: '"/swagger-ui-bundle.js"'. Physical path: '"N/A"' (27b0a520)
+2025-11-06T14:32:02.8467460+07:00 0HNGT0Q9TTAM6:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/swagger-ui-bundle.js - - - 200 1061536 application/javascript 336.6562ms (791a596a)
+2025-11-06T14:32:02.8996300+07:00 0HNGT0Q9TTAM6:00000004 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - (ca22a1cb)
+2025-11-06T14:32:03.0883220+07:00 0HNGT0Q9TTAM6:00000004 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - - 200 - application/json;charset=utf-8 188.6932ms (791a596a)
+2025-11-06T14:41:33.0093820+07:00 0HNGT0Q9TTAM8:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/dashboard/search - - (ca22a1cb)
+2025-11-06T14:41:33.0180230+07:00 0HNGT0Q9TTAM8:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T14:41:33.0209690+07:00 0HNGT0Q9TTAM8:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/dashboard/search - - - 204 - - 12.3060ms (791a596a)
+2025-11-06T14:41:33.0223940+07:00 0HNGT0Q9TTAM8:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/dashboard/search application/json 15 (ca22a1cb)
+2025-11-06T14:41:33.0225290+07:00 0HNGT0Q9TTAM8:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T14:41:33.0359230+07:00 0HNGT0Q9TTAM8:00000003 [WRN] Failed to determine the https port for redirect. (ca76cc21)
+2025-11-06T14:41:33.4268390+07:00 0HNGT0Q9TTAM8:00000003 [INF] Executing endpoint '"WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)"' (500cc934)
+2025-11-06T14:41:33.4382640+07:00 0HNGT0Q9TTAM8:00000003 [INF] Route matched with "{action = \"GetDashboardData\", controller = \"Dashboard\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetDashboardData(Libs.Models.Dashboard.DashboardSearchDto)" on controller "WebAPI.Controllers.DashboardController" ("WebAPI"). (122b2fdf)
+2025-11-06T14:41:34.9140580+07:00 0HNGT0Q9TTAM8:00000003 [INF] Executing action method "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-06T14:41:35.0067890+07:00 0HNGT0Q9TTAM8:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-11-06T14:41:35.0615590+07:00 0HNGT0Q9TTAM8:00000003 [INF] Executed DbCommand ("12"ms) [Parameters=["@__effectiveStartYear_0='?' (DbType = Int32), @__8__locals1_currentYear_1='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT DATEPART(year, [s].[DeliveryDate]) AS [Year], COALESCE(SUM([s].[Price]), 0.0) AS [Revenue]
+FROM [SaleOut] AS [s]
+WHERE (DATEPART(year, [s].[DeliveryDate]) >= @__effectiveStartYear_0) AND (DATEPART(year, [s].[DeliveryDate]) <= @__8__locals1_currentYear_1)
+GROUP BY DATEPART(year, [s].[DeliveryDate])" (0723d8ff)
+2025-11-06T14:41:35.0988520+07:00 0HNGT0Q9TTAM8:00000003 [INF] Executed DbCommand ("3"ms) [Parameters=["@__p_3='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT TOP(@__p_3) [s].[ProductCode], (
+    SELECT TOP(1) [s0].[ProductCode]
+    FROM [SaleOut] AS [s0]
+    WHERE (DATEPART(year, [s0].[DeliveryDate]) = COALESCE(NULL, DATEPART(year, GETDATE()))) AND ([s].[ProductCode] = [s0].[ProductCode])), COALESCE(SUM([s].[Price]), 0.0)
+FROM [SaleOut] AS [s]
+WHERE DATEPART(year, [s].[DeliveryDate]) = COALESCE(NULL, DATEPART(year, GETDATE()))
+GROUP BY [s].[ProductCode]
+HAVING COALESCE(SUM([s].[Price]), 0.0) > 0.0
+ORDER BY COALESCE(SUM([s].[Price]), 0.0) DESC" (0723d8ff)
+2025-11-06T14:41:35.1474190+07:00 0HNGT0Q9TTAM8:00000003 [INF] Executed DbCommand ("29"ms) [Parameters=["@__year_0='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[CustomerCode], CASE
+    WHEN [m].[ID] IS NOT NULL THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END, [m].[ItemName], [s].[Price], [s].[DeliveryDate]
+FROM [SaleOut] AS [s]
+LEFT JOIN [MasterCustomerVendor] AS [m] ON [s].[CustomerCode] = [m].[ItemCode]
+WHERE DATEPART(year, [s].[DeliveryDate]) = @__year_0" (0723d8ff)
+2025-11-06T14:41:35.2012090+07:00 0HNGT0Q9TTAM8:00000003 [INF] Executed DbCommand ("47"ms) [Parameters=["@__8__locals1_year_0='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [p].[ID], [p].[AddDateTime], [p].[BatchNoTotal], [p].[BranchCode], [p].[CartonPerPallet], [p].[Classification], [p].[CreateBy], [p].[DepartmentCode], [p].[ErrorDescription], [p].[ErrorList], [p].[FactoryCode], [p].[ListBatchNo], [p].[ListPalletNo], [p].[LocationCode], [p].[LotNo], [p].[MachineCode], [p].[ModDateTime], [p].[NumOfPlan], [p].[NumberInput], [p].[NumberProcess], [p].[PalletNo], [p].[Price], [p].[ProcessCode], [p].[ProductCode], [p].[Quantity], [p].[QuantityNG], [p].[QuantityPallet], [p].[QuantityPrinted], [p].[QuantityUnprinted], [p].[Remaining], [p].[ScanDate], [p].[So], [p].[Status], [p].[UnitPrice], [p].[UpdVesionNo], [p].[UpdateBy], [p].[UpdateDescription], [p].[WarehouseCode], [p].[WoDate], [p].[WoNo]
+FROM [ProduceIn] AS [p]
+WHERE DATEPART(year, [p].[WoDate]) = @__8__locals1_year_0" (0723d8ff)
+2025-11-06T14:41:35.2344260+07:00 0HNGT0Q9TTAM8:00000003 [INF] Executed action method "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 318.1457ms. (50a9e262)
+2025-11-06T14:41:35.2379160+07:00 0HNGT0Q9TTAM8:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-06T14:41:35.2905350+07:00 0HNGT0Q9TTAM8:00000003 [INF] Executed action "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)" in 1849.3505ms (afa2e885)
+2025-11-06T14:41:35.2911370+07:00 0HNGT0Q9TTAM8:00000003 [INF] Executed endpoint '"WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)"' (99874f2b)
+2025-11-06T14:41:35.3026390+07:00 0HNGT0Q9TTAM8:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/dashboard/search application/json 15 - 200 - application/json;+charset=utf-8 2280.1802ms (791a596a)
+2025-11-06T14:41:54.4699750+07:00 0HNGT0Q9TTAM9:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-11-06T14:41:54.4698120+07:00 0HNGT0Q9TTAMA:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTransfer - - (ca22a1cb)
+2025-11-06T14:41:54.4755180+07:00 0HNGT0Q9TTAMA:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T14:41:54.4755180+07:00 0HNGT0Q9TTAM9:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T14:41:54.4766260+07:00 0HNGT0Q9TTAM9:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/search?pageIndex=0&pageSize=10 - - - 204 - - 7.9625ms (791a596a)
+2025-11-06T14:41:54.4766260+07:00 0HNGT0Q9TTAMA:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTransfer - - - 204 - - 7.9595ms (791a596a)
+2025-11-06T14:41:54.4776690+07:00 0HNGT0Q9TTAM9:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTransfer - - (ca22a1cb)
+2025-11-06T14:41:54.5300340+07:00 0HNGT0Q9TTAMA:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTransfer/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-11-06T14:41:54.5302450+07:00 0HNGT0Q9TTAMA:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T14:41:54.5558040+07:00 0HNGT0Q9TTAM9:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T14:41:54.5735930+07:00 0HNGT0Q9TTAM9:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-11-06T14:41:54.5807390+07:00 0HNGT0Q9TTAM9:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-11-06T14:41:54.7388440+07:00 0HNGT0Q9TTAMA:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTransferController.GetSearchData (WebAPI)"' (500cc934)
+2025-11-06T14:41:54.7400650+07:00 0HNGT0Q9TTAMA:00000003 [INF] Route matched with "{action = \"GetSearchData\", controller = \"ProduceTransfer\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.ProduceTransfer.ProduceTransfersSearchDto]]]] GetSearchData(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTransferController" ("WebAPI"). (122b2fdf)
+2025-11-06T14:41:54.9562800+07:00 0HNGT0Q9TTAM9:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-06T14:41:54.9597710+07:00 0HNGT0Q9TTAM9:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-11-06T14:41:54.9618410+07:00 0HNGT0Q9TTAMA:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTransferController.GetSearchData (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-06T14:41:55.0342520+07:00 0HNGT0Q9TTAM9:00000003 [INF] Executed DbCommand ("48"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-11-06T14:41:55.3323020+07:00 0HNGT0Q9TTAM9:00000003 [INF] Executed DbCommand ("91"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-11-06T14:41:55.3786330+07:00 0HNGT0Q9TTAM9:00000003 [INF] Executed DbCommand ("9"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-11-06T14:41:55.3952330+07:00 0HNGT0Q9TTAM9:00000003 [INF] Executed DbCommand ("5"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-11-06T14:41:55.4197000+07:00 0HNGT0Q9TTAM9:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 463.3658ms. (50a9e262)
+2025-11-06T14:41:55.4199280+07:00 0HNGT0Q9TTAM9:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-06T14:41:55.4363320+07:00 0HNGT0Q9TTAM9:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 855.501ms (afa2e885)
+2025-11-06T14:41:55.4364300+07:00 0HNGT0Q9TTAM9:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-11-06T14:41:55.4367170+07:00 0HNGT0Q9TTAM9:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTransfer - - - 200 - application/json;+charset=utf-8 959.1381ms (791a596a)
+2025-11-06T14:41:55.6334900+07:00 0HNGT0Q9TTAMA:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTransferController.GetSearchData (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 671.5821ms. (50a9e262)
+2025-11-06T14:41:55.6339840+07:00 0HNGT0Q9TTAMA:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-06T14:41:55.6605630+07:00 0HNGT0Q9TTAMA:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTransferController.GetSearchData (WebAPI)" in 920.4343ms (afa2e885)
+2025-11-06T14:41:55.6606450+07:00 0HNGT0Q9TTAMA:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTransferController.GetSearchData (WebAPI)"' (99874f2b)
+2025-11-06T14:41:55.6608100+07:00 0HNGT0Q9TTAMA:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTransfer/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 1154.0417ms (791a596a)
+2025-11-06T15:25:35.1513330+07:00 0HNGT0Q9TTAMB:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-11-06T15:25:35.1513330+07:00 0HNGT0Q9TTAMC:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTransfer - - (ca22a1cb)
+2025-11-06T15:25:35.1518330+07:00 0HNGT0Q9TTAMC:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T15:25:35.1518340+07:00 0HNGT0Q9TTAMB:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T15:25:35.1521480+07:00 0HNGT0Q9TTAMC:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTransfer - - - 204 - - 0.9835ms (791a596a)
+2025-11-06T15:25:35.1521560+07:00 0HNGT0Q9TTAMB:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/search?pageIndex=0&pageSize=10 - - - 204 - - 0.9792ms (791a596a)
+2025-11-06T15:25:35.1531650+07:00 0HNGT0Q9TTAMC:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTransfer/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-11-06T15:25:35.1531800+07:00 0HNGT0Q9TTAMC:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T15:25:35.1531930+07:00 0HNGT0Q9TTAMB:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTransfer - - (ca22a1cb)
+2025-11-06T15:25:35.1534380+07:00 0HNGT0Q9TTAMB:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T15:25:35.1558420+07:00 0HNGT0Q9TTAMB:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-11-06T15:25:35.1562960+07:00 0HNGT0Q9TTAMB:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-11-06T15:25:35.9592110+07:00 0HNGT0Q9TTAMC:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTransferController.GetSearchData (WebAPI)"' (500cc934)
+2025-11-06T15:25:35.9593050+07:00 0HNGT0Q9TTAMC:00000003 [INF] Route matched with "{action = \"GetSearchData\", controller = \"ProduceTransfer\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.ProduceTransfer.ProduceTransfersSearchDto]]]] GetSearchData(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTransferController" ("WebAPI"). (122b2fdf)
+2025-11-06T15:25:36.2239930+07:00 0HNGT0Q9TTAMB:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-06T15:25:36.2402950+07:00 0HNGT0Q9TTAMB:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-11-06T15:25:36.2456450+07:00 0HNGT0Q9TTAMB:00000003 [INF] Executed DbCommand ("5"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-11-06T15:25:36.2517860+07:00 0HNGT0Q9TTAMB:00000003 [INF] Executed DbCommand ("5"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-11-06T15:25:36.2580640+07:00 0HNGT0Q9TTAMB:00000003 [INF] Executed DbCommand ("4"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-11-06T15:25:36.2649880+07:00 0HNGT0Q9TTAMB:00000003 [INF] Executed DbCommand ("6"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-11-06T15:25:36.2657070+07:00 0HNGT0Q9TTAMB:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 41.6715ms. (50a9e262)
+2025-11-06T15:25:36.2658220+07:00 0HNGT0Q9TTAMB:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-06T15:25:36.2666290+07:00 0HNGT0Q9TTAMB:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 1110.3112ms (afa2e885)
+2025-11-06T15:25:36.2666470+07:00 0HNGT0Q9TTAMB:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-11-06T15:25:36.2667110+07:00 0HNGT0Q9TTAMB:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTransfer - - - 200 - application/json;+charset=utf-8 1113.5219ms (791a596a)
+2025-11-06T15:25:36.8223940+07:00 0HNGT0Q9TTAMC:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTransferController.GetSearchData (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-06T15:25:37.2734700+07:00 0HNGT0Q9TTAMC:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTransferController.GetSearchData (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 450.9096ms. (50a9e262)
+2025-11-06T15:25:37.2738480+07:00 0HNGT0Q9TTAMC:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-06T15:25:37.2747250+07:00 0HNGT0Q9TTAMC:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTransferController.GetSearchData (WebAPI)" in 1315.3849ms (afa2e885)
+2025-11-06T15:25:37.2747780+07:00 0HNGT0Q9TTAMC:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTransferController.GetSearchData (WebAPI)"' (99874f2b)
+2025-11-06T15:25:37.2757410+07:00 0HNGT0Q9TTAMC:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTransfer/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 2122.5529ms (791a596a)
+2025-11-06T16:45:19.9532600+07:00 0HNGT0Q9TTAMD:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/dashboard/search - - (ca22a1cb)
+2025-11-06T16:45:19.9538950+07:00 0HNGT0Q9TTAMD:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:45:19.9546520+07:00 0HNGT0Q9TTAMD:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/dashboard/search - - - 204 - - 2.1840ms (791a596a)
+2025-11-06T16:45:19.9564890+07:00 0HNGT0Q9TTAMD:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/dashboard/search application/json 15 (ca22a1cb)
+2025-11-06T16:45:19.9565870+07:00 0HNGT0Q9TTAMD:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:45:20.0825250+07:00 0HNGT0Q9TTAMD:00000003 [INF] Executing endpoint '"WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)"' (500cc934)
+2025-11-06T16:45:20.0839650+07:00 0HNGT0Q9TTAMD:00000003 [INF] Route matched with "{action = \"GetDashboardData\", controller = \"Dashboard\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetDashboardData(Libs.Models.Dashboard.DashboardSearchDto)" on controller "WebAPI.Controllers.DashboardController" ("WebAPI"). (122b2fdf)
+2025-11-06T16:45:20.5961660+07:00 0HNGT0Q9TTAME:00000002 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/dashboard/search application/json 15 (ca22a1cb)
+2025-11-06T16:45:20.6208810+07:00 0HNGT0Q9TTAME:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:45:20.6357390+07:00 0HNGT0Q9TTAMD:00000003 [INF] Executed action "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)" in 551.2616ms (afa2e885)
+2025-11-06T16:45:20.6359870+07:00 0HNGT0Q9TTAMD:00000003 [INF] Executed endpoint '"WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)"' (99874f2b)
+2025-11-06T16:45:20.8048970+07:00 0HNGT0Q9TTAME:00000002 [INF] Executing endpoint '"WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)"' (500cc934)
+2025-11-06T16:45:20.8049590+07:00 0HNGT0Q9TTAME:00000002 [INF] Route matched with "{action = \"GetDashboardData\", controller = \"Dashboard\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetDashboardData(Libs.Models.Dashboard.DashboardSearchDto)" on controller "WebAPI.Controllers.DashboardController" ("WebAPI"). (122b2fdf)
+2025-11-06T16:45:20.8271300+07:00 0HNGT0Q9TTAMD:00000003 [ERR] 11/06/2025 09:45:20 - Unhandled exception occurred. Path: "/api/dashboard/search", Method: "POST", ClientIP: "::1", Exception: "BadHttpRequestException", Message: "Unexpected end of request content.", Inner Message: null (487d7619)
+Microsoft.AspNetCore.Server.Kestrel.Core.BadHttpRequestException: Unexpected end of request content.
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.Http1ContentLengthMessageBody.ReadAsyncInternal(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpRequestStream.ReadAsyncInternal(Memory`1 destination, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.WebUtilities.FileBufferingReadStream.ReadAsync(Memory`1 buffer, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.WebUtilities.StreamHelperExtensions.DrainAsync(Stream stream, ArrayPool`1 bytePool, Nullable`1 limit, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Mvc.Formatters.NewtonsoftJsonInputFormatter.ReadRequestBodyAsync(InputFormatterContext context, Encoding encoding)
+   at Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BodyModelBinder.BindModelAsync(ModelBindingContext bindingContext)
+   at Microsoft.AspNetCore.Mvc.ModelBinding.ParameterBinder.BindModelAsync(ActionContext actionContext, IModelBinder modelBinder, IValueProvider valueProvider, ParameterDescriptor parameter, ModelMetadata metadata, Object value, Object container)
+   at Microsoft.AspNetCore.Mvc.Controllers.ControllerBinderDelegateProvider.<>c__DisplayClass0_0.<<CreateBinderDelegate>g__Bind|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|6_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.Policy.AuthorizationMiddlewareResultHandler.HandleAsync(RequestDelegate next, HttpContext context, AuthorizationPolicy policy, PolicyAuthorizationResult authorizeResult)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at WebAPI.Middlewares.GlobalExceptionMiddleware.InvokeAsync(HttpContext context, RequestDelegate next) in /Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/Middlewares/GlobalExceptionMiddleware.cs:line 25
+2025-11-06T16:45:20.8321280+07:00 0HNGT0Q9TTAMD:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/dashboard/search application/json 15 - 500 - application/json 875.6915ms (791a596a)
+2025-11-06T16:45:21.0981880+07:00 0HNGT0Q9TTAME:00000002 [INF] Executing action method "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-06T16:45:21.1005710+07:00 0HNGT0Q9TTAME:00000002 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-11-06T16:45:21.1515700+07:00 0HNGT0Q9TTAME:00000002 [INF] Executed DbCommand ("49"ms) [Parameters=["@__effectiveStartYear_0='?' (DbType = Int32), @__8__locals1_currentYear_1='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT DATEPART(year, [s].[DeliveryDate]) AS [Year], COALESCE(SUM([s].[Price]), 0.0) AS [Revenue]
+FROM [SaleOut] AS [s]
+WHERE (DATEPART(year, [s].[DeliveryDate]) >= @__effectiveStartYear_0) AND (DATEPART(year, [s].[DeliveryDate]) <= @__8__locals1_currentYear_1)
+GROUP BY DATEPART(year, [s].[DeliveryDate])" (0723d8ff)
+2025-11-06T16:45:21.3301580+07:00 0HNGT0Q9TTAME:00000002 [INF] Executed DbCommand ("21"ms) [Parameters=["@__p_3='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT TOP(@__p_3) [s].[ProductCode], (
+    SELECT TOP(1) [s0].[ProductCode]
+    FROM [SaleOut] AS [s0]
+    WHERE (DATEPART(year, [s0].[DeliveryDate]) = COALESCE(NULL, DATEPART(year, GETDATE()))) AND ([s].[ProductCode] = [s0].[ProductCode])), COALESCE(SUM([s].[Price]), 0.0)
+FROM [SaleOut] AS [s]
+WHERE DATEPART(year, [s].[DeliveryDate]) = COALESCE(NULL, DATEPART(year, GETDATE()))
+GROUP BY [s].[ProductCode]
+HAVING COALESCE(SUM([s].[Price]), 0.0) > 0.0
+ORDER BY COALESCE(SUM([s].[Price]), 0.0) DESC" (0723d8ff)
+2025-11-06T16:45:21.3547890+07:00 0HNGT0Q9TTAME:00000002 [INF] Executed DbCommand ("22"ms) [Parameters=["@__year_0='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[CustomerCode], CASE
+    WHEN [m].[ID] IS NOT NULL THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END, [m].[ItemName], [s].[Price], [s].[DeliveryDate]
+FROM [SaleOut] AS [s]
+LEFT JOIN [MasterCustomerVendor] AS [m] ON [s].[CustomerCode] = [m].[ItemCode]
+WHERE DATEPART(year, [s].[DeliveryDate]) = @__year_0" (0723d8ff)
+2025-11-06T16:45:21.4368950+07:00 0HNGT0Q9TTAME:00000002 [INF] Executed DbCommand ("81"ms) [Parameters=["@__8__locals1_year_0='?' (DbType = Int32)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [p].[ID], [p].[AddDateTime], [p].[BatchNoTotal], [p].[BranchCode], [p].[CartonPerPallet], [p].[Classification], [p].[CreateBy], [p].[DepartmentCode], [p].[ErrorDescription], [p].[ErrorList], [p].[FactoryCode], [p].[ListBatchNo], [p].[ListPalletNo], [p].[LocationCode], [p].[LotNo], [p].[MachineCode], [p].[ModDateTime], [p].[NumOfPlan], [p].[NumberInput], [p].[NumberProcess], [p].[PalletNo], [p].[Price], [p].[ProcessCode], [p].[ProductCode], [p].[Quantity], [p].[QuantityNG], [p].[QuantityPallet], [p].[QuantityPrinted], [p].[QuantityUnprinted], [p].[Remaining], [p].[ScanDate], [p].[So], [p].[Status], [p].[UnitPrice], [p].[UpdVesionNo], [p].[UpdateBy], [p].[UpdateDescription], [p].[WarehouseCode], [p].[WoDate], [p].[WoNo]
+FROM [ProduceIn] AS [p]
+WHERE DATEPART(year, [p].[WoDate]) = @__8__locals1_year_0" (0723d8ff)
+2025-11-06T16:45:21.4377250+07:00 0HNGT0Q9TTAME:00000002 [INF] Executed action method "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 339.4823ms. (50a9e262)
+2025-11-06T16:45:21.4378320+07:00 0HNGT0Q9TTAME:00000002 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-06T16:45:21.4382100+07:00 0HNGT0Q9TTAME:00000002 [INF] Executed action "WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)" in 633.2247ms (afa2e885)
+2025-11-06T16:45:21.4382250+07:00 0HNGT0Q9TTAME:00000002 [INF] Executed endpoint '"WebAPI.Controllers.DashboardController.GetDashboardData (WebAPI)"' (99874f2b)
+2025-11-06T16:45:21.4382900+07:00 0HNGT0Q9TTAME:00000002 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/dashboard/search application/json 15 - 200 - application/json;+charset=utf-8 867.8971ms (791a596a)
+2025-11-06T16:45:23.2725290+07:00 0HNGT0Q9TTAME:00000003 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-11-06T16:45:23.2727740+07:00 0HNGT0Q9TTAME:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:45:23.2978640+07:00 0HNGT0Q9TTAMF:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTransfer - - (ca22a1cb)
+2025-11-06T16:45:23.2979060+07:00 0HNGT0Q9TTAME:00000003 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/search?pageIndex=0&pageSize=10 - - - 204 - - 25.3917ms (791a596a)
+2025-11-06T16:45:23.2979390+07:00 0HNGT0Q9TTAMF:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:45:23.2983750+07:00 0HNGT0Q9TTAMF:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTransfer - - - 204 - - 0.1940ms (791a596a)
+2025-11-06T16:45:23.2992450+07:00 0HNGT0Q9TTAME:00000004 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTransfer - - (ca22a1cb)
+2025-11-06T16:45:23.2993060+07:00 0HNGT0Q9TTAMF:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTransfer/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-11-06T16:45:23.2993810+07:00 0HNGT0Q9TTAMF:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:45:23.2995430+07:00 0HNGT0Q9TTAME:00000004 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:45:23.2999090+07:00 0HNGT0Q9TTAME:00000004 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-11-06T16:45:23.3000790+07:00 0HNGT0Q9TTAME:00000004 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-11-06T16:45:23.4551390+07:00 0HNGT0Q9TTAMF:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTransferController.GetSearchData (WebAPI)"' (500cc934)
+2025-11-06T16:45:23.4552330+07:00 0HNGT0Q9TTAMF:00000003 [INF] Route matched with "{action = \"GetSearchData\", controller = \"ProduceTransfer\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.ProduceTransfer.ProduceTransfersSearchDto]]]] GetSearchData(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTransferController" ("WebAPI"). (122b2fdf)
+2025-11-06T16:45:23.5428260+07:00 0HNGT0Q9TTAME:00000004 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-06T16:45:23.5432340+07:00 0HNGT0Q9TTAME:00000004 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-11-06T16:45:23.5463210+07:00 0HNGT0Q9TTAME:00000004 [INF] Executed DbCommand ("3"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-11-06T16:45:23.5728070+07:00 0HNGT0Q9TTAME:00000004 [INF] Executed DbCommand ("26"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-11-06T16:45:23.6027370+07:00 0HNGT0Q9TTAME:00000004 [INF] Executed DbCommand ("29"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-11-06T16:45:23.6136230+07:00 0HNGT0Q9TTAME:00000004 [INF] Executed DbCommand ("10"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-11-06T16:45:23.6142130+07:00 0HNGT0Q9TTAME:00000004 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 71.353ms. (50a9e262)
+2025-11-06T16:45:23.6143120+07:00 0HNGT0Q9TTAME:00000004 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-06T16:45:23.6150080+07:00 0HNGT0Q9TTAME:00000004 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 314.8703ms (afa2e885)
+2025-11-06T16:45:23.6150290+07:00 0HNGT0Q9TTAME:00000004 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-11-06T16:45:23.6150830+07:00 0HNGT0Q9TTAME:00000004 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTransfer - - - 200 - application/json;+charset=utf-8 315.8630ms (791a596a)
+2025-11-06T16:45:23.8101500+07:00 0HNGT0Q9TTAMF:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTransferController.GetSearchData (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-06T16:45:23.8720950+07:00 0HNGT0Q9TTAMF:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTransferController.GetSearchData (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 61.8541ms. (50a9e262)
+2025-11-06T16:45:23.8722240+07:00 0HNGT0Q9TTAMF:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-06T16:45:23.8725420+07:00 0HNGT0Q9TTAMF:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTransferController.GetSearchData (WebAPI)" in 417.2849ms (afa2e885)
+2025-11-06T16:45:23.8725720+07:00 0HNGT0Q9TTAMF:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTransferController.GetSearchData (WebAPI)"' (99874f2b)
+2025-11-06T16:45:23.8730020+07:00 0HNGT0Q9TTAMF:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTransfer/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 573.6666ms (791a596a)
+2025-11-06T16:45:30.1768340+07:00 0HNGT0Q9TTAMG:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/get-data-export-excel?produceTransferDate=2025-11-05 - - (ca22a1cb)
+2025-11-06T16:45:30.1770080+07:00 0HNGT0Q9TTAMG:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:45:30.1771400+07:00 0HNGT0Q9TTAMG:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/get-data-export-excel?produceTransferDate=2025-11-05 - - - 204 - - 0.3302ms (791a596a)
+2025-11-06T16:45:30.1780910+07:00 0HNGT0Q9TTAMG:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/produceTransfer/get-data-export-excel?produceTransferDate=2025-11-05 - - (ca22a1cb)
+2025-11-06T16:45:30.1781870+07:00 0HNGT0Q9TTAMG:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:45:30.1808690+07:00 0HNGT0Q9TTAMG:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/produceTransfer/get-data-export-excel?produceTransferDate=2025-11-05 - - - 404 0 - 2.7302ms (791a596a)
+2025-11-06T16:45:38.9039920+07:00 0HNGT0Q9TTAMH:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/get-data-export-excel?produceTransferDate=2025-11-14 - - (ca22a1cb)
+2025-11-06T16:45:38.9041190+07:00 0HNGT0Q9TTAMH:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:45:38.9042510+07:00 0HNGT0Q9TTAMH:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/get-data-export-excel?produceTransferDate=2025-11-14 - - - 204 - - 0.2827ms (791a596a)
+2025-11-06T16:45:38.9051970+07:00 0HNGT0Q9TTAMH:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/produceTransfer/get-data-export-excel?produceTransferDate=2025-11-14 - - (ca22a1cb)
+2025-11-06T16:45:38.9052730+07:00 0HNGT0Q9TTAMH:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:45:38.9058800+07:00 0HNGT0Q9TTAMH:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/produceTransfer/get-data-export-excel?produceTransferDate=2025-11-14 - - - 404 0 - 0.6781ms (791a596a)
+2025-11-06T16:45:58.6804860+07:00 0HNGT0Q9TTAMI:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/get-data-export-excel?produceTransferDate=2025-11-15 - - (ca22a1cb)
+2025-11-06T16:45:58.6822280+07:00 0HNGT0Q9TTAMI:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:45:58.6829130+07:00 0HNGT0Q9TTAMI:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/get-data-export-excel?produceTransferDate=2025-11-15 - - - 204 - - 2.9788ms (791a596a)
+2025-11-06T16:45:58.6840930+07:00 0HNGT0Q9TTAMI:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/produceTransfer/get-data-export-excel?produceTransferDate=2025-11-15 - - (ca22a1cb)
+2025-11-06T16:45:58.6842850+07:00 0HNGT0Q9TTAMI:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:45:58.6870660+07:00 0HNGT0Q9TTAMI:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/produceTransfer/get-data-export-excel?produceTransferDate=2025-11-15 - - - 404 0 - 2.9661ms (791a596a)
+2025-11-06T16:46:15.7096540+07:00  [INF] User profile is available. Using '"/Users/haidang/.aspnet/DataProtection-Keys"' as key repository; keys will not be encrypted at rest. (a162847e)
+2025-11-06T16:46:15.9849570+07:00  [INF] Now listening on: "http://localhost:5001" (d826f4b8)
+2025-11-06T16:46:15.9850280+07:00  [INF] Now listening on: "http://localhost:5000" (d826f4b8)
+2025-11-06T16:46:15.9882190+07:00  [INF] Application started. Press Ctrl+C to shut down. (dcaefe54)
+2025-11-06T16:46:15.9883160+07:00  [INF] Hosting environment: "Development" (c3307c92)
+2025-11-06T16:46:15.9883720+07:00  [INF] Content root path: "/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/" (b5d60022)
+2025-11-06T16:46:16.0645480+07:00 0HNGT35A5NPKK:00000002 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/index.html - - (ca22a1cb)
+2025-11-06T16:46:16.1184470+07:00 0HNGT35A5NPKK:00000002 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/index.html - - - 200 - text/html;charset=utf-8 54.5821ms (791a596a)
+2025-11-06T16:46:16.1917720+07:00 0HNGT35A5NPKK:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - (ca22a1cb)
+2025-11-06T16:46:16.3135990+07:00 0HNGT35A5NPKK:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - - 200 - application/json;charset=utf-8 121.8167ms (791a596a)
+2025-11-06T16:46:20.8884840+07:00 0HNGT35A5NPKL:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/get-data-export-excel?produceTransferDate=2025-11-14 - - (ca22a1cb)
+2025-11-06T16:46:20.8935350+07:00 0HNGT35A5NPKL:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:46:20.8955830+07:00 0HNGT35A5NPKL:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/get-data-export-excel?produceTransferDate=2025-11-14 - - - 204 - - 7.1293ms (791a596a)
+2025-11-06T16:46:20.8967900+07:00 0HNGT35A5NPKL:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/produceTransfer/get-data-export-excel?produceTransferDate=2025-11-14 - - (ca22a1cb)
+2025-11-06T16:46:20.8971890+07:00 0HNGT35A5NPKL:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:46:20.9095810+07:00 0HNGT35A5NPKL:00000003 [WRN] Failed to determine the https port for redirect. (ca76cc21)
+2025-11-06T16:46:21.0553250+07:00 0HNGT35A5NPKL:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTransferController.GetDataExportExcel (WebAPI)"' (500cc934)
+2025-11-06T16:46:21.0626640+07:00 0HNGT35A5NPKL:00000003 [INF] Route matched with "{action = \"GetDataExportExcel\", controller = \"ProduceTransfer\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.String]]] GetDataExportExcel(System.DateTime)" on controller "WebAPI.Controllers.ProduceTransferController" ("WebAPI"). (122b2fdf)
+2025-11-06T16:46:22.2531920+07:00 0HNGT35A5NPKL:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTransferController.GetDataExportExcel (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-06T16:46:24.4218380+07:00 0HNGT35A5NPKL:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-11-06T16:46:24.5198240+07:00 0HNGT35A5NPKL:00000003 [INF] Executed DbCommand ("71"ms) [Parameters=["@__produceTransferDate_Date_0='?' (DbType = DateTime)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [p].[ID], [p].[AddDateTime], [p].[BatchNo], [p].[BranchCode], [p].[CreateBy], [p].[DepartmentCode], [p].[DestinationCode], [p].[FactoryCode], [p].[FromLocationCode], [p].[ListPalletNo], [p].[LotNo], [p].[ModDateTime], [p].[NumOfPlan], [p].[NumberOutput], [p].[ProductCode], [p].[ProductParentCode], [p].[Quantity], [p].[Remaining], [p].[So], [p].[StockOutType], [p].[ToLocationCode], [p].[TransferDate], [p].[UpdVesionNo], [p].[UpdateBy], [p].[UpdateDescription], [p].[WarehouseCode], [p].[Wo]
+FROM [ProduceTransfer] AS [p]
+WHERE CONVERT(date, [p].[AddDateTime]) = @__produceTransferDate_Date_0" (0723d8ff)
+2025-11-06T16:46:24.5351980+07:00 0HNGT35A5NPKL:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTransferController.GetDataExportExcel (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 2279.1447ms. (50a9e262)
+2025-11-06T16:46:24.5418100+07:00 0HNGT35A5NPKL:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-06T16:46:24.6254510+07:00 0HNGT35A5NPKL:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTransferController.GetDataExportExcel (WebAPI)" in 3560.2832ms (afa2e885)
+2025-11-06T16:46:24.6261140+07:00 0HNGT35A5NPKL:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTransferController.GetDataExportExcel (WebAPI)"' (99874f2b)
+2025-11-06T16:46:24.6352390+07:00 0HNGT35A5NPKL:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/produceTransfer/get-data-export-excel?produceTransferDate=2025-11-14 - - - 200 - application/json;+charset=utf-8 3738.3726ms (791a596a)
+2025-11-06T16:46:31.2067210+07:00 0HNGT35A5NPKM:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/search?pageIndex=0&pageSize=10 - - (ca22a1cb)
+2025-11-06T16:46:31.2309720+07:00 0HNGT35A5NPKM:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:46:31.2311940+07:00 0HNGT35A5NPKN:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTransfer - - (ca22a1cb)
+2025-11-06T16:46:31.2331370+07:00 0HNGT35A5NPKN:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:46:31.2572580+07:00 0HNGT35A5NPKM:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/search?pageIndex=0&pageSize=10 - - - 204 - - 24.6143ms (791a596a)
+2025-11-06T16:46:31.2573920+07:00 0HNGT35A5NPKN:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTransfer - - - 204 - - 2.1257ms (791a596a)
+2025-11-06T16:46:31.2575180+07:00 0HNGT35A5NPKN:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTransfer - - (ca22a1cb)
+2025-11-06T16:46:31.2864910+07:00 0HNGT35A5NPKN:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:46:31.2901480+07:00 0HNGT35A5NPKM:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTransfer/search?pageIndex=0&pageSize=10 application/json 2 (ca22a1cb)
+2025-11-06T16:46:31.2931450+07:00 0HNGT35A5NPKM:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:46:31.3069720+07:00 0HNGT35A5NPKN:00000003 [INF] Executing endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (500cc934)
+2025-11-06T16:46:31.3118040+07:00 0HNGT35A5NPKN:00000003 [INF] Route matched with "{action = \"GetControl\", controller = \"SystemControl\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetControl(System.String)" on controller "WebAPI.Controllers.SystemControlController" ("WebAPI"). (122b2fdf)
+2025-11-06T16:46:31.5921580+07:00 0HNGT35A5NPKM:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTransferController.GetSearchData (WebAPI)"' (500cc934)
+2025-11-06T16:46:31.5939600+07:00 0HNGT35A5NPKM:00000003 [INF] Route matched with "{action = \"GetSearchData\", controller = \"ProduceTransfer\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.Collections.Generic.List`1[Libs.Models.ProduceTransfer.ProduceTransfersSearchDto]]]] GetSearchData(Int32, Int32, System.Collections.Generic.Dictionary`2[System.String,System.String])" on controller "WebAPI.Controllers.ProduceTransferController" ("WebAPI"). (122b2fdf)
+2025-11-06T16:46:31.6355320+07:00 0HNGT35A5NPKN:00000003 [INF] Executing action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-06T16:46:31.6396530+07:00 0HNGT35A5NPKN:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-11-06T16:46:31.7394540+07:00 0HNGT35A5NPKN:00000003 [INF] Executed DbCommand ("73"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[ID], [s].[Language1], [s].[Language2], [s].[Language3], [s].[Note], [s].[TranslateCode]
+FROM [SystemTranslate] AS [s]" (0723d8ff)
+2025-11-06T16:46:31.8120510+07:00 0HNGT35A5NPKN:00000003 [INF] Executed DbCommand ("5"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ControlAction], [s].[ControlCode], [s].[ControlColor], [s].[ControlIcon], [s].[ControlName], [s].[ControlParent], [s].[ScreenCode]
+FROM [SystemOperationSearchArea] AS [s]
+WHERE ([s].[ScreenCode] = @__8__locals1_screenCode_0) AND (([s].[ControlParent] IS NULL) OR ([s].[ControlParent] LIKE N''))" (0723d8ff)
+2025-11-06T16:46:31.8821760+07:00 0HNGT35A5NPKN:00000003 [INF] Executed DbCommand ("7"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ScreenCode], [s].[ColumnCode], SUBSTRING([s].[ColumnCode], 1 + 1, LEN([s].[ColumnCode])), [s].[ColumnName], [s].[ColumnStyle], [s].[ColumnSearchVisible], [s].[ColumnHidden], [s].[ForeignKeyTable], [s].[ColumnSize], COALESCE([s].[ColumnNumber], 1)
+FROM [SystemOperationView] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY COALESCE([s].[ColumnNumber], 1)" (0723d8ff)
+2025-11-06T16:46:31.9205660+07:00 0HNGT35A5NPKN:00000003 [INF] Executed DbCommand ("31"ms) [Parameters=["@__8__locals1_screenCode_0='?' (Size = 50)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [s].[Id], [s].[ColumnAllowNull], [s].[ColumnAllowUpload], [s].[ColumnCode], [s].[ColumnDataType], [s].[ColumnDefaultValue], [s].[ColumnFormula], [s].[ColumnHidden], [s].[ColumnInputType], [s].[ColumnKeyOfTable], [s].[ColumnLimit], [s].[ColumnName], [s].[ColumnNotEdit], [s].[ColumnOfControl], [s].[ColumnOfMiniTable], [s].[ColumnOnChange], [s].[ColumnOnInput], [s].[ColumnReadOnly], [s].[ColumnUpdateAction], [s].[ForeignKeyCode], [s].[ForeignKeyCodition], [s].[ForeignKeyDictionary], [s].[ForeignKeyId], [s].[ForeignKeyName], [s].[ForeignKeyTable], [s].[ForeignSelectCommand], [s].[RowOfControl], [s].[ScreenCode], [s].[TableName]
+FROM [SystemOperationUpsert] AS [s]
+WHERE [s].[ScreenCode] = @__8__locals1_screenCode_0
+ORDER BY [s].[RowOfControl], [s].[ColumnOfControl]" (0723d8ff)
+2025-11-06T16:46:31.9358570+07:00 0HNGT35A5NPKN:00000003 [INF] Executed action method "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 300.27ms. (50a9e262)
+2025-11-06T16:46:31.9360100+07:00 0HNGT35A5NPKN:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-06T16:46:31.9503540+07:00 0HNGT35A5NPKN:00000003 [INF] Executed action "WebAPI.Controllers.SystemControlController.GetControl (WebAPI)" in 638.4306ms (afa2e885)
+2025-11-06T16:46:31.9504130+07:00 0HNGT35A5NPKN:00000003 [INF] Executed endpoint '"WebAPI.Controllers.SystemControlController.GetControl (WebAPI)"' (99874f2b)
+2025-11-06T16:46:31.9507050+07:00 0HNGT35A5NPKN:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/systemControl/getControl?screenCode=ProduceTransfer - - - 200 - application/json;+charset=utf-8 693.1104ms (791a596a)
+2025-11-06T16:46:31.9602120+07:00 0HNGT35A5NPKM:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTransferController.GetSearchData (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-06T16:46:32.2359500+07:00 0HNGT35A5NPKM:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTransferController.GetSearchData (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 275.687ms. (50a9e262)
+2025-11-06T16:46:32.2360560+07:00 0HNGT35A5NPKM:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-06T16:46:32.2423890+07:00 0HNGT35A5NPKM:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTransferController.GetSearchData (WebAPI)" in 648.3865ms (afa2e885)
+2025-11-06T16:46:32.2424090+07:00 0HNGT35A5NPKM:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTransferController.GetSearchData (WebAPI)"' (99874f2b)
+2025-11-06T16:46:32.2424780+07:00 0HNGT35A5NPKM:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTransfer/search?pageIndex=0&pageSize=10 application/json 2 - 200 - application/json;+charset=utf-8 952.4855ms (791a596a)
+2025-11-06T16:46:42.8044070+07:00 0HNGT35A5NPKO:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/get-data-export-excel?produceTransferDate=2025-11-06 - - (ca22a1cb)
+2025-11-06T16:46:42.8046480+07:00 0HNGT35A5NPKO:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:46:42.8049800+07:00 0HNGT35A5NPKO:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/get-data-export-excel?produceTransferDate=2025-11-06 - - - 204 - - 0.4857ms (791a596a)
+2025-11-06T16:46:42.8059420+07:00 0HNGT35A5NPKO:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/api/produceTransfer/get-data-export-excel?produceTransferDate=2025-11-06 - - (ca22a1cb)
+2025-11-06T16:46:42.8060510+07:00 0HNGT35A5NPKO:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:46:42.8070210+07:00 0HNGT35A5NPKO:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTransferController.GetDataExportExcel (WebAPI)"' (500cc934)
+2025-11-06T16:46:42.8074510+07:00 0HNGT35A5NPKO:00000003 [INF] Route matched with "{action = \"GetDataExportExcel\", controller = \"ProduceTransfer\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.String]]] GetDataExportExcel(System.DateTime)" on controller "WebAPI.Controllers.ProduceTransferController" ("WebAPI"). (122b2fdf)
+2025-11-06T16:46:43.0529760+07:00 0HNGT35A5NPKO:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTransferController.GetDataExportExcel (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-06T16:46:44.8941540+07:00 0HNGT35A5NPKO:00000003 [INF] Entity Framework Core "6.0.25" initialized '"ApplicationDbContext"' using provider '"Microsoft.EntityFrameworkCore.SqlServer":"6.0.25"' with options: "None" (d2805559)
+2025-11-06T16:46:44.9686410+07:00 0HNGT35A5NPKO:00000003 [INF] Executed DbCommand ("73"ms) [Parameters=["@__produceTransferDate_Date_0='?' (DbType = DateTime)"], CommandType='Text', CommandTimeout='30']"
+""SELECT [p].[ID], [p].[AddDateTime], [p].[BatchNo], [p].[BranchCode], [p].[CreateBy], [p].[DepartmentCode], [p].[DestinationCode], [p].[FactoryCode], [p].[FromLocationCode], [p].[ListPalletNo], [p].[LotNo], [p].[ModDateTime], [p].[NumOfPlan], [p].[NumberOutput], [p].[ProductCode], [p].[ProductParentCode], [p].[Quantity], [p].[Remaining], [p].[So], [p].[StockOutType], [p].[ToLocationCode], [p].[TransferDate], [p].[UpdVesionNo], [p].[UpdateBy], [p].[UpdateDescription], [p].[WarehouseCode], [p].[Wo]
+FROM [ProduceTransfer] AS [p]
+WHERE CONVERT(date, [p].[AddDateTime]) = @__produceTransferDate_Date_0" (0723d8ff)
+2025-11-06T16:46:45.0481260+07:00 0HNGT35A5NPKO:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTransferController.GetDataExportExcel (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 1995.0552ms. (50a9e262)
+2025-11-06T16:46:45.0484340+07:00 0HNGT35A5NPKO:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-06T16:46:45.0626100+07:00 0HNGT35A5NPKO:00000003 [WRN] The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results. (f43d926b)
+2025-11-06T16:46:45.0808170+07:00 0HNGT35A5NPKO:00000003 [INF] Executed DbCommand ("6"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT TOP(1) [w].[ID], [w].[AddDateTime], [w].[CartonPerPallet], [w].[Classification], [w].[CreateBy], [w].[CustomerProductCode], [w].[DepartmentCode], [w].[ExpiryDate], [w].[FactoryCode], [w].[IRFID], [w].[IsPrintedRFID], [w].[ModDateTime], [w].[Mold], [w].[ProductCode], [w].[ProductGroupCode], [w].[ProductName], [w].[ProductTypeCode], [w].[QuantityStockMax], [w].[QuantityStockMin], [w].[Specifications], [w].[StockOutType], [w].[Unit], [w].[UpdVesionNo], [w].[UpdateBy], [w].[UpdateDescription], [w].[WarehouseCode], [w].[WithdrawalCode], [w].[WorkCenter]
+FROM (
+    SELECT * FROM MasterItem WHERE [ProductCode] = 'UHULV-56-344' 
+) AS [w]" (0723d8ff)
+2025-11-06T16:46:45.1120360+07:00 0HNGT35A5NPKO:00000003 [WRN] The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results. (f43d926b)
+2025-11-06T16:46:45.1234350+07:00 0HNGT35A5NPKO:00000003 [INF] Executed DbCommand ("10"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT TOP(1) [w].[ID], [w].[AddDateTime], [w].[CartonPerPallet], [w].[Classification], [w].[CreateBy], [w].[CustomerProductCode], [w].[DepartmentCode], [w].[ExpiryDate], [w].[FactoryCode], [w].[IRFID], [w].[IsPrintedRFID], [w].[ModDateTime], [w].[Mold], [w].[ProductCode], [w].[ProductGroupCode], [w].[ProductName], [w].[ProductTypeCode], [w].[QuantityStockMax], [w].[QuantityStockMin], [w].[Specifications], [w].[StockOutType], [w].[Unit], [w].[UpdVesionNo], [w].[UpdateBy], [w].[UpdateDescription], [w].[WarehouseCode], [w].[WithdrawalCode], [w].[WorkCenter]
+FROM (
+    SELECT * FROM MasterItem WHERE [ProductCode] = 'YYLKL-020-222' 
+) AS [w]" (0723d8ff)
+2025-11-06T16:46:45.1527410+07:00 0HNGT35A5NPKO:00000003 [INF] Executed DbCommand ("28"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT TOP(1) [w].[ID], [w].[AddDateTime], [w].[CartonPerPallet], [w].[Classification], [w].[CreateBy], [w].[CustomerProductCode], [w].[DepartmentCode], [w].[ExpiryDate], [w].[FactoryCode], [w].[IRFID], [w].[IsPrintedRFID], [w].[ModDateTime], [w].[Mold], [w].[ProductCode], [w].[ProductGroupCode], [w].[ProductName], [w].[ProductTypeCode], [w].[QuantityStockMax], [w].[QuantityStockMin], [w].[Specifications], [w].[StockOutType], [w].[Unit], [w].[UpdVesionNo], [w].[UpdateBy], [w].[UpdateDescription], [w].[WarehouseCode], [w].[WithdrawalCode], [w].[WorkCenter]
+FROM (
+    SELECT * FROM MasterItem WHERE [ProductCode] = 'YYLKL-020-222' 
+) AS [w]" (0723d8ff)
+2025-11-06T16:46:45.1590310+07:00 0HNGT35A5NPKO:00000003 [INF] Executed DbCommand ("5"ms) [Parameters=[""], CommandType='Text', CommandTimeout='30']"
+""SELECT TOP(1) [w].[ID], [w].[AddDateTime], [w].[CartonPerPallet], [w].[Classification], [w].[CreateBy], [w].[CustomerProductCode], [w].[DepartmentCode], [w].[ExpiryDate], [w].[FactoryCode], [w].[IRFID], [w].[IsPrintedRFID], [w].[ModDateTime], [w].[Mold], [w].[ProductCode], [w].[ProductGroupCode], [w].[ProductName], [w].[ProductTypeCode], [w].[QuantityStockMax], [w].[QuantityStockMin], [w].[Specifications], [w].[StockOutType], [w].[Unit], [w].[UpdVesionNo], [w].[UpdateBy], [w].[UpdateDescription], [w].[WarehouseCode], [w].[WithdrawalCode], [w].[WorkCenter]
+FROM (
+    SELECT * FROM MasterItem WHERE [ProductCode] = 'UHULV-56-344' 
+) AS [w]" (0723d8ff)
+2025-11-06T16:46:45.1595910+07:00 0HNGT35A5NPKO:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTransferController.GetDataExportExcel (WebAPI)" in 2352.0677ms (afa2e885)
+2025-11-06T16:46:45.1596160+07:00 0HNGT35A5NPKO:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTransferController.GetDataExportExcel (WebAPI)"' (99874f2b)
+2025-11-06T16:46:45.1596830+07:00 0HNGT35A5NPKO:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/api/produceTransfer/get-data-export-excel?produceTransferDate=2025-11-06 - - - 200 - application/json;+charset=utf-8 2353.7492ms (791a596a)
+2025-11-06T16:46:53.3107990+07:00 0HNGT35A5NPKP:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/export-excel - - (ca22a1cb)
+2025-11-06T16:46:53.3115200+07:00 0HNGT35A5NPKP:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:46:53.3127490+07:00 0HNGT35A5NPKP:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/export-excel - - - 204 - - 2.7840ms (791a596a)
+2025-11-06T16:46:53.3144070+07:00 0HNGT35A5NPKP:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTransfer/export-excel application/json 550 (ca22a1cb)
+2025-11-06T16:46:53.3145440+07:00 0HNGT35A5NPKP:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:46:53.3178010+07:00 0HNGT35A5NPKP:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)"' (500cc934)
+2025-11-06T16:46:53.3242220+07:00 0HNGT35A5NPKP:00000003 [INF] Route matched with "{action = \"ExportData\", controller = \"ProduceTransfer\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.String]]] ExportData(System.Collections.Generic.List`1[Libs.Models.ProduceTransfer.ProduceTransferExportDto])" on controller "WebAPI.Controllers.ProduceTransferController" ("WebAPI"). (122b2fdf)
+2025-11-06T16:46:53.5685510+07:00 0HNGT35A5NPKP:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-06T16:46:53.7686710+07:00 0HNGT35A5NPKP:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 200.0633ms. (50a9e262)
+2025-11-06T16:46:53.7688290+07:00 0HNGT35A5NPKP:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-06T16:46:53.7692690+07:00 0HNGT35A5NPKP:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)" in 444.9399ms (afa2e885)
+2025-11-06T16:46:53.7692860+07:00 0HNGT35A5NPKP:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)"' (99874f2b)
+2025-11-06T16:46:53.7693800+07:00 0HNGT35A5NPKP:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTransfer/export-excel application/json 550 - 200 - application/json;+charset=utf-8 455.0009ms (791a596a)
+2025-11-06T16:47:32.8782170+07:00 0HNGT35A5NPKQ:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/export-excel - - (ca22a1cb)
+2025-11-06T16:47:32.8792890+07:00 0HNGT35A5NPKQ:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:47:32.8803190+07:00 0HNGT35A5NPKQ:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/export-excel - - - 204 - - 2.2996ms (791a596a)
+2025-11-06T16:47:32.8812670+07:00 0HNGT35A5NPKQ:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTransfer/export-excel application/json 550 (ca22a1cb)
+2025-11-06T16:47:32.8813620+07:00 0HNGT35A5NPKQ:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:47:32.8838660+07:00 0HNGT35A5NPKQ:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)"' (500cc934)
+2025-11-06T16:47:32.8843880+07:00 0HNGT35A5NPKQ:00000003 [INF] Route matched with "{action = \"ExportData\", controller = \"ProduceTransfer\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.String]]] ExportData(System.Collections.Generic.List`1[Libs.Models.ProduceTransfer.ProduceTransferExportDto])" on controller "WebAPI.Controllers.ProduceTransferController" ("WebAPI"). (122b2fdf)
+2025-11-06T16:47:33.0959870+07:00 0HNGT35A5NPKQ:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-06T16:47:54.1574850+07:00 0HNGT35A5NPKQ:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 21061.1512ms. (50a9e262)
+2025-11-06T16:47:54.1576590+07:00 0HNGT35A5NPKQ:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-06T16:47:54.1884380+07:00 0HNGT35A5NPKQ:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)" in 21303.6867ms (afa2e885)
+2025-11-06T16:47:54.1884720+07:00 0HNGT35A5NPKQ:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)"' (99874f2b)
+2025-11-06T16:47:54.1885550+07:00 0HNGT35A5NPKQ:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTransfer/export-excel application/json 550 - 200 - application/json;+charset=utf-8 21307.0731ms (791a596a)
+2025-11-06T16:49:25.5642950+07:00  [INF] User profile is available. Using '"/Users/haidang/.aspnet/DataProtection-Keys"' as key repository; keys will not be encrypted at rest. (a162847e)
+2025-11-06T16:49:25.7006610+07:00  [INF] Now listening on: "http://localhost:5001" (d826f4b8)
+2025-11-06T16:49:25.7007060+07:00  [INF] Now listening on: "http://localhost:5000" (d826f4b8)
+2025-11-06T16:49:25.7020900+07:00  [INF] Application started. Press Ctrl+C to shut down. (dcaefe54)
+2025-11-06T16:49:25.7021350+07:00  [INF] Hosting environment: "Development" (c3307c92)
+2025-11-06T16:49:25.7021480+07:00  [INF] Content root path: "/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/" (b5d60022)
+2025-11-06T16:49:25.9664990+07:00 0HNGT372NP2K6:00000002 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/index.html - - (ca22a1cb)
+2025-11-06T16:49:26.0926720+07:00 0HNGT372NP2K6:00000002 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/index.html - - - 200 - text/html;charset=utf-8 131.4604ms (791a596a)
+2025-11-06T16:49:26.1370810+07:00 0HNGT372NP2K6:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - (ca22a1cb)
+2025-11-06T16:49:26.3167300+07:00 0HNGT372NP2K6:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - - 200 - application/json;charset=utf-8 179.6762ms (791a596a)
+2025-11-06T16:49:29.5044830+07:00 0HNGT372NP2K7:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/export-excel - - (ca22a1cb)
+2025-11-06T16:49:29.5094660+07:00 0HNGT372NP2K7:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:49:29.5113740+07:00 0HNGT372NP2K7:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/export-excel - - - 204 - - 6.9249ms (791a596a)
+2025-11-06T16:49:29.5127180+07:00 0HNGT372NP2K7:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTransfer/export-excel application/json 550 (ca22a1cb)
+2025-11-06T16:49:29.5128840+07:00 0HNGT372NP2K7:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:49:29.5250940+07:00 0HNGT372NP2K7:00000003 [WRN] Failed to determine the https port for redirect. (ca76cc21)
+2025-11-06T16:49:29.6589840+07:00 0HNGT372NP2K7:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)"' (500cc934)
+2025-11-06T16:49:29.6660280+07:00 0HNGT372NP2K7:00000003 [INF] Route matched with "{action = \"ExportData\", controller = \"ProduceTransfer\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.String]]] ExportData(System.Collections.Generic.List`1[Libs.Models.ProduceTransfer.ProduceTransferExportDto])" on controller "WebAPI.Controllers.ProduceTransferController" ("WebAPI"). (122b2fdf)
+2025-11-06T16:49:30.8630000+07:00 0HNGT372NP2K7:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-06T16:49:31.0696820+07:00 0HNGT372NP2K7:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 204.7478ms. (50a9e262)
+2025-11-06T16:49:31.0723020+07:00 0HNGT372NP2K7:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-06T16:49:31.0983620+07:00 0HNGT372NP2K7:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)" in 1430.6344ms (afa2e885)
+2025-11-06T16:49:31.0984360+07:00 0HNGT372NP2K7:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)"' (99874f2b)
+2025-11-06T16:49:31.0997930+07:00 0HNGT372NP2K7:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTransfer/export-excel application/json 550 - 200 - application/json;+charset=utf-8 1587.1127ms (791a596a)
+2025-11-06T16:51:20.0193450+07:00  [INF] User profile is available. Using '"/Users/haidang/.aspnet/DataProtection-Keys"' as key repository; keys will not be encrypted at rest. (a162847e)
+2025-11-06T16:51:20.1826270+07:00  [INF] Now listening on: "http://localhost:5001" (d826f4b8)
+2025-11-06T16:51:20.1827240+07:00  [INF] Now listening on: "http://localhost:5000" (d826f4b8)
+2025-11-06T16:51:20.1840520+07:00  [INF] Application started. Press Ctrl+C to shut down. (dcaefe54)
+2025-11-06T16:51:20.1841070+07:00  [INF] Hosting environment: "Development" (c3307c92)
+2025-11-06T16:51:20.1841220+07:00  [INF] Content root path: "/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/" (b5d60022)
+2025-11-06T16:51:20.3804850+07:00 0HNGT384R04L4:00000002 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/index.html - - (ca22a1cb)
+2025-11-06T16:51:20.4772450+07:00 0HNGT384R04L4:00000002 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/index.html - - - 200 - text/html;charset=utf-8 109.2558ms (791a596a)
+2025-11-06T16:51:20.5181210+07:00 0HNGT384R04L4:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - (ca22a1cb)
+2025-11-06T16:51:20.6619410+07:00 0HNGT384R04L4:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - - 200 - application/json;charset=utf-8 143.8110ms (791a596a)
+2025-11-06T16:51:24.2704140+07:00 0HNGT384R04L5:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/export-excel - - (ca22a1cb)
+2025-11-06T16:51:24.2732840+07:00 0HNGT384R04L5:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:51:24.2748310+07:00 0HNGT384R04L5:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/export-excel - - - 204 - - 4.3894ms (791a596a)
+2025-11-06T16:51:24.2775490+07:00 0HNGT384R04L5:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTransfer/export-excel application/json 550 (ca22a1cb)
+2025-11-06T16:51:24.2776940+07:00 0HNGT384R04L5:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:51:24.2851960+07:00 0HNGT384R04L5:00000003 [WRN] Failed to determine the https port for redirect. (ca76cc21)
+2025-11-06T16:51:24.4028080+07:00 0HNGT384R04L5:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)"' (500cc934)
+2025-11-06T16:51:24.4097620+07:00 0HNGT384R04L5:00000003 [INF] Route matched with "{action = \"ExportData\", controller = \"ProduceTransfer\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.String]]] ExportData(System.Collections.Generic.List`1[Libs.Models.ProduceTransfer.ProduceTransferExportDto])" on controller "WebAPI.Controllers.ProduceTransferController" ("WebAPI"). (122b2fdf)
+2025-11-06T16:51:25.6051150+07:00 0HNGT384R04L5:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-06T16:51:25.7658110+07:00 0HNGT384R04L5:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 158.8112ms. (50a9e262)
+2025-11-06T16:51:25.7682970+07:00 0HNGT384R04L5:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-06T16:51:25.7931900+07:00 0HNGT384R04L5:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)" in 1381.7833ms (afa2e885)
+2025-11-06T16:51:25.7932380+07:00 0HNGT384R04L5:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)"' (99874f2b)
+2025-11-06T16:51:25.7946620+07:00 0HNGT384R04L5:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTransfer/export-excel application/json 550 - 200 - application/json;+charset=utf-8 1517.1827ms (791a596a)
+2025-11-06T16:52:10.0023430+07:00  [INF] User profile is available. Using '"/Users/haidang/.aspnet/DataProtection-Keys"' as key repository; keys will not be encrypted at rest. (a162847e)
+2025-11-06T16:52:10.1675890+07:00  [INF] Now listening on: "http://localhost:5001" (d826f4b8)
+2025-11-06T16:52:10.1676440+07:00  [INF] Now listening on: "http://localhost:5000" (d826f4b8)
+2025-11-06T16:52:10.1694810+07:00  [INF] Application started. Press Ctrl+C to shut down. (dcaefe54)
+2025-11-06T16:52:10.1695350+07:00  [INF] Hosting environment: "Development" (c3307c92)
+2025-11-06T16:52:10.1695500+07:00  [INF] Content root path: "/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/" (b5d60022)
+2025-11-06T16:52:10.5915240+07:00 0HNGT38JOMVBS:00000002 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/index.html - - (ca22a1cb)
+2025-11-06T16:52:10.6980070+07:00 0HNGT38JOMVBS:00000002 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/index.html - - - 200 - text/html;charset=utf-8 112.6305ms (791a596a)
+2025-11-06T16:52:10.7465590+07:00 0HNGT38JOMVBS:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - (ca22a1cb)
+2025-11-06T16:52:10.8826780+07:00 0HNGT38JOMVBS:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - - 200 - application/json;charset=utf-8 136.1049ms (791a596a)
+2025-11-06T16:52:22.2804410+07:00 0HNGT38JOMVBT:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/export-excel - - (ca22a1cb)
+2025-11-06T16:52:22.2845430+07:00 0HNGT38JOMVBT:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:52:22.2863330+07:00 0HNGT38JOMVBT:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/export-excel - - - 204 - - 5.9035ms (791a596a)
+2025-11-06T16:52:22.3137880+07:00 0HNGT38JOMVBT:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTransfer/export-excel application/json 550 (ca22a1cb)
+2025-11-06T16:52:22.3141180+07:00 0HNGT38JOMVBT:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:52:22.3296420+07:00 0HNGT38JOMVBT:00000003 [WRN] Failed to determine the https port for redirect. (ca76cc21)
+2025-11-06T16:52:22.4737100+07:00 0HNGT38JOMVBT:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)"' (500cc934)
+2025-11-06T16:52:22.4813200+07:00 0HNGT38JOMVBT:00000003 [INF] Route matched with "{action = \"ExportData\", controller = \"ProduceTransfer\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.String]]] ExportData(System.Collections.Generic.List`1[Libs.Models.ProduceTransfer.ProduceTransferExportDto])" on controller "WebAPI.Controllers.ProduceTransferController" ("WebAPI"). (122b2fdf)
+2025-11-06T16:52:23.7755470+07:00 0HNGT38JOMVBT:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-06T16:52:23.9341830+07:00 0HNGT38JOMVBT:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 156.485ms. (50a9e262)
+2025-11-06T16:52:23.9370620+07:00 0HNGT38JOMVBT:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-06T16:52:23.9625340+07:00 0HNGT38JOMVBT:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)" in 1479.5583ms (afa2e885)
+2025-11-06T16:52:23.9625900+07:00 0HNGT38JOMVBT:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)"' (99874f2b)
+2025-11-06T16:52:23.9640530+07:00 0HNGT38JOMVBT:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTransfer/export-excel application/json 550 - 200 - application/json;+charset=utf-8 1650.4290ms (791a596a)
+2025-11-06T16:54:04.0043410+07:00  [INF] User profile is available. Using '"/Users/haidang/.aspnet/DataProtection-Keys"' as key repository; keys will not be encrypted at rest. (a162847e)
+2025-11-06T16:54:04.1947380+07:00  [INF] Now listening on: "http://localhost:5001" (d826f4b8)
+2025-11-06T16:54:04.1948740+07:00  [INF] Now listening on: "http://localhost:5000" (d826f4b8)
+2025-11-06T16:54:04.1987860+07:00  [INF] Application started. Press Ctrl+C to shut down. (dcaefe54)
+2025-11-06T16:54:04.1989570+07:00  [INF] Hosting environment: "Development" (c3307c92)
+2025-11-06T16:54:04.1990270+07:00  [INF] Content root path: "/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/" (b5d60022)
+2025-11-06T16:54:04.3522660+07:00 0HNGT39LMUM06:00000002 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/index.html - - (ca22a1cb)
+2025-11-06T16:54:04.4321440+07:00 0HNGT39LMUM06:00000002 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/index.html - - - 200 - text/html;charset=utf-8 81.3993ms (791a596a)
+2025-11-06T16:54:04.4879890+07:00 0HNGT39LMUM06:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - (ca22a1cb)
+2025-11-06T16:54:04.6795970+07:00 0HNGT39LMUM06:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - - 200 - application/json;charset=utf-8 191.6157ms (791a596a)
+2025-11-06T16:54:08.0891820+07:00 0HNGT39LMUM07:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/export-excel - - (ca22a1cb)
+2025-11-06T16:54:08.0947920+07:00 0HNGT39LMUM07:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:54:08.0973490+07:00 0HNGT39LMUM07:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/export-excel - - - 204 - - 8.0638ms (791a596a)
+2025-11-06T16:54:08.0985510+07:00 0HNGT39LMUM07:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTransfer/export-excel application/json 550 (ca22a1cb)
+2025-11-06T16:54:08.0986740+07:00 0HNGT39LMUM07:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:54:08.1105600+07:00 0HNGT39LMUM07:00000003 [WRN] Failed to determine the https port for redirect. (ca76cc21)
+2025-11-06T16:54:08.2736130+07:00 0HNGT39LMUM07:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)"' (500cc934)
+2025-11-06T16:54:08.2808470+07:00 0HNGT39LMUM07:00000003 [INF] Route matched with "{action = \"ExportData\", controller = \"ProduceTransfer\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.String]]] ExportData(System.Collections.Generic.List`1[Libs.Models.ProduceTransfer.ProduceTransferExportDto])" on controller "WebAPI.Controllers.ProduceTransferController" ("WebAPI"). (122b2fdf)
+2025-11-06T16:54:09.6006290+07:00 0HNGT39LMUM07:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-06T16:54:09.7627310+07:00 0HNGT39LMUM07:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 160.1918ms. (50a9e262)
+2025-11-06T16:54:09.7652360+07:00 0HNGT39LMUM07:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-06T16:54:09.7907720+07:00 0HNGT39LMUM07:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)" in 1508.2094ms (afa2e885)
+2025-11-06T16:54:09.7908250+07:00 0HNGT39LMUM07:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)"' (99874f2b)
+2025-11-06T16:54:09.7921520+07:00 0HNGT39LMUM07:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTransfer/export-excel application/json 550 - 200 - application/json;+charset=utf-8 1693.6222ms (791a596a)
+2025-11-06T16:55:14.0666370+07:00  [INF] User profile is available. Using '"/Users/haidang/.aspnet/DataProtection-Keys"' as key repository; keys will not be encrypted at rest. (a162847e)
+2025-11-06T16:55:14.3357750+07:00  [INF] Now listening on: "http://localhost:5001" (d826f4b8)
+2025-11-06T16:55:14.3359120+07:00  [INF] Now listening on: "http://localhost:5000" (d826f4b8)
+2025-11-06T16:55:14.3389450+07:00  [INF] Application started. Press Ctrl+C to shut down. (dcaefe54)
+2025-11-06T16:55:14.3390980+07:00  [INF] Hosting environment: "Development" (c3307c92)
+2025-11-06T16:55:14.3391400+07:00  [INF] Content root path: "/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebAPI/" (b5d60022)
+2025-11-06T16:55:14.6114620+07:00 0HNGT3AALJC7E:00000002 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/index.html - - (ca22a1cb)
+2025-11-06T16:55:14.7105450+07:00 0HNGT3AALJC7E:00000002 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/index.html - - - 200 - text/html;charset=utf-8 101.2768ms (791a596a)
+2025-11-06T16:55:14.7518110+07:00 0HNGT3AALJC7E:00000003 [INF] Request starting HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - (ca22a1cb)
+2025-11-06T16:55:14.8782830+07:00 0HNGT3AALJC7E:00000003 [INF] Request finished HTTP/1.1 GET http://localhost:5001/swagger/v1/swagger.json - - - 200 - application/json;charset=utf-8 126.4490ms (791a596a)
+2025-11-06T16:55:17.8590920+07:00 0HNGT3AALJC7F:00000002 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/export-excel - - (ca22a1cb)
+2025-11-06T16:55:17.8632000+07:00 0HNGT3AALJC7F:00000002 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:55:17.8650120+07:00 0HNGT3AALJC7F:00000002 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5001/api/produceTransfer/export-excel - - - 204 - - 5.9277ms (791a596a)
+2025-11-06T16:55:17.8667590+07:00 0HNGT3AALJC7F:00000003 [INF] Request starting HTTP/1.1 POST http://localhost:5001/api/produceTransfer/export-excel application/json 550 (ca22a1cb)
+2025-11-06T16:55:17.8669380+07:00 0HNGT3AALJC7F:00000003 [INF] CORS policy execution successful. (5409d6ef)
+2025-11-06T16:55:17.8787010+07:00 0HNGT3AALJC7F:00000003 [WRN] Failed to determine the https port for redirect. (ca76cc21)
+2025-11-06T16:55:18.0468580+07:00 0HNGT3AALJC7F:00000003 [INF] Executing endpoint '"WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)"' (500cc934)
+2025-11-06T16:55:18.0541380+07:00 0HNGT3AALJC7F:00000003 [INF] Route matched with "{action = \"ExportData\", controller = \"ProduceTransfer\"}". Executing controller action with signature "System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Libs.Models.Commons.HdsResponse`1[System.String]]] ExportData(System.Collections.Generic.List`1[Libs.Models.ProduceTransfer.ProduceTransferExportDto])" on controller "WebAPI.Controllers.ProduceTransferController" ("WebAPI"). (122b2fdf)
+2025-11-06T16:55:19.4894960+07:00 0HNGT3AALJC7F:00000003 [INF] Executing action method "WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)" - Validation state: Valid (dad538d7)
+2025-11-06T16:55:19.6561300+07:00 0HNGT3AALJC7F:00000003 [INF] Executed action method "WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)", returned result "Microsoft.AspNetCore.Mvc.OkObjectResult" in 164.769ms. (50a9e262)
+2025-11-06T16:55:19.6586760+07:00 0HNGT3AALJC7F:00000003 [INF] Executing "OkObjectResult", writing value of type '"Libs.Models.Commons.HdsResponse`1[[System.Object, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]"'. (605b4265)
+2025-11-06T16:55:19.7889150+07:00 0HNGT3AALJC7F:00000003 [INF] Executed action "WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)" in 1732.4476ms (afa2e885)
+2025-11-06T16:55:19.7890520+07:00 0HNGT3AALJC7F:00000003 [INF] Executed endpoint '"WebAPI.Controllers.ProduceTransferController.ExportData (WebAPI)"' (99874f2b)
+2025-11-06T16:55:19.7909310+07:00 0HNGT3AALJC7F:00000003 [INF] Request finished HTTP/1.1 POST http://localhost:5001/api/produceTransfer/export-excel application/json 550 - 200 - application/json;+charset=utf-8 1924.2238ms (791a596a)

@@ -1,0 +1,152 @@
+﻿@using System.Globalization
+@using Microsoft.Extensions.Localization
+@using WebApplication.Helpers
+@using HD_WebComponents.Models
+@using static Libs.Constants.SCREENS
+@using static Libs.Constants.ACTIONS
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer localizer
+@{
+    ViewData["Title"] = "Master Location";
+    var langHelper = LanguageHelper.GetLanguageComponents();
+    //Columns init
+    List<ColumnModel> columns = new List<ColumnModel>
+    {
+        new ColumnModel (name:"ID", header:"#", searchVisible:false),
+        new ColumnModel (name:"LocationCode", header:localizer.GetString("LocationCode")),
+        new ColumnModel (name:"LocationName", header:localizer.GetString("LocationName")),
+        new ColumnModel (name:"WarehouseCode", header:localizer.GetString("WarehouseCode")),
+        new ColumnModel (name:"WarehouseName", header:localizer.GetString("WarehouseName")), 
+        new ColumnModel (name:"Area", header:localizer.GetString("Area")), 
+        new ColumnModel (name:"Shelf", header:localizer.GetString("Shelf")),
+        new ColumnModel (name:"Floor", header:localizer.GetString("Floor")),
+        new ColumnModel (name:"Cell", header:localizer.GetString("Cell"))
+    };
+
+    //SearchArea init
+    SearchAreaModel searchArea = new SearchAreaModel(columns: columns);
+    searchArea.AddButton(text: @langHelper.Search, isModalTarget: true, iconClass: "fa fa-search");
+    searchArea.AddButton(text: @langHelper.Add, onClick: "ShowAddModal()", iconClass: "fa fa-plus");
+    searchArea.AddButton(text: langHelper.DownloadTemplate, href: "/Excels/MasterLocation.xlsx", iconClass: "fas fa-download", allowAction: SystemPermission.CheckAction(MasterLocation, DownloadTemplate));
+    searchArea.AddButton(text: langHelper.UploadData, onClick: "ShowModalUpload()", iconClass: "fas fa-upload", allowAction: SystemPermission.CheckAction(MasterLocation, UploadData));
+
+    searchArea.SetOnLoad(requestUrl: $"/MasterLocation/Search");
+
+    TableModel tableComponent = new TableModel(columns: columns, searchArea: searchArea);
+    tableComponent.SetOnDelete($"/MasterLocation/Delete");
+
+    //Controls for Modal Add, Edit
+    var controlLocationCode = new ControlModel(name: "LocationCode", header: localizer.GetString("LocationCode"), isRequired: true);
+    var controlLocationName = new ControlModel(name: "LocationName", header: localizer.GetString("LocationName"), isRequired: true);
+    var controlWarehouseCode = new ControlModel(name: "WarehouseCode", header: localizer.GetString("WarehouseCode"), isRequired: true);
+    var controlWarehouseName = new ControlModel(name: "WarehouseName", header: localizer.GetString("WarehouseName"), isRequired: true);
+    var controlArea = new ControlModel(name: "Area", header: localizer.GetString("Area"), isRequired: true);
+    var controlShelf = new ControlModel(name: "Shelf", header: localizer.GetString("Shelf"), isRequired: true);
+    var controlFloor = new ControlModel(name: "Floor", header: localizer.GetString("Floor"), isRequired: true);
+    var controlCell = new ControlModel(name: "Cell", header: localizer.GetString("Cell"), isRequired: true);
+
+    //Modal Add: Init
+    ModalModel modalAdd = new ModalModel(modalName: "Add", type: ModalType.Add, header: @langHelper.Add);
+    modalAdd.AddRow(controlLocationCode, controlLocationName);
+    modalAdd.AddRow(controlWarehouseCode, controlWarehouseName);
+    modalAdd.AddRow(controlArea, controlShelf);
+    modalAdd.AddRow(controlFloor, controlCell);
+    modalAdd.SetOnSubmit(requestUrl: $"/MasterLocation/Upsert");
+
+    //Modal Edit: Init
+    ModalModel modalEdit = new ModalModel(modalName: "Edit", type: ModalType.Edit, header: @langHelper.Edit, controlPrefixId: "e");
+    modalEdit.AddHiddenControl(name: "Id");
+    modalEdit.AddRow(controlLocationCode, controlLocationName);
+    modalEdit.AddRow(controlWarehouseCode, controlWarehouseName);
+    modalEdit.AddRow(controlArea, controlShelf);
+    modalEdit.AddRow(controlFloor, controlCell);
+    modalEdit.SetOnSubmit(requestUrl: $"/MasterLocation/Upsert");
+
+    ModalModel modalUploadData = new ModalModel(modalName: "Upload", type: ModalType.UploadFile, header: @langHelper.UploadData);
+    var controlSelectFile_Upload = new ControlModel(id: "SelectFile_Upload", name: "File", header: @langHelper.FileUpload, type: ControlType.ChooseFile, fileAccept: ".xlsx", isRequired: true);
+    modalUploadData.AddRow(controlSelectFile_Upload);
+    modalUploadData.SetOnSubmit(requestUrl: "/MasterLocation/UploadData");
+}
+@await Component.InvokeAsync("SearchArea", searchArea)
+@await Component.InvokeAsync("Table", tableComponent)
+@await Component.InvokeAsync("Modal", modalAdd)
+@await Component.InvokeAsync("Modal", modalEdit)
+@await Component.InvokeAsync("Modal", modalUploadData)
+@section Scripts
+{
+    <script>
+        function LoadData(dataApi) {
+            $('#@tableComponent.Id').DataTable({
+                destroy: true,
+                searching: false,
+                ordering: false,
+                scrollX: true,
+                language: {
+                    lengthMenu: '@langHelper.dt_lang_lengthMenu',
+                    zeroRecords: '@langHelper.dt_lang_zeroRecords',
+                    info: '@langHelper.dt_lang_info',
+                    infoEmpty: '@langHelper.dt_lang_infoEmpty',
+                    infoFiltered: '@langHelper.dt_lang_infoFiltered',
+                    search: '@langHelper.dt_lang_search',
+                    paginate: {
+                        previous: '@langHelper.dt_lang_paginate_previous',
+                        next: '@langHelper.dt_lang_paginate_next',
+                    }
+                },
+                data: dataApi,
+                columns: [
+                    {
+                        data: 'id',
+                        render: function (data) {
+                            var actionDetail = "";
+                            actionDetail += AddButtonEdit('ShowEditModal(' + data + ')');
+                            actionDetail += AddButtonDelete('Delete(' + data + ')');
+                            return actionDetail
+                        }
+                    },
+                    { data: 'locationCode' },
+                    { data: 'locationName' },
+                    { data: 'warehouseCode' },
+                    { data: 'warehouseName' },
+                    { data: 'area' },
+                    { data: 'shelf' },
+                    { data: 'floor' },
+                    { data: 'cell' },
+                ],
+                columnDefs: [
+                    { className: "text-center", targets: [0] },
+                ]
+            });
+        }
+
+        function ShowAddModal() {
+            const dataRes = CallWebApi('GET', '/MasterLocation/Detail?Id=0', null, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+            const data = dataRes.responseJSON.data;
+            if (data != null) {
+                $("#FactoryCode").html(LoadOptions(data.factoryLs));
+
+                $("#@modalAdd.ModalName").modal('show');
+            }
+        };
+
+        function ShowEditModal(id) {
+            const dataRes = CallWebApi('GET', '/MasterLocation/Detail?Id=' + id, null, 'application/x-www-form-urlencoded; charset=UTF-8', 'json');
+            const data = dataRes.responseJSON.data;
+            if (data != null) {
+                $("#eId").val(data.id);
+                $("#eLocationCode").val(data.locationCode);
+                $("#eLocationName").val(data.locationName);
+                $("#eWarehouseCode").val(data.warehouseCode);
+                $("#eWarehouseName").val(data.warehouseName);
+                $("#eArea").val(data.area);
+                $("#eShelf").val(data.shelf);
+                $("#eFloor").val(data.floor);
+                $("#eCell").val(data.cell);
+
+                $("#@modalEdit.ModalName").modal('show');
+            }
+        };
+        function ShowModalUpload() {
+             $("#@modalUploadData.ModalName").modal('show');
+         }
+    </script>
+}

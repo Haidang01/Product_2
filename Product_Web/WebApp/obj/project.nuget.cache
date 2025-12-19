@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "uRYTnFYib2w=",
+  "success": true,
+  "projectFilePath": "/Users/haidang/Documents/HDS/HD_Product/3. Source Code/Product_Web/WebApp/WebApp.csproj",
+  "expectedPackageFiles": [
+    "/Users/haidang/.nuget/packages/microsoft.aspnetcore.spaproxy/6.0.36/microsoft.aspnetcore.spaproxy.6.0.36.nupkg.sha512"
+  ],
+  "logs": []
+}

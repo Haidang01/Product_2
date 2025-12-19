@@ -1,0 +1,281 @@
+{
+  "loading": "Đang tải...",
+  "error": "Có lỗi xảy ra",
+  "noData": "Không có dữ liệu",
+  "header": {
+    "collapse_menu": "Thu gọn menu",
+    "language": "Ngôn ngữ",
+    "fullscreen": "Toàn màn hình",
+    "toggle_settings_drawer": "Chuyển đổi bảng cài đặt"
+  },
+  "time": {
+    "week": "Tuần",
+    "month": "Tháng",
+    "quarter": "Quý",
+    "year": "Năm"
+  },
+  "table": {
+    "actions": "Hành động",
+    "display": "Hiển thị",
+    "records_per_page": "bản ghi trên mỗi trang",
+    "pageOf": "Trang {{page}} trong tổng số {{totalPages}} trang",
+    "showing_page": "Hiển thị trang {{currentPage}} trong tổng số {{totalPages}} trang",
+    "clearSelection": "Bỏ chọn",
+    "toggleSelectRow": "Chọn hàng",
+    "toggleSelectAll": "Chọn tất cả",
+    "selectedCountOfRowCountRowsSelected": "{selectedCount} trong {rowCount} hàng đã được chọn",
+    "hideAll": "Ẩn tất cả",
+    "showAll": "Hiện tất cả",
+    "select": "Chọn",
+    "rowNumber": "STT",
+    "rowNumbers": "STT",
+    "showHideColumns": "Hiện/Ẩn cột",
+    "toggleDensity": "Chuyển đổi mật độ",
+    "toggleFullScreen": "Chế độ toàn màn hình",
+    "no_data": "Không có dữ liệu",
+    "noRecordsToDisplay": "Không có bản ghi nào để hiển thị",
+    "noResultsFound": "Không tìm thấy kết quả"
+  },
+  "button": {
+    "quick_search": "Tìm kiếm nhanh",
+    "search": "Tìm kiếm",
+    "reset": "Làm mới",
+    "add": "Thêm mới",
+    "edit": "Chỉnh sửa",
+    "delete": "Xóa",
+    "save": "Lưu",
+    "cancel": "Hủy bỏ",
+    "close": "Đóng",
+    "confirm": "Xác nhận",
+    "back": "Quay lại",
+    "export": "Xuất file",
+    "upload_file": "Tải lên file",
+    "download_template": "Tải file mẫu",
+    "print": "In",
+    "select_file": "Chọn tệp",
+    "upload": "Tải lên",
+    "order_history": "Lịch sử đơn hàng",
+    "upload_file_update": "Tải lên file cập nhật",
+    "actual_import_list": "Danh sách nhập thực tế",
+    "inventory_update": "Cập nhật tồn kho",
+    "qa_actual_import_list": "Danh sách nhập trước QA",
+    "actual_export_list": "Danh sách xuất thực tế",
+    "viewPurchaseHistory": "Xem lịch sử mua hàng",
+    "viewProductionHistory": "Xem lịch sử sản xuất",
+    "printPalletLabel": "In nhãn pallet",
+    "print_label": "In nhãn"
+  },
+  "comparison_options": {
+    "equal": "Bằng",
+    "start_with": "Bắt đầu bằng",
+    "end_with": "Kết thúc bằng",
+    "like": "Tìm kiếm một phần",
+    "greater_or_equal": "≥ Lớn hơn hoặc bằng",
+    "greater": "Lớn hơn",
+    "less_or_equal": "≤ Nhỏ hơn hoặc bằng",
+    "less": "< Nhỏ hơn",
+    "add_new_row": "Thêm dòng mới"
+  },
+  "form": {
+    "placeholder_search": "Nhập giá trị để tìm kiếm",
+    "placeholder_select_item": "Chọn mục"
+  },
+  "search_advance_modal": {
+    "title": "Điều kiện WHERE",
+    "item": "Mục",
+    "value": "Giá trị",
+    "negation": "Sự phủ định",
+    "comparison": "So sánh",
+    "index": "#",
+    "add_new_row": "Thêm dòng mới",
+    "delete_row": "Xóa dòng"
+  },
+  "page": {
+    "software_title": "Phần mềm quản lý sản xuất",
+    "master_mold": "Master khuôn",
+    "master_department": "Master bộ phận",
+    "master_machine": "Master máy",
+    "master_work_center": "Master trung tâm công việc",
+    "master_product": "Master sản phẩm",
+    "master_customer_vendor": "Master khách hàng/nhà cung cấp"
+  },
+  "dialog": {
+    "title": {
+      "add": "Thêm mới",
+      "edit": "Chỉnh sửa",
+      "upload_file": "Tải lên tập tin"
+    }
+  },
+  "alert": {
+    "are_you_sure": "Bạn có chắc chắn?",
+    "cannot_undo": "Hành động này sẽ không thể khôi phục lại được!",
+    "confirm_delete": "Có, xóa nó!",
+    "cancel_delete": "Không, giữ lại"
+  },
+  "message": {
+    "login_success": "Đăng nhập thành công",
+    "save_success": "Lưu thành công",
+    "delete_success": "Xóa thành công",
+    "upload_file_success": "Tải lên tệp thành công",
+    "upload_file_error": "Tải lên tệp thất bại",
+    "badRequest": "Yêu cầu không hợp lệ. Vui lòng thử lại.",
+    "unauthorized": "Bạn không được phép truy cập. Vui lòng đăng nhập lại.",
+    "forbidden": "Bạn không có quyền truy cập tài nguyên này.",
+    "notFound": "Không thể tìm thấy tài nguyên yêu cầu.",
+    "serverError": "Có sự cố với máy chủ. Vui lòng thử lại sau.",
+    "networkError": "Lỗi mạng. Vui lòng kiểm tra kết nối internet của bạn.",
+    "connectionError": "Máy chủ không phản hồi, vui lòng kiểm tra kết nối của bạn.",
+    "genericError": "Đã xảy ra lỗi.",
+    "uploadError": "Phát sinh lỗi khi upload data. Vui lòng kiểm tra lại file log!",
+    "start_date_greater_than_end_date": "Ngày bắt đầu không được lớn hơn ngày kết thúc",
+    "inventory_update_success": "Cập nhật kho thành công"
+  },
+  "validation": {
+    "required": "Trường này là bắt buộc"
+  },
+  "drawer_setting": {
+    "theme_customizer": "Công Cụ Tùy Chỉnh Giao Diện",
+    "customize_preview": "Tùy Chỉnh & Xem Trước Thời Gian Thực",
+    "primary_color": "Màu Chính",
+    "mode": "Chế Độ",
+    "layouts": "Bố Cục",
+    "theming": "Chủ Đề",
+    "layout": "Bố Cục",
+    "light": "Sáng",
+    "dark": "Tối",
+    "system": "Hệ thống",
+    "vertical_layout": "Giao diện Dọc",
+    "collapsed_layout": "Giao diện Thu gọn"
+  },
+  "user_menu": {
+    "account_info": "Thông tin tài khoản",
+    "change_password": "Đổi mật khẩu",
+    "logout": "Đăng xuất"
+  },
+  "dashBoard": {
+    "total_output": "Tổng sản lượng",
+    "completion_rate": "Tỷ lệ hoàn thành kế hoạch",
+    "error_rate": "Tỷ lệ lỗi",
+    "downtime": "Thời gian dừng máy",
+    "revenue_over_time": "Doanh thu theo thời gian",
+    "revenue_by_customer": "Tỉ lệ doanh thu theo khách hàng",
+    "top5_revenue_products": "Top 5 sản phẩm doanh thu cao nhất",
+    "revenue": "Doanh thu",
+    "column_chart": "Cột",
+    "line_chart": "Đường",
+    "filter_data": "Lọc dữ liệu",
+    "product": "Sản phẩm",
+    "time": "Thời gian",
+    "zoom": "Phóng to"
+  },
+  "auth": {
+    "login": "Đăng nhập",
+    "welcome_back": "Chào mừng trở lại!",
+    "login_to_continue": "Đăng nhập để tiếp tục đến Website.",
+    "username": "Tài khoản *",
+    "password": "Mật khẩu *",
+    "username_placeholder": "Nhập tài khoản",
+    "password_placeholder": "***************",
+    "remember_account": "Nhớ tài khoản",
+    "forgot_password": "Quên mật khẩu?",
+    "login_button": "Đăng nhập"
+  },
+  "saleOrder": {
+    "title": "Quản lý đơn đặt hàng từ khách hàng",
+    "poDateValidation": "Ngày đặt hàng không được lớn hơn ngày giao hàng",
+    "fileName": "saleOrder.xlsx"
+  },
+  "error_page": {
+    "forbidden": {
+      "title": "Không có quyền truy cập",
+      "subtitle": "Bạn không có quyền truy cập tài nguyên này"
+    },
+    "not_found": {
+      "title": "Không tìm thấy trang",
+      "subtitle": "Trang bạn đang tìm kiếm không tồn tại"
+    },
+    "server_error": {
+      "title": "Lỗi máy chủ",
+      "subtitle": "Đã xảy ra lỗi trên máy chủ của chúng tôi"
+    },
+    "default": {
+      "title": "Rất tiếc! Đã xảy ra lỗi",
+      "subtitle": "Đã xảy ra lỗi không mong muốn khi xử lý yêu cầu của bạn. Vui lòng thử lại sau hoặc liên hệ hỗ trợ nếu vấn đề vẫn tiếp tục."
+    }
+  },
+  "screens": {
+    "auth": {
+      "home": "Trang chủ",
+      "login": "Đăng nhập",
+      "register": "Đăng ký",
+      "dashboard": "Bảng điều khiển",
+      "traceability": "Truy xuất nguồn gốc sản phẩm"
+    },
+    "master": {
+      "root": "Dữ liệu chuẩn",
+      "item": "Danh mục sản phẩm",
+      "product_type": "Loại sản phẩm",
+      "product_group": "Nhóm sản phẩm",
+      "error": "Lỗi sản phẩm",
+      "bom": "Định mức nguyên vật liệu",
+      "process": "Quy trình sản xuất",
+      "mold": "Khuôn mẫu",
+      "factory": "Nhà máy",
+      "produce_time": "Thời gian sản xuất",
+      "machine": "Máy móc thiết bị",
+      "location": "Vị trí kho",
+      "work_center": "Trung tâm sản xuất",
+      "purchase_price": "Giá mua",
+      "sale_price": "Giá bán",
+      "product_process": "Quy trình sản phẩm",
+      "customer_vendor": "Khách hàng/Nhà cung cấp"
+    },
+    "sale": {
+      "root": "Quản lý bán hàng",
+      "order": "Đơn hàng bán",
+      "order_history": "Lịch sử đơn hàng bán"
+    },
+    "purchase": {
+      "root": "Quản lý mua hàng",
+      "order": "Đơn hàng mua",
+      "order_history": "Lịch sử đơn hàng mua"
+    },
+    "produce": {
+      "root": "Quản lý sản xuất",
+      "instruction": "Lệnh sản xuất",
+      "instruction_history": "Lịch sử lệnh sản xuất",
+      "instruction_progress": "Tiến độ lệnh sản xuất",
+      "withdrawal": "Xuất kho nguyên liệu",
+      "withdrawal_detail": "Chi tiết xuất kho nguyên liệu",
+      "transfer": "Chuyển kho sản xuất",
+      "transfer_detail": "Chi tiết chuyển kho sản xuất"
+    },
+    "print": {
+      "label_history": "Lịch sử in nhãn"
+    },
+    "stock": {
+      "root": "Quản lý kho",
+      "warehouse_diagram": "Sơ đồ kho",
+      "transfer": "Chuyển kho",
+      "transfer_detail": "Chi tiết chuyển kho",
+      "inventory": "Kiểm kê kho",
+      "report": "Báo cáo tồn kho",
+      "first": "Nhập kho đầu kỳ",
+      "report_detail": "Chi tiết báo cáo tồn kho"
+    },
+    "user": {
+      "root": "Quản lý người dùng",
+      "account": "Tài khoản người dùng",
+      "group": "Nhóm người dùng",
+      "config": "Cấu hình người dùng"
+    },
+    "system": {
+      "root": "Quản trị hệ thống",
+      "menu": "Quản lý menu",
+      "screen": "Quản lý màn hình",
+      "dictionary": "Từ điển hệ thống",
+      "constant": "Hằng số hệ thống",
+      "translate": "Quản lý ngôn ngữ"
+    }
+  }
+}
